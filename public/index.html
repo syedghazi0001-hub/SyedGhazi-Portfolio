@@ -411,7 +411,55 @@ function loadState(){
     };
   } catch { return structuredClone(DEFAULT_STATE); }
 }
-function saveState(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} syncHud(); }
+let _d1SyncTimer = null;
+function pushStateToD1(){
+  try {
+    clearTimeout(_d1SyncTimer);
+    _d1SyncTimer = setTimeout(()=>{
+      fetch('/api/site', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ state })
+      }).catch(()=>{});
+    }, 250);
+  } catch {}
+}
+function saveState(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+  syncHud();
+  pushStateToD1();
+}
+async function syncFromD1(){
+  try {
+    const r = await fetch('/api/site', { cache: 'no-store' });
+    if (!r.ok) return;
+    const j = await r.json();
+    if (j && j.ok && j.data) {
+      const d = j.data;
+      if (d.pwHash) state.auth = { pwHash: d.pwHash };
+      if (d.profile) state.profile = { ...state.profile, ...d.profile };
+      if (d.chapters) state.chapters = { ...state.chapters, ...d.chapters };
+      if (d.contacts) state.contacts = { ...state.contacts, ...d.contacts };
+      if (Array.isArray(d.projects)) state.projects = d.projects;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+      syncHud();
+    }
+  } catch {}
+}
+async function fetchOrdersFromD1(){
+  try {
+    const r = await fetch('/api/orders', { cache: 'no-store' });
+    if (!r.ok) return;
+    const j = await r.json();
+    if (j && j.ok && Array.isArray(j.orders)) {
+      state.orders = j.orders;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+      if (document.getElementById('admin-drawer')?.classList.contains('open') && activeAdminTab === 'orders') {
+        renderAdminTab('orders');
+      }
+    }
+  } catch {}
+}
 
 const CHAPTERS = [
   { id:'intro', num:'01', short:'Intro', theme:'dark', ringText:'SYED GHAZI', ctaAction:'next', next:'Websites' },
@@ -796,12 +844,18 @@ function animate(){
 // ORDER LIVE & FULL /CONTROL ADMIN PANEL (EVERYTHING EDITABLE!)
 // =========================================================================
 function openOrderDrawer(pre){ closeDrawers(); buildServiceChips(pre||'Website / Portfolio'); document.getElementById('order-backdrop').classList.add('open'); document.getElementById('order-drawer').classList.add('open'); }
-function openAdminDrawer(){ closeDrawers(); document.getElementById('order-backdrop').classList.add('open'); document.getElementById('admin-drawer').classList.add('open'); renderAdminTab(activeAdminTab); }
+function openAdminDrawer(){ closeDrawers(); document.getElementById('order-backdrop').classList.add('open'); document.getElementById('admin-drawer').classList.add('open'); renderAdminTab(activeAdminTab); fetchOrdersFromD1(); }
 function closeDrawers(){ document.getElementById('order-backdrop').classList.remove('open'); document.getElementById('order-drawer').classList.remove('open'); document.getElementById('admin-drawer').classList.remove('open'); }
-function submitOrder(e){
+async function submitOrder(e){
   e.preventDefault(); const f=document.getElementById('ord-file');
   const o={ id:'ORD-'+Date.now().toString().slice(-6), name:document.getElementById('ord-name').value.trim(), phone:document.getElementById('ord-phone').value.trim(), type:document.getElementById('ord-type').value, budget:document.getElementById('ord-budget').value.trim(), timeline:document.getElementById('ord-timeline').value.trim(), refUrl:document.getElementById('ord-ref').value.trim(), details:document.getElementById('ord-details').value.trim(), fileName:f.files?.[0]?.name||'', status:'New', createdAt:new Date().toLocaleString() };
-  state.orders.unshift(o); saveState(); e.target.reset(); document.getElementById('ord-file-label').textContent='Attach brief or screenshot (optional)'; closeDrawers(); showToast(`Order ${o.id} submitted`);
+  state.orders.unshift(o);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+  try {
+    const res = await fetch('/api/orders', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(o) });
+    if (res.ok) { const j = await res.json(); if (j?.id) o.id = j.id; }
+  } catch {}
+  e.target.reset(); document.getElementById('ord-file-label').textContent='Attach brief or screenshot (optional)'; closeDrawers(); showToast(`Order ${o.id} submitted`);
 }
 
 let activeAdminTab='profile', editChId='websites';
@@ -937,8 +991,21 @@ function saveContactsTab(){
   });
   saveState(); if(CHAPTERS[currentIdx].id==='contact') applyChapterThemeAndScene(currentIdx); showToast('Contacts saved');
 }
-function cycleOrderStatus(i){ const seq=['New','In Progress','Done']; const cur=seq.indexOf(state.orders[i].status||'New'); state.orders[i].status=seq[(cur+1)%seq.length]; saveState(); renderAdminTab('orders'); }
-function deleteOrder(i){ state.orders.splice(i,1); saveState(); renderAdminTab('orders'); }
+function cycleOrderStatus(i){
+  const seq=['New','In Progress','Done'];
+  const o=state.orders[i]; if(!o) return;
+  o.status=seq[(seq.indexOf(o.status||'New')+1)%seq.length];
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+  fetch('/api/orders', { method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id: o.id, status: o.status }) }).catch(()=>{});
+  renderAdminTab('orders');
+}
+function deleteOrder(i){
+  const o=state.orders[i]; if(!o) return;
+  state.orders.splice(i,1);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+  fetch('/api/orders?id=' + encodeURIComponent(o.id), { method:'DELETE' }).catch(()=>{});
+  renderAdminTab('orders');
+}
 async function changeAdminPassword(){
   const np=document.getElementById('sec-newpw').value;
   if(!np || np.length<6) return showToast('Min 6 characters');
@@ -947,7 +1014,7 @@ async function changeAdminPassword(){
 function exportBackup(){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})); a.download='syed-ghazi-portfolio-backup.json'; a.click(); showToast('Backup exported'); }
 function importBackup(e){ const f=e.target.files?.[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ state=JSON.parse(r.result); saveState(); renderAdminTab('security'); showToast('Backup restored'); } catch { showToast('Invalid JSON'); } }; r.readAsText(f); }
 
-buildTimeline(); buildServiceChips(); handleResize(); applyChapterThemeAndScene(0); syncHud(); applyRoute(); animate();
+buildTimeline(); buildServiceChips(); handleResize(); applyChapterThemeAndScene(0); syncHud(); applyRoute(); syncFromD1(); animate();
 </script>
 </body>
 </html>
