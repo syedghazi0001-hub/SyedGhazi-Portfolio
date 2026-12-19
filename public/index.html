@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Syed Muhammad Ghazi — Web Developer &amp; Software Developer</title>
-<meta name="description" content="Official 3D portfolio of Syed Muhammad Ghazi — Web Developer &amp; Software Developer building custom websites, e-commerce platforms, CRM &amp; attendance systems, token queues, and edge APIs." />
-<meta name="keywords" content="Syed Muhammad Ghazi, Web Developer, Software Developer, E-Commerce, CRM, Attendance System, Token Queue Software, Next.js, Cloudflare Pages, Portfolio" />
+<title>Syed Muhammad Ghazi (Syed Ghazi) — Web Developer &amp; Software Developer Pakistan</title>
+<meta name="description" content="Official 3D portfolio of Syed Muhammad Ghazi (Syed Ghazi / Muhammad Ghazi) — Web Developer &amp; Software Developer in Pakistan building custom websites, e-commerce stores, CRM &amp; attendance systems, token queues, edge APIs, and Android APK/AAB apps." />
+<meta name="keywords" content="Syed Muhammad Ghazi, Syed Ghazi, Muhammad Ghazi, Syed M. Ghazi, Ghazi Web Developer, Syed Ghazi Web Developer, Syed Muhammad Ghazi Web Developer, Muhammad Ghazi Web Developer, Web Developer Pakistan, Software Developer Pakistan, Full Stack Developer Pakistan, E-Commerce Website Developer, CRM Software, Attendance Management System, Token Queue Software, Android APK AAB Developer, Next.js, Cloudflare D1" />
 <meta name="author" content="Syed Muhammad Ghazi" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#050506" />
@@ -37,11 +37,13 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Syed Muhammad Ghazi",
-  "alternateName": ["Syed Ghazi", "Ghazi Web Developer"],
+  "alternateName": ["Syed Ghazi", "Muhammad Ghazi", "Syed M. Ghazi", "Ghazi Web Developer", "Syed Ghazi Web Developer", "Syed Muhammad Ghazi Web Developer", "Muhammad Ghazi Web Developer"],
   "url": "https://syedghazideveloper.pages.dev/",
   "image": "https://syedghazideveloper.pages.dev/og-image.png",
   "jobTitle": "Web Developer & Software Developer",
-  "description": "Syed Muhammad Ghazi (Syed Ghazi) — Web Developer and Software Developer building custom websites, e-commerce platforms, CRM & management systems, booking & queue portals, APIs, and Android APK/AAB builds.",
+  "nationality": { "@type": "Country", "name": "Pakistan" },
+  "areaServed": ["Pakistan", "Worldwide"],
+  "description": "Syed Muhammad Ghazi (Syed Ghazi / Muhammad Ghazi) — Web Developer and Software Developer from Pakistan building custom websites, e-commerce platforms, CRM & management systems, booking & queue portals, edge APIs, and Android APK/AAB builds.",
   "knowsAbout": ["Web Development", "Software Development", "E-Commerce Websites", "CRM Systems", "Attendance Systems", "Token Queue Systems", "Next.js", "TypeScript", "Cloudflare D1 SQL", "REST APIs", "Android APK & AAB Builds", "Technical SEO"]
 }
 </script>
@@ -1469,12 +1471,104 @@ function buildChapterScene(idx){
 
 const raycaster=new THREE.Raycaster(), pointerNDC=new THREE.Vector2(99,99), dragPlane=new THREE.Plane(), dragOffset=new THREE.Vector3(), hitPt=new THREE.Vector3(), bustHitLocal=new THREE.Vector3(99,99,99), bustPlane=new THREE.Plane(new THREE.Vector3(0,0,1),0);
 let pointerDown=false, pointerMoved=false, lastX=0, lastY=0, dragTarget=null, velX=0, velY=0;
+let mobileOrbitUnlocked=false, lastTapTime=0, touchStartX=0, touchStartY=0, touchActive=false, touchLockedOnChip=false;
+const isTouchUI=()=>window.innerWidth<920 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 function findDraggableRoot(o){ let c=o; while(c){ if(c.userData?.isDraggable) return c; c=c.parent; } return null; }
 function setNDC(e){ const r=renderer.domElement.getBoundingClientRect(); pointerNDC.x=((e.clientX-r.left)/r.width)*2-1; pointerNDC.y=-((e.clientY-r.top)/r.height)*2+1; }
-wrap.addEventListener('pointerdown',(e)=>{ pointerDown=true; pointerMoved=false; lastX=e.clientX; lastY=e.clientY; wrap.classList.add('dragging'); setNDC(e); raycaster.setFromCamera(pointerNDC,camera); const hits=raycaster.intersectObjects(chipsGroup.children,true); if(hits.length>0){ dragTarget=findDraggableRoot(hits[0].object); if(dragTarget){ const cd=new THREE.Vector3(); camera.getWorldDirection(cd); const wp=new THREE.Vector3(); dragTarget.getWorldPosition(wp); dragPlane.setFromNormalAndCoplanarPoint(cd,wp); if(raycaster.ray.intersectPlane(dragPlane,hitPt)) dragOffset.copy(wp).sub(hitPt); velX=0; velY=0; } } else dragTarget=null; });
-window.addEventListener('pointermove',(e)=>{ setNDC(e); if(!pointerDown){ raycaster.setFromCamera(pointerNDC,camera); wrap.classList.toggle('hover-obj',raycaster.intersectObjects(chipsGroup.children,true).length>0); return; } const dx=e.clientX-lastX, dy=e.clientY-lastY; if(Math.abs(dx)>2||Math.abs(dy)>2) pointerMoved=true; lastX=e.clientX; lastY=e.clientY; if(dragTarget){ raycaster.setFromCamera(pointerNDC,camera); if(raycaster.ray.intersectPlane(dragPlane,hitPt)){ const nw=hitPt.add(dragOffset); if(dragTarget.parent){ dragTarget.position.copy(dragTarget.parent.worldToLocal(nw)); basePositions.set(dragTarget.uuid,dragTarget.position.clone()); } } } else { velY=dx*0.0085; velX=dy*0.0065; turntable.rotation.y+=velY; turntable.rotation.x=Math.max(-0.42,Math.min(0.58,turntable.rotation.x+velX)); } });
-window.addEventListener('pointerup',()=>{ if(dragTarget&&!pointerMoved&&dragTarget.userData.action){ const a=dragTarget.userData.action; if(a.startsWith('order:')) openOrderDrawer(a.slice(6)); else openOrderDrawer(); } pointerDown=false; dragTarget=null; wrap.classList.remove('dragging'); });
-wrap.addEventListener('dblclick',()=>{ applyChapterThemeAndScene(currentIdx); showToast('View reset'); });
+function isInteractiveUiTarget(el){ return !!(el && el.closest && el.closest('.drawer,.work-modal,.overlay-screen,.hud-right,.timeline,button,a,input,select,textarea')); }
+
+wrap.addEventListener('pointerdown',(e)=>{
+  pointerDown=true; pointerMoved=false; lastX=e.clientX; lastY=e.clientY;
+  setNDC(e); raycaster.setFromCamera(pointerNDC,camera);
+  const hits=raycaster.intersectObjects(chipsGroup.children,true);
+  if(hits.length>0){
+    dragTarget=findDraggableRoot(hits[0].object);
+    touchLockedOnChip=true;
+    if(dragTarget){
+      const cd=new THREE.Vector3(); camera.getWorldDirection(cd);
+      const wp=new THREE.Vector3(); dragTarget.getWorldPosition(wp);
+      dragPlane.setFromNormalAndCoplanarPoint(cd,wp);
+      if(raycaster.ray.intersectPlane(dragPlane,hitPt)) dragOffset.copy(wp).sub(hitPt);
+      velX=0; velY=0;
+    }
+    wrap.classList.add('dragging');
+  } else {
+    dragTarget=null;
+    touchLockedOnChip=false;
+    if(e.pointerType!=='touch' || mobileOrbitUnlocked) wrap.classList.add('dragging');
+  }
+});
+
+window.addEventListener('pointermove',(e)=>{
+  setNDC(e);
+  if(!pointerDown){
+    raycaster.setFromCamera(pointerNDC,camera);
+    wrap.classList.toggle('hover-obj',raycaster.intersectObjects(chipsGroup.children,true).length>0);
+    return;
+  }
+  const dx=e.clientX-lastX, dy=e.clientY-lastY;
+  if(Math.abs(dx)>2||Math.abs(dy)>2) pointerMoved=true;
+  lastX=e.clientX; lastY=e.clientY;
+  if(dragTarget){
+    raycaster.setFromCamera(pointerNDC,camera);
+    if(raycaster.ray.intersectPlane(dragPlane,hitPt)){
+      const nw=hitPt.add(dragOffset);
+      if(dragTarget.parent){ dragTarget.position.copy(dragTarget.parent.worldToLocal(nw)); basePositions.set(dragTarget.uuid,dragTarget.position.clone()); }
+    }
+  } else if(e.pointerType!=='touch' || mobileOrbitUnlocked){
+    // On mobile, 3D model stays steady by default so swiping scrolls chapters cleanly!
+    // Double-tap unlocks 360° orbit rotation on mobile.
+    velY=dx*0.0085; velX=dy*0.0065;
+    turntable.rotation.y+=velY;
+    turntable.rotation.x=Math.max(-0.42,Math.min(0.58,turntable.rotation.x+velX));
+  }
+});
+
+window.addEventListener('pointerup',(e)=>{
+  if(dragTarget&&!pointerMoved&&dragTarget.userData.action){
+    const a=dragTarget.userData.action;
+    if(a.startsWith('order:')) openOrderDrawer(a.slice(6)); else openOrderDrawer();
+  }
+  // Mobile double-tap toggles 3D orbit lock on/off
+  if(e.pointerType==='touch' && !pointerMoved && !dragTarget && wrap.contains(e.target)){
+    const now=Date.now();
+    if(now - lastTapTime < 310){
+      mobileOrbitUnlocked = !mobileOrbitUnlocked;
+      if(!mobileOrbitUnlocked){ turntable.rotation.set(0,0,0); velX=0; velY=0; }
+      showToast(mobileOrbitUnlocked ? '3D Rotate ON · Dbl-tap to lock' : 'Scroll Mode ON · Dbl-tap to rotate 3D');
+      lastTapTime=0;
+    } else {
+      lastTapTime=now;
+    }
+  }
+  pointerDown=false; dragTarget=null; touchLockedOnChip=false; wrap.classList.remove('dragging');
+});
+
+// Mobile Vertical Swipe-to-Scroll Chapters (same halftone animation as desktop!)
+let swipeLock=false;
+window.addEventListener('touchstart',(e)=>{
+  if(e.touches.length!==1 || isInteractiveUiTarget(e.target) || mobileOrbitUnlocked || touchLockedOnChip){ touchActive=false; return; }
+  touchActive=true;
+  touchStartX=e.touches[0].clientX;
+  touchStartY=e.touches[0].clientY;
+},{passive:true});
+
+window.addEventListener('touchend',(e)=>{
+  if(!touchActive || mobileOrbitUnlocked || swipeLock || isWiping || document.querySelector('.drawer.open,.work-modal.open,.overlay-screen.open')){ touchActive=false; return; }
+  touchActive=false;
+  const t=e.changedTouches && e.changedTouches[0];
+  if(!t) return;
+  const dx=t.clientX - touchStartX, dy=t.clientY - touchStartY;
+  // Require deliberate vertical swipe (swipe UP = next chapter, swipe DOWN = previous chapter)
+  if(Math.abs(dy) >= 42 && Math.abs(dy) > Math.abs(dx) * 1.15){
+    swipeLock=true;
+    if(dy < 0 && currentIdx < CHAPTERS.length - 1) goToChapter(currentIdx + 1);
+    else if(dy > 0 && currentIdx > 0) goToChapter(currentIdx - 1);
+    setTimeout(()=>swipeLock=false, 650);
+  }
+},{passive:true});
+
+wrap.addEventListener('dblclick',()=>{ if(!isTouchUI()){ applyChapterThemeAndScene(currentIdx); showToast('View reset'); } });
 let wheelLock=false;
 window.addEventListener('wheel',(e)=>{ if(document.querySelector('.drawer.open,.work-modal.open,.overlay-screen.open')||Math.abs(e.deltaY)<28||wheelLock||isWiping) return; wheelLock=true; if(e.deltaY>0&&currentIdx<CHAPTERS.length-1) goToChapter(currentIdx+1); else if(e.deltaY<0&&currentIdx>0) goToChapter(currentIdx-1); setTimeout(()=>wheelLock=false,680); },{passive:true});
 window.addEventListener('keydown',(e)=>{ if(document.querySelector('.drawer.open,.work-modal.open,.overlay-screen.open')){ if(e.key==='Escape'){ closeDrawers(); closeWorkModal(); } return; } if(e.key==='ArrowDown'||e.key==='ArrowRight') goToChapter(currentIdx+1); if(e.key==='ArrowUp'||e.key==='ArrowLeft') goToChapter(currentIdx-1); });
