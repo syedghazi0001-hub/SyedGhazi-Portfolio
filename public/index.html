@@ -1471,7 +1471,7 @@ function buildCurved3DLetters(text,isLight){
   while(lettersGroup.children.length) lettersGroup.remove(lettersGroup.children[0]);
   const clean=(text||'SYED GHAZI').trim(), len=clean.length, radius=len>13?4.02:3.84, lh=len>13?0.62:(len>10?0.90:1.08), lw=lh*0.88, depth=len>13?0.24:0.36, slices=14;
   const maxSpan=Math.min(Math.PI*0.92,Math.max(Math.PI*0.48,len*(len>13?0.145:0.195))), stepAng=len>1?maxSpan/(len-1):0;
-  const fHex=isLight?'#101012':'#f3f3ef', sHex=isLight?'#66666b':'#3c3c40', fC={}, sC={}, pg=new THREE.PlaneGeometry(lw,lh);
+  const fHex='#ffffff', sHex=isLight?'#d4d4d8':'#3f3f46', fC={}, sC={}, pg=new THREE.PlaneGeometry(lw,lh);
   for(let i=0;i<len;i++){ const ch=clean[i]; if(ch===' ') continue; const ang=-maxSpan/2+i*stepAng, lg=new THREE.Group(); lg.position.set(Math.sin(ang)*radius,lh/2+0.015,Math.cos(ang)*radius); lg.rotation.y=ang; if(!fC[ch]) fC[ch]=makeGlyphTex(ch,fHex); if(!sC[ch]) sC[ch]=makeGlyphTex(ch,sHex); for(let s=0;s<slices;s++){ const m=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({map:s===0?fC[ch]:sC[ch],alphaTest:0.42,side:THREE.DoubleSide})); m.position.z=depth/2-(s/(slices-1))*depth; lg.add(m); } lettersGroup.add(lg); registerDraggable(lg); }
 }
 function createICChip(label,accent,isLight){
@@ -1965,7 +1965,7 @@ function isInteractiveUiTarget(el){ return !!(el && el.closest && el.closest('.d
 wrap.addEventListener('pointerdown',(e)=>{
   pointerDown=true; pointerMoved=false; lastX=e.clientX; lastY=e.clientY;
   setNDC(e); raycaster.setFromCamera(pointerNDC,camera);
-  const hits=raycaster.intersectObjects(chipsGroup.children,true);
+  const hits=raycaster.intersectObjects([...chipsGroup.children, ...lettersGroup.children],true);
   if(hits.length>0){
     dragTarget=findDraggableRoot(hits[0].object);
     touchLockedOnChip=true;
@@ -1988,7 +1988,7 @@ window.addEventListener('pointermove',(e)=>{
   setNDC(e);
   if(!pointerDown){
     raycaster.setFromCamera(pointerNDC,camera);
-    wrap.classList.toggle('hover-obj',raycaster.intersectObjects(chipsGroup.children,true).length>0);
+    wrap.classList.toggle('hover-obj',raycaster.intersectObjects([...chipsGroup.children, ...lettersGroup.children],true).length>0);
     return;
   }
   const dx=e.clientX-lastX, dy=e.clientY-lastY;
@@ -2000,12 +2000,15 @@ window.addEventListener('pointermove',(e)=>{
       const nw=hitPt.add(dragOffset);
       if(dragTarget.parent){ dragTarget.position.copy(dragTarget.parent.worldToLocal(nw)); basePositions.set(dragTarget.uuid,dragTarget.position.clone()); }
     }
-  } else if(e.pointerType!=='touch' || mobileOrbitUnlocked){
-    // On mobile, 3D model stays steady by default so swiping scrolls chapters cleanly!
-    // Double-tap unlocks 360° orbit rotation on mobile.
-    velY=dx*0.0085; velX=dy*0.0065;
+  } else if(e.pointerType!=='touch' || mobileOrbitUnlocked || Math.abs(dx) > Math.abs(dy) * 1.1){
+    // Smart gesture: Horizontal drag on mobile ALWAYS rotates the 3D model 360° smoothly!
+    // Vertical swipe scrolls chapters cleanly; double-tap still unlocks full 2-axis orbit.
+    velY=dx*0.0095;
     turntable.rotation.y+=velY;
-    turntable.rotation.x=Math.max(-0.42,Math.min(0.58,turntable.rotation.x+velX));
+    if(e.pointerType!=='touch' || mobileOrbitUnlocked){
+      velX=dy*0.0065;
+      turntable.rotation.x=Math.max(-0.42,Math.min(0.58,turntable.rotation.x+velX));
+    }
   }
 });
 
@@ -2045,7 +2048,7 @@ window.addEventListener('touchend',(e)=>{
   if(!t) return;
   const dx=t.clientX - touchStartX, dy=t.clientY - touchStartY;
   // Require deliberate vertical swipe (swipe UP = next chapter, swipe DOWN = previous chapter)
-  if(Math.abs(dy) >= 42 && Math.abs(dy) > Math.abs(dx) * 1.15){
+  if(Math.abs(dy) >= 44 && Math.abs(dy) > Math.abs(dx) * 1.35){
     swipeLock=true;
     handleVerticalStep(dy < 0 ? 1 : -1);
     setTimeout(()=>swipeLock=false, 650);
