@@ -1394,61 +1394,79 @@ function getBustHDTex(){
 
 function buildInteractive360Bust(){
   const g = new THREE.Group();
-  // Crystal-clear 1080p monochrome portrait cutout (sharp glasses, beard, white tee & suit coat!)
-  // Bottom sits cleanly ON TOP of the round turntable plate (y >= 0.02, zero clipping!)
-  const pH = 3.65, pW = pH * (509 / 680);
-  const pMat = new THREE.MeshBasicMaterial({
-    map: getBustHDTex(),
-    transparent: true,
-    alphaTest: 0.08,
-    side: THREE.DoubleSide
-  });
-  const portrait = new THREE.Mesh(new THREE.PlaneGeometry(pW, pH), pMat);
-  portrait.position.set(0, pH / 2 + 0.02, 0.0);
-  g.add(portrait);
-
-  // Subtle solid matte depth backing slice behind portrait for rich 360° silhouette
-  const backSil = new THREE.Mesh(
-    new THREE.PlaneGeometry(pW * 0.99, pH * 0.99),
-    new THREE.MeshBasicMaterial({ map: getBustHDTex(), color: 0x222226, transparent: true, alphaTest: 0.20, side: THREE.DoubleSide })
-  );
-  backSil.position.set(0, pH / 2 + 0.02, -0.09);
-  g.add(backSil);
-
-  // Subtle circular contact shadow disc resting flush ON TOP of the round plate (y = 0.012)
+  // Pure Ultra-Dense Photo-Realistic Sand Particle Sculpture (~30,000+ real portrait pixels!)
+  // ZERO flat image plane — every pixel of glasses, beard, hair, white tee & suit coat is a LIVE sand grain!
   const shMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false });
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.18, 40), shMat);
   shadow.rotation.x = -Math.PI / 2; shadow.position.set(0, 0.012, 0);
   g.add(shadow);
 
-  // Interactive Hover Sand/Dust Rim Aura (swirls dramatically when cursor hovers over portrait!)
-  const baseN = Math.min(BUST_360_PTS.length, 4200);
-  const totalN = baseN;
-  const posAll = new Float32Array(totalN * 3);
-  const homeAll = new Float32Array(totalN * 3);
-  const velAll = new Float32Array(totalN * 3);
-  const colAll = new Float32Array(totalN * 3);
-  let k = 0;
-  for (let i = 0; i < BUST_360_PTS.length && k < totalN; i += 2) {
-    const [wx, wy, wz, br] = BUST_360_PTS[i];
-    const px = wx * 1.18, py = wy * 1.24 + 0.14, pz = wz * 0.45 + 0.16;
-    homeAll[k*3] = posAll[k*3] = px;
-    homeAll[k*3+1] = posAll[k*3+1] = py;
-    homeAll[k*3+2] = posAll[k*3+2] = pz;
-    const c = Math.min(1, 0.65 + br * 0.35);
-    colAll[k*3] = colAll[k*3+1] = colAll[k*3+2] = c;
-    k++;
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(posAll, 3));
-  geo.setAttribute('color', new THREE.BufferAttribute(colAll, 3));
-  const aura = new THREE.Points(geo, new THREE.PointsMaterial({
-    size: 0.032, map: getDotSprite(), alphaTest: 0.25,
-    vertexColors: true, transparent: true, opacity: 0.52
-  }));
-  g.add(aura);
+  const img = new Image();
+  img.onload = () => {
+    const pH = 3.68, pW = pH * (img.width / img.height);
+    // High-resolution grid sampling (~160 x 214 => ~22,000-32,000 solid opaque portrait pixels!)
+    const sW = 165, sH = Math.round(sW * (img.height / img.width));
+    const off = document.createElement('canvas'); off.width = sW; off.height = sH;
+    const octx = off.getContext('2d');
+    octx.drawImage(img, 0, 0, sW, sH);
+    const data = octx.getImageData(0, 0, sW, sH).data;
 
-  activeBustPhysics = { group: g, geo, home: homeAll, pos: posAll, vel: velAll, n: k };
+    // Count solid foreground pixels first
+    let count = 0;
+    for (let i = 3; i < data.length; i += 4) if (data[i] > 42) count++;
+
+    const home = new Float32Array(count * 3);
+    const pos  = new Float32Array(count * 3);
+    const vel  = new Float32Array(count * 3);
+    const col  = new Float32Array(count * 3);
+
+    let k = 0;
+    for (let y = 0; y < sH; y++) {
+      for (let x = 0; x < sW; x++) {
+        const idx = (y * sW + x) * 4;
+        const a = data[idx + 3];
+        if (a <= 42) continue;
+        // Exact monochrome luminance with slight crisp sharpening
+        const l = data[idx] / 255;
+        // True subtle 3D depth relief (brighter center face/white tee slightly forward, dark hair/shoulders back!)
+        const nx = (x / (sW - 1)) - 0.5;
+        const ny = 0.5 - (y / (sH - 1));
+        const px = nx * pW;
+        const py = (ny + 0.5) * pH + 0.02;
+        const curveZ = (1.0 - Math.min(1, nx * nx * 3.8)) * 0.22 + l * 0.08;
+        home[k*3] = pos[k*3] = px;
+        home[k*3+1] = pos[k*3+1] = py;
+        home[k*3+2] = pos[k*3+2] = curveZ;
+        // Exact photographic brightness (preserves crisp black glasses frames & dark suit coat!)
+        col[k*3] = col[k*3+1] = col[k*3+2] = l;
+        k++;
+      }
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+
+    // Tiny ultra-tight square/dot pixel grains that fuse seamlessly into a razor-sharp photograph!
+    const mat = new THREE.PointsMaterial({
+      size: 0.036,
+      vertexColors: true,
+      transparent: false,
+      sizeAttenuation: true
+    });
+    const ptsMesh = new THREE.Points(geo, mat);
+    g.add(ptsMesh);
+
+    // Subtle thin dark rear silhouette echo so spinning 360° behind shows a solid sculpted shape
+    const backPts = new THREE.Points(geo, new THREE.PointsMaterial({
+      size: 0.036, color: 0x16161a, transparent: true, opacity: 0.72, sizeAttenuation: true
+    }));
+    backPts.position.z = -0.10;
+    g.add(backPts);
+
+    activeBustPhysics = { group: g, geo, home, pos, vel, n: k };
+  };
+  img.src = BUST_HD_SRC;
   return g;
 }
 function makeGlyphTex(ch,hex,outlineHex){ const c=document.createElement('canvas'); c.width=160; c.height=180; const ctx=c.getContext('2d'); ctx.clearRect(0,0,160,180); ctx.font='700 142px "Space Grotesk", sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; if(outlineHex){ ctx.lineJoin='round'; ctx.lineWidth=11; ctx.strokeStyle=outlineHex; ctx.strokeText(ch,80,96); } ctx.fillStyle=hex; ctx.fillText(ch,80,96); const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t; }
@@ -2037,7 +2055,7 @@ window.addEventListener('pointerup',(e)=>{
     dragTarget.userData._falling = true;
     dragTarget.userData._dropped = false;
     dragTarget.userData._vy = 0.02;
-    dragTarget.userData._vRotZ = (Math.random() - 0.5) * 0.04;
+    dragTarget.userData._vRotZ = (Math.random() - 0.5) * 0.015;
     basePositions.set(dragTarget.uuid, dragTarget.position.clone());
   }
   pointerDown=false; dragTarget=null; touchLockedOnChip=false; wrap.classList.remove('dragging');
@@ -2107,43 +2125,80 @@ function animate(){
     chip.rotation.z = Math.cos(t * 1.0 + ci) * 0.05;
   });
 
-  // Real Gravity + Bounce Physics on ANY dropped 3D letter or IC chip!
+  // Real Gravity + Solid-Body Stacking + Auto-Upright Leveling for ALL 3D Letters & IC Chips!
   const allGrav = [...chipsGroup.children, ...lettersGroup.children];
   allGrav.forEach((obj)=>{
-    if (dragTarget === obj || !obj.userData._falling) return;
-    const floorY = lettersGroup.children.includes(obj) ? 0.52 : 0.26;
-    obj.userData._vy = (obj.userData._vy || 0) - 0.014;
-    obj.position.y += obj.userData._vy;
-    obj.rotation.z += (obj.userData._vRotZ || 0);
-    if (obj.position.y <= floorY) {
-      obj.position.y = floorY;
-      obj.userData._vy = -obj.userData._vy * 0.46;
-      obj.userData._vRotZ = (obj.userData._vRotZ || 0) * 0.65;
-      if (Math.abs(obj.userData._vy) < 0.018) {
-        obj.userData._vy = 0;
-        obj.userData._falling = false;
-        obj.userData._dropped = true;
-        basePositions.set(obj.uuid, obj.position.clone());
+    if (dragTarget === obj) return;
+    if (!obj.userData._falling && !obj.userData._dropped) return;
+
+    const isLtr = lettersGroup.children.includes(obj);
+    const selfH = isLtr ? 0.52 : 0.26;
+    // Dynamic solid floor: start on turntable plate, OR stack right ON TOP of another letter/chip!
+    let floorY = selfH;
+    for (let j = 0; j < allGrav.length; j++) {
+      const other = allGrav[j];
+      if (other === obj) continue;
+      const dx = Math.abs(obj.position.x - other.position.x);
+      const dz = Math.abs(obj.position.z - other.position.z);
+      const otherIsLtr = lettersGroup.children.includes(other);
+      const stackH = otherIsLtr ? 0.96 : 0.44;
+      if (dx < 0.62 && dz < 0.46 && obj.position.y >= other.position.y + 0.12) {
+        const topOfOther = other.position.y + stackH * 0.5 + selfH;
+        if (topOfOther > floorY) floorY = topOfOther;
       }
     }
-    // Enforce solid center model collision during fall too!
+
+    if (obj.userData._falling) {
+      obj.userData._vy = (obj.userData._vy || 0) - 0.015;
+      obj.position.y += obj.userData._vy;
+      obj.rotation.z += (obj.userData._vRotZ || 0);
+      if (obj.position.y <= floorY) {
+        obj.position.y = floorY;
+        obj.userData._vy = -obj.userData._vy * 0.36;
+        obj.userData._vRotZ = (obj.userData._vRotZ || 0) * 0.45;
+        if (Math.abs(obj.userData._vy) < 0.016) {
+          obj.userData._vy = 0;
+          obj.userData._falling = false;
+          obj.userData._dropped = true;
+          basePositions.set(obj.uuid, obj.position.clone());
+        }
+      }
+    } else if (obj.userData._dropped) {
+      // Auto-settle if support beneath moved away + auto-straighten crooked tilt!
+      if (obj.position.y > floorY + 0.04) {
+        obj.userData._falling = true;
+        obj.userData._dropped = false;
+        obj.userData._vy = 0;
+      } else {
+        obj.position.y += (floorY - obj.position.y) * 0.28;
+      }
+      // Smoothly straighten upright so letters never stay crooked!
+      obj.rotation.z *= 0.80;
+      if (Math.abs(obj.rotation.z) < 0.004) obj.rotation.z = 0;
+    }
+
+    // Solid center model exclusion cylinder (cannot pass through portrait/model!)
     const r = Math.hypot(obj.position.x, obj.position.z);
-    if (r < 1.62 && r > 0.001 && obj.position.y < 3.55) {
+    if (r < 1.62 && r > 0.001 && obj.position.y < 3.6) {
       obj.position.x = (obj.position.x / r) * 1.62;
       obj.position.z = (obj.position.z / r) * 1.62;
     }
   });
-  // Pairwise solid separation so dropped/dragged letters & chips never overlap inside each other!
+
+  // Strong Pairwise Solid Side-by-Side Separation (letters stay solid to each other!)
   for (let i = 0; i < allGrav.length; i++) {
     const a = allGrav[i];
     if (!a.userData._dropped && !a.userData._falling && dragTarget !== a) continue;
     for (let j = i + 1; j < allGrav.length; j++) {
       const b = allGrav[j];
-      const dx = b.position.x - a.position.x, dz = b.position.z - a.position.z, dy = b.position.y - a.position.y;
-      const dist = Math.hypot(dx, dy, dz);
-      const minSep = 0.56;
+      const dy = Math.abs(b.position.y - a.position.y);
+      // Only push sideways if they are at roughly the same height (otherwise allow stacking!)
+      if (dy > 0.72) continue;
+      const dx = b.position.x - a.position.x, dz = b.position.z - a.position.z;
+      const dist = Math.hypot(dx, dz);
+      const minSep = 0.64;
       if (dist > 0.001 && dist < minSep) {
-        const push = (minSep - dist) * 0.25;
+        const push = (minSep - dist) * 0.42;
         const nx = dx / dist, nz = dz / dist;
         if (dragTarget !== a) { a.position.x -= nx * push; a.position.z -= nz * push; }
         if (dragTarget !== b) { b.position.x += nx * push; b.position.z += nz * push; }
