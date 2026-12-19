@@ -37,10 +37,12 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Syed Muhammad Ghazi",
+  "alternateName": ["Syed Ghazi", "Ghazi Web Developer"],
   "url": "https://syedghazideveloper.pages.dev/",
   "image": "https://syedghazideveloper.pages.dev/og-image.png",
   "jobTitle": "Web Developer & Software Developer",
-  "description": "Web Developer and Software Developer building custom websites, e-commerce platforms, CRM & attendance systems, token queues, and APIs."
+  "description": "Syed Muhammad Ghazi (Syed Ghazi) — Web Developer and Software Developer building custom websites, e-commerce platforms, CRM & management systems, booking & queue portals, APIs, and Android APK/AAB builds.",
+  "knowsAbout": ["Web Development", "Software Development", "E-Commerce Websites", "CRM Systems", "Attendance Systems", "Token Queue Systems", "Next.js", "TypeScript", "Cloudflare D1 SQL", "REST APIs", "Android APK & AAB Builds", "Technical SEO"]
 }
 </script>
 
@@ -383,6 +385,18 @@
   .wa-inline-btn:hover { background: #10b981; color: #052e16; }
 
 
+
+  /* Smooth Horizontal Sliding Timeline Bar */
+  .timeline {
+    overflow-x: auto !important;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    gap: 18px !important;
+  }
+  .timeline::-webkit-scrollbar { display: none; }
+  .tl-item { flex: 0 0 auto; white-space: nowrap; }
+  .tl-dot { transition: left 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+
 </style>
 </head>
 <body>
@@ -478,6 +492,7 @@
         <option value="Complete Launch & Free SEO Setup">Complete Launch &amp; Free SEO Setup</option>
         <option value="Other Custom Build">Other Custom Build</option>
       </select>
+      <div id="ord-custom-note" style="font-size:11px;color:rgba(167,243,208,0.72);margin-top:5px;">Have a custom idea? Share your exact requirements below — every project is built tailored to your workflow.</div>
     </div>
     <div class="field">
       <label>Your Name</label>
@@ -809,7 +824,16 @@ window.addEventListener('hashchange', applyRoute);
 function buildServiceChips(sel='Website / Portfolio'){ const s=document.getElementById('ord-type'); if(s) s.value = PROJECT_TYPES.includes(sel) ? sel : PROJECT_TYPES[0]; }
 function selectServiceChip(t){ const s=document.getElementById('ord-type'); if(s) s.value=t; }
 function buildTimeline(){ const el=document.getElementById('timeline'); el.querySelectorAll('.tl-item').forEach(n=>n.remove()); CHAPTERS.forEach((ch,i)=>{ const b=document.createElement('button'); b.className='tl-item'+(i===currentIdx?' active':''); b.innerHTML=`<span class="tl-num">${ch.num}</span><span class="tl-lbl">${ch.short}</span>`; b.onclick=()=>goToChapter(i); el.appendChild(b); }); positionTlDot(); }
-function positionTlDot(){ const dot=document.getElementById('tl-dot'), items=document.querySelectorAll('.tl-item'); if(!items[currentIdx]) return; const r=items[currentIdx].getBoundingClientRect(), pr=document.getElementById('timeline').getBoundingClientRect(); dot.style.transform=`translateX(${Math.max(0,r.left-pr.left+8)}px)`; }
+function positionTlDot(){
+  const dot=document.getElementById('tl-dot'), tl=document.getElementById('timeline'), items=document.querySelectorAll('.tl-item');
+  if(!items[currentIdx]||!tl||!dot) return;
+  const activeEl = items[currentIdx];
+  // Smoothly scroll the timeline bar so active item stays centered as user navigates 1 -> 8
+  const targetLeft = activeEl.offsetLeft - (tl.clientWidth / 2) + (activeEl.offsetWidth / 2);
+  tl.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  const lr = activeEl.offsetLeft + activeEl.offsetWidth / 2;
+  dot.style.left = (lr - 3.5) + 'px';
+}
 function getSocialLinks(){ const c=state.contacts, o=[]; if(c.whatsapp) o.push({label:'WhatsApp',href:`https://wa.me/${c.whatsapp.replace(/\D/g,'')}`}); if(c.phone) o.push({label:'Phone',href:`tel:${c.phone.trim()}`}); if(c.email) o.push({label:'Email',href:`mailto:${c.email.trim()}`}); if(c.instagram) o.push({label:'Instagram',href:c.instagram.startsWith('http')?c.instagram:`https://instagram.com/${c.instagram.replace('@','')}`}); if(c.tiktok) o.push({label:'TikTok',href:c.tiktok.startsWith('http')?c.tiktok:`https://tiktok.com/@${c.tiktok.replace('@','')}`}); if(c.github) o.push({label:'GitHub',href:c.github.startsWith('http')?c.github:`https://github.com/${c.github.replace('@','')}`}); if(c.linkedin) o.push({label:'LinkedIn',href:c.linkedin.startsWith('http')?c.linkedin:`https://linkedin.com/in/${c.linkedin}`}); return o; }
 
 function syncHud(){
@@ -999,61 +1023,69 @@ function getDotSprite(){ if(dotSpriteTex) return dotSpriteTex; const c=document.
 
 function buildInteractive360Bust(){
   const g=new THREE.Group(), baseN=BUST_360_PTS.length;
-  // 5-Pass Volumetric Symmetric Front+Back 360° Bust:
-  // L1: Primary crisp front facial surface (7,648 pts)
-  // L2: Mirrored sculpted BACK contour (fills sparse rear scan cleanly!)
-  // L3: Mid-depth volumetric relief shell (thickness on sides & chin/shoulders)
-  // L4: Inner thickness core shell (eliminates hollow gaps from any angle)
-  // L5: Outer fine atmospheric rim aura
-  const l2=Math.floor(baseN*0.65), l3=Math.floor(baseN/2), l4=Math.floor(baseN/3), l5=Math.floor(baseN/4);
-  const n = baseN + l2 + l3 + l4 + l5;
+  // 6-Pass High-Resolution Larger & Thicker 360° Volumetric Bust:
+  // L1: Primary ultra-crisp front likeness (7,648 pts)
+  // L2: Full dense mirrored sculpted BACK (7,648 pts — symmetric front & back!)
+  // L3: High-relief cheek/brow/shoulder thickness shell (3,824 pts)
+  // L4: Inner core density shell (2,550 pts — zero hollow gaps)
+  // L5: Secondary micro-detail mid-layer (2,550 pts)
+  // L6: Outer crisp studio rim-light aura (1,912 pts)
+  const l2=baseN, l3=Math.floor(baseN/2), l4=Math.floor(baseN/3), l5=Math.floor(baseN/3), l6=Math.floor(baseN/4);
+  const n = baseN + l2 + l3 + l4 + l5 + l6;
   const home=new Float32Array(n*3), pos=new Float32Array(n*3), vel=new Float32Array(n*3), col=new Float32Array(n*3);
   let k=0;
   const pushPt=(x,y,z,c)=>{ if(k>=n) return; home[k*3]=pos[k*3]=x; home[k*3+1]=pos[k*3+1]=y; home[k*3+2]=pos[k*3+2]=z; col[k*3]=c; col[k*3+1]=c; col[k*3+2]=c; k++; };
 
-  // L1: Crisp front surface
+  const SC = 1.30; // Larger & bolder presence!
+  const YOFF = -0.18;
+
+  // L1: Primary front surface
   for(let i=0;i<baseN;i++){
     const [wx,wy,wz,br]=BUST_360_PTS[i];
-    pushPt(wx*1.12, wy*1.12-0.05, wz*1.16-0.22, Math.min(1, br*1.08));
+    pushPt(wx*SC, wy*SC+YOFF, wz*(SC*1.08)-0.10, Math.min(1, br*1.12));
   }
-  // L2: Symmetric sculpted BACK surface (head, hair & shoulders cleanly filled!)
-  const backStep = Math.max(1, Math.floor(baseN / l2));
-  for(let i=0;i<baseN;i+=backStep){
+  // L2: Dense mirrored rear surface (exact matching silhouette & hair volume on back!)
+  for(let i=0;i<baseN;i++){
     const [wx,wy,wz,br]=BUST_360_PTS[i];
-    const rearZ = -Math.abs(wz)*0.68 - 0.34;
-    const isEdge = Math.abs(wx) > 0.35;
-    pushPt(wx*1.10, wy*1.12-0.05, rearZ, isEdge ? Math.min(0.95, br*0.85) : Math.max(0.28, br*0.58));
+    const rearZ = -Math.abs(wz)*(SC*0.86) - 0.34;
+    const isRim = Math.abs(wx) > 0.32;
+    pushPt(wx*SC, wy*SC+YOFF, rearZ, isRim ? Math.min(1, br*0.95) : Math.max(0.32, br*0.72));
   }
-  // L3: Mid-depth relief shell
+  // L3: Side & thickness relief shell
   for(let i=0;i<baseN;i+=2){
     const [wx,wy,wz,br]=BUST_360_PTS[i];
-    const d=(i%4===0?1:-1)*0.028;
-    pushPt(wx*1.145 + d*0.5, wy*1.12-0.05 + d*0.15, wz*1.18-0.22 + d, Math.max(0.30, br*0.84));
+    const d=(i%4===0?1:-1)*0.036;
+    pushPt(wx*(SC*1.03)+d*0.55, wy*SC+YOFF+d*0.18, wz*(SC*1.10)-0.10+d, Math.max(0.34, br*0.88));
   }
-  // L4: Inner thickness shell
+  // L4: Inner thickness core shell
   for(let i=0;i<baseN;i+=3){
     const [wx,wy,wz,br]=BUST_360_PTS[i];
-    pushPt(wx*1.06, wy*1.10-0.06, wz*0.95-0.28, Math.max(0.20, br*0.52));
+    pushPt(wx*(SC*0.93), wy*(SC*0.98)+YOFF, wz*0.78-0.22, Math.max(0.24, br*0.58));
   }
-  // L5: Outer rim-light aura
+  // L5: Rear depth blending layer (smoothly connects front & back profile!)
+  for(let i=0;i<baseN;i+=3){
+    const [wx,wy,wz,br]=BUST_360_PTS[i];
+    pushPt(wx*(SC*0.99), wy*SC+YOFF, -0.22 + ((i%5)-2)*0.055, Math.max(0.28, br*0.66));
+  }
+  // L6: Outer crisp studio rim-light aura
   for(let i=0;i<baseN;i+=4){
     const [wx,wy,wz,br]=BUST_360_PTS[i];
-    const s=1.16 + ((i%5)*0.008);
-    pushPt(wx*s, wy*1.13-0.04 + (((i%7)-3)*0.009), wz*1.20-0.22, Math.min(1, br*0.90));
+    const s = SC * (1.045 + ((i%5)*0.008));
+    pushPt(wx*s, wy*s+YOFF + (((i%7)-3)*0.010), wz*(SC*1.14)-0.08, Math.min(1, br*0.94));
   }
 
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
   geo.setAttribute('color',new THREE.BufferAttribute(col,3));
-  g.add(new THREE.Points(geo, new THREE.PointsMaterial({ size:0.050, map:getDotSprite(), alphaTest:0.22, vertexColors:true, transparent:true, opacity:0.95 })));
+  g.add(new THREE.Points(geo, new THREE.PointsMaterial({ size:0.056, map:getDotSprite(), alphaTest:0.20, vertexColors:true, transparent:true, opacity:0.98 })));
 
-  // Solid sculpted matte dark core (head + neck + torso) centered cleanly for zero see-through gaps!
-  const headCore=new THREE.Mesh(new THREE.SphereGeometry(0.64,28,28), new THREE.MeshBasicMaterial({ color:0x060607, transparent:true, opacity:0.92 }));
-  headCore.scale.set(0.98,1.10,0.82); headCore.position.set(0,1.62,-0.28); g.add(headCore);
-  const neckCore=new THREE.Mesh(new THREE.CylinderGeometry(0.30,0.36,0.55,20), new THREE.MeshBasicMaterial({ color:0x060607, transparent:true, opacity:0.90 }));
-  neckCore.position.set(0,1.18,-0.28); g.add(neckCore);
-  const torsoCore=new THREE.Mesh(new THREE.SphereGeometry(0.84,28,28), new THREE.MeshBasicMaterial({ color:0x060607, transparent:true, opacity:0.90 }));
-  torsoCore.scale.set(1.24,0.92,0.68); torsoCore.position.set(0,0.86,-0.28); g.add(torsoCore);
+  // Solid sculpted matte dark core (larger, thicker head + neck + shoulders — zero transparency gaps!)
+  const headCore=new THREE.Mesh(new THREE.SphereGeometry(0.76,32,32), new THREE.MeshBasicMaterial({ color:0x050506 }));
+  headCore.scale.set(0.96,1.12,0.88); headCore.position.set(0,1.76,-0.22); g.add(headCore);
+  const neckCore=new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.44,0.68,24), new THREE.MeshBasicMaterial({ color:0x050506 }));
+  neckCore.position.set(0,1.22,-0.22); g.add(neckCore);
+  const torsoCore=new THREE.Mesh(new THREE.SphereGeometry(1.00,32,32), new THREE.MeshBasicMaterial({ color:0x050506 }));
+  torsoCore.scale.set(1.26,0.92,0.76); torsoCore.position.set(0,0.82,-0.22); g.add(torsoCore);
 
   activeBustPhysics={ group:g, geo, home, pos, vel, n:k };
   return g;
@@ -1106,7 +1138,7 @@ function buildChapterScene(idx){
     const arrow=new THREE.Mesh(new THREE.ExtrudeGeometry(as,{depth:0.18,bevelEnabled:true,bevelThickness:0.03,bevelSize:0.02,bevelSegments:2}),mOrange); arrow.position.set(1.25,2.55,0.48); arrow.rotation.z=-0.3; arrow.scale.setScalar(0.75); ws.add(arrow);
     heroGroup.add(ws); registerDraggable(ws,{float:true,amp:0.07,speed:0.9});
     [{t:'Next.js',x:-2.75,y:2.95,rz:0.06,acc:false},{t:'Order Live',x:2.72,y:2.95,rz:-0.05,acc:true,act:'order:Website / Portfolio'}].forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.1); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12}); });
-  } else if(ch.id==='why' || (ch.id==='services' && activeSvcObj && activeSvcObj.model==='sys')){
+  } else if(ch.id==='services' && activeSvcObj && activeSvcObj.model==='sys'){
     const sys=new THREE.Group(); sys.position.set(0,0.04,-0.35);
     sys.add(thickSlab(3.65,0.16,2.15,0.16,mMid).translateY(0.08).translateZ(0.15)); sys.add(new THREE.Mesh(new THREE.BoxGeometry(0.58,1.02,0.28),mMid).translateY(0.56).translateZ(-0.25));
     sys.add(thickSlab(4.2,2.6,0.42,0.16,mDark).translateY(2.08).translateZ(-0.18)); sys.add(new THREE.Mesh(new THREE.PlaneGeometry(3.86,2.3),new THREE.MeshBasicMaterial({map:makeDashTex()})).translateY(2.08).translateZ(0.076));
@@ -1116,7 +1148,7 @@ function buildChapterScene(idx){
     for(let r=0;r<3;r++) for(let c=0;c<8;c++){ const k=thickSlab(0.23,0.10,0.23,0.04,(r===1&&c===6)?mOrange:mLight); k.position.set(-1.05+c*0.30,0.14,-0.30+r*0.30); kb.add(k); }
     sys.add(kb); heroGroup.add(sys); registerDraggable(sys,{float:true,amp:0.07,speed:0.95});
     [{t:'Attendance',x:-2.75,y:2.85,rz:0.05,acc:false},{t:'Client CRM',x:2.75,y:2.85,rz:-0.05,acc:false},{t:'Order Live',x:2.65,y:1.65,rz:0.04,acc:true,act:'order:Attendance Management System'}].forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.15); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12}); });
-  } else if(ch.id==='hosting' || (ch.id==='services' && activeSvcObj && activeSvcObj.model==='tok')){
+  } else if(ch.id==='services' && activeSvcObj && activeSvcObj.model==='tok'){
     let qNum=42; const kMat=new THREE.MeshBasicMaterial({map:makeKioskTex(qNum)});
     const k=new THREE.Group(); k.position.set(0,0.04,-0.3);
     k.add(thickSlab(2.85,0.22,1.58,0.16,mMid).translateY(0.11)); k.add(thickSlab(2.55,3.25,0.78,0.20,mDark).translateY(1.82));
@@ -1151,7 +1183,101 @@ function buildChapterScene(idx){
       const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m);
       registerDraggable(m,{float:true,amp:0.12,speed:1.25});
     });
-  } else if(ch.id==='stack' || ch.id==='trust' || ch.id==='faq' || (ch.id==='services' && activeSvcObj && activeSvcObj.model==='sw')){
+  } else if(ch.id==='stack'){
+    // UNIQUE 3D MONOLITH: Modular Layered Tech Stack Tower (UI / TS / SQL / API)
+    const st = new THREE.Group(); st.position.set(0, 0.12, -0.15);
+    const layers = [
+      { y:0.25, w:3.1, d:2.2, mat:mDark, acc:false },
+      { y:1.05, w:2.7, d:1.9, mat:mMid,  acc:false },
+      { y:1.85, w:2.3, d:1.6, mat:mDark, acc:false },
+      { y:2.65, w:1.9, d:1.3, mat:mMid,  acc:true  }
+    ];
+    layers.forEach((L, idx)=>{
+      const slab = thickSlab(L.w, 0.34, L.d, 0.14, L.mat); slab.position.y = L.y; st.add(slab);
+      if (L.acc) st.add(new THREE.Mesh(new THREE.BoxGeometry(L.w+0.06, 0.08, L.d+0.06), mOrange).translateY(L.y+0.12));
+      if (idx < layers.length - 1) {
+        [[-0.6,-0.4],[0.6,-0.4],[-0.6,0.4],[0.6,0.4]].forEach(([px,pz])=>{
+          st.add(new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.52,12), idx===2?mOrange:mMid).translateX(px*0.9).translateY(L.y+0.42).translateZ(pz*0.8));
+        });
+      }
+    });
+    heroGroup.add(st); registerDraggable(st, { float:true, amp:0.09, speed:1.15 });
+    [{t:'Next.js',x:-2.75,y:2.65,rz:0.06,acc:false},{t:'D1 SQL',x:2.75,y:2.55,rz:-0.06,acc:true},{t:'APIs',x:-2.6,y:1.35,rz:-0.04,acc:false}].forEach(c=>{
+      const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m);
+      registerDraggable(m,{float:true,amp:0.12,speed:1.25});
+    });
+  } else if(ch.id==='why'){
+    // UNIQUE 3D MONOLITH: Ascending Quality & Growth Pillars + Floating Orange Apex Slab
+    const wy = new THREE.Group(); wy.position.set(0, 0.04, -0.2);
+    wy.add(thickSlab(3.8, 0.22, 1.8, 0.14, mMid).translateY(0.11));
+    [-1.25, -0.42, 0.42, 1.25].forEach((px, i)=>{
+      const ph = 0.85 + i * 0.62;
+      wy.add(thickSlab(0.62, ph, 0.92, 0.10, i===3?mDark:mMid).translateX(px).translateY(0.22 + ph/2));
+      wy.add(new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.07, 0.96), i===3?mOrange:mDark).translateX(px).translateY(0.22 + ph - 0.14));
+    });
+    const apex = thickSlab(0.76, 0.18, 0.76, 0.08, mOrange);
+    apex.position.set(1.25, 3.28, 0); wy.add(apex);
+    heroGroup.add(wy); registerDraggable(wy, { float:true, amp:0.08, speed:1.05 });
+    [{t:'Fast',x:-2.65,y:2.45,rz:0.06,acc:false},{t:'Clean Code',x:2.75,y:2.65,rz:-0.05,acc:true}].forEach(c=>{
+      const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m);
+      registerDraggable(m,{float:true,amp:0.12,speed:1.2});
+    });
+  } else if(ch.id==='trust'){
+    // UNIQUE 3D MONOLITH: Solid Verified Agreement Shield / Seal Vault (Front + Back Finished!)
+    const tr = new THREE.Group(); tr.position.set(0, 0.12, -0.15);
+    tr.add(thickSlab(2.8, 0.22, 1.4, 0.14, mMid).translateY(0.11));
+    const sh = new THREE.Shape();
+    sh.moveTo(0, 2.95); sh.lineTo(1.45, 2.45); sh.lineTo(1.28, 0.95);
+    sh.quadraticCurveTo(0.85, 0.05, 0, -0.35);
+    sh.quadraticCurveTo(-0.85, 0.05, -1.28, 0.95); sh.lineTo(-1.45, 2.45); sh.closePath();
+    const shield = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth:0.42, bevelEnabled:true, bevelThickness:0.07, bevelSize:0.06, bevelSegments:3 }), mDark);
+    shield.position.set(0, 0.55, -0.21); tr.add(shield);
+    // Front & back recessed contract bars + orange verification emblem
+    [-0.29, 0.29].forEach(zPos=>{
+      for(let bi=0; bi<3; bi++){
+        tr.add(new THREE.Mesh(new THREE.BoxGeometry(1.15 - bi*0.18, 0.10, 0.05), mMid).translateY(2.15 - bi*0.36).translateZ(zPos));
+      }
+      const badge = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.08, 24), mOrange);
+      badge.rotation.x = Math.PI/2; badge.position.set(0, 1.05, zPos); tr.add(badge);
+    });
+    heroGroup.add(tr); registerDraggable(tr, { float:true, amp:0.08, speed:1.0 });
+    [{t:'Written Scope',x:-2.75,y:2.55,rz:0.05,acc:false},{t:'100% Owned',x:2.75,y:2.55,rz:-0.05,acc:true}].forEach(c=>{
+      const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m);
+      registerDraggable(m,{float:true,amp:0.12,speed:1.2});
+    });
+  } else if(ch.id==='hosting'){
+    // UNIQUE 3D MONOLITH: Global Launch & SEO Signal Tower with Orbital Rings
+    const hs = new THREE.Group(); hs.position.set(0, 0.04, -0.2);
+    hs.add(thickSlab(3.0, 0.22, 2.2, 0.14, mMid).translateY(0.11));
+    hs.add(new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.95, 2.2, 8), mDark).translateY(1.32));
+    hs.add(new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.28, 0.95, 16), mMid).translateY(2.85));
+    hs.add(new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 24), mOrange).translateY(3.45));
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.045, 12, 48), mDark);
+    ring1.position.set(0, 1.9, 0); ring1.rotation.set(Math.PI/2.4, 0.35, 0); hs.add(ring1);
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.04, 12, 48), mOrange);
+    ring2.position.set(0, 2.15, 0); ring2.rotation.set(Math.PI/3.1, -0.5, 0); hs.add(ring2);
+    heroGroup.add(hs); registerDraggable(hs, { float:true, amp:0.09, speed:1.1 });
+    [{t:'Free Setup',x:-2.7,y:2.65,rz:0.06,acc:true},{t:'Free SEO',x:2.7,y:2.6,rz:-0.06,acc:false}].forEach(c=>{
+      const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m);
+      registerDraggable(m,{float:true,amp:0.12,speed:1.25});
+    });
+  } else if(ch.id==='faq'){
+    // UNIQUE 3D MONOLITH: Thick Extruded 3D Question Mark "?" Sculpture
+    const fq = new THREE.Group(); fq.position.set(0, 0.08, -0.15);
+    fq.add(thickSlab(2.6, 0.22, 1.5, 0.14, mMid).translateY(0.11));
+    // Sculpted question mark curve (arc + stem + floating orange dot!)
+    const arc = new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.26, 20, 48, Math.PI * 1.42), mDark);
+    arc.position.set(0, 2.38, 0); arc.rotation.z = -Math.PI * 0.42; fq.add(arc);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.72, 20), mDark);
+    stem.position.set(0, 1.48, 0); fq.add(stem);
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.29, 24, 24), mOrange);
+    dot.position.set(0, 0.80, 0); fq.add(dot);
+    heroGroup.add(fq); registerDraggable(fq, { float:true, amp:0.09, speed:1.15 });
+    [{t:'Quick Q&A',x:-2.65,y:2.55,rz:0.06,acc:false},{t:'Clear Terms',x:2.65,y:2.5,rz:-0.05,acc:true}].forEach(c=>{
+      const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m);
+      registerDraggable(m,{float:true,amp:0.12,speed:1.2});
+    });
+  } else if(ch.id==='services' && activeSvcObj && activeSvcObj.model==='sw'){
     const rack=new THREE.Group(); rack.position.set(0,0.04,-0.35);
     rack.add(thickSlab(4.0,0.22,1.92,0.16,mMid).translateY(0.11));
     [-1.24,0,1.24].forEach((tx,i)=>{
