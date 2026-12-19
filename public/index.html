@@ -1409,8 +1409,8 @@ function makeSandGrainTex(){
 function buildInteractive360Bust(){
   const g = new THREE.Group();
   // Soft studio contact shadow beneath sculpture on turntable plate
-  const shMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32, depthWrite: false });
-  const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.48, 48), shMat);
+  const shMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.30, depthWrite: false });
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.46, 48), shMat);
   shadow.rotation.x = -Math.PI / 2; shadow.position.set(0, 0.012, 0);
   g.add(shadow);
 
@@ -1424,7 +1424,7 @@ function buildInteractive360Bust(){
 
     const pH = 4.42;
     const pW = pH * (imgF.width / imgF.height);
-    const sW = 192;
+    const sW = 196;
     const sH = Math.round(sW * (imgF.height / imgF.width));
     const stepX = pW / (sW - 1);
     const stepY = pH / (sH - 1);
@@ -1438,33 +1438,41 @@ function buildInteractive360Bust(){
     const dF = sample(imgF);
     const dB = sample(imgB);
 
-    const isOpaque = (d, x, y) => {
+    const isOp = (d, x, y) => {
       if (x < 0 || y < 0 || x >= sW || y >= sH) return false;
       return d[(y * sW + x) * 4 + 3] > 42;
     };
 
-    // Real anatomical 3D bust thickness function (true human head/neck/shoulder volume!)
-    const calcDepth = (nx, ny) => {
-      // Head region (top ~35% of bust): rounder cylinder/ovoid depth
-      const headCurve = Math.max(0, 1.0 - (nx / 0.24) * (nx / 0.24));
-      // Torso/shoulders region (bottom ~65%): wide full chest/back depth
-      const torsoCurve = Math.max(0, 1.0 - (nx / 0.50) * (nx / 0.50));
-      const isHead = ny > 0.14;
-      const w = isHead ? Math.sqrt(headCurve) * 0.34 : Math.sqrt(torsoCurve) * 0.42;
-      return Math.max(0.06, w);
-    };
+    // Precompute smooth distance-from-edge (0 at silhouette edge -> 1 inside)
+    // so front (+z) and back (-z) pinch together smoothly with ZERO stacked cardboard slices!
+    const distMap = new Float32Array(sW * sH);
+    const maxR = 14;
+    for (let y = 0; y < sH; y++) {
+      for (let x = 0; x < sW; x++) {
+        if (!isOp(dF, x, y)) { distMap[y*sW+x] = 0; continue; }
+        let minD = maxR;
+        // Fast radial check for distance to nearest transparent pixel
+        for (let dy = -maxR; dy <= maxR; dy += 2) {
+          for (let dx = -maxR; dx <= maxR; dx += 2) {
+            const d2 = dx*dx + dy*dy;
+            if (d2 >= minD*minD) continue;
+            if (!isOp(dF, x + dx, y + dy)) minD = Math.sqrt(d2);
+          }
+        }
+        distMap[y*sW+x] = Math.min(1.0, minD / maxR);
+      }
+    }
 
-    // Count front, back, and perimeter side-thickness bridge particles
+    // Count clean front + strictly-clipped back particles (ZERO double ears, ZERO edge slices!)
     let total = 0;
     for (let y = 0; y < sH; y++) {
       for (let x = 0; x < sW; x++) {
-        const fOp = isOpaque(dF, x, y);
-        const bOp = isOpaque(dB, x, y);
-        if (fOp) total++;
-        if (bOp) total++;
-        if ((fOp || bOp) && (!isOpaque(dF, x-1, y) || !isOpaque(dF, x+1, y) || !isOpaque(dF, x, y-1) || !isOpaque(dF, x, y+1))) {
-          total += 4; // Volumetric side thickness wall bridging front (+z) <-> back (-z)
-        }
+        const fOp = isOp(dF, x, y);
+        if (!fOp) continue;
+        total++; // Front grain
+        // Back grain ONLY strictly inside eroded front silhouette (never peeks out as double ear!)
+        const insideEdge = isOp(dF, x-2, y) && isOp(dF, x+2, y) && isOp(dF, x, y-2) && isOp(dF, x, y+2);
+        if (insideEdge && isOp(dB, x, y)) total++;
       }
     }
 
@@ -1494,9 +1502,7 @@ function buildInteractive360Bust(){
     for (let y = 0; y < sH; y++) {
       for (let x = 0; x < sW; x++) {
         const idx = (y * sW + x) * 4;
-        const fOp = dF[idx + 3] > 42;
-        const bOp = dB[idx + 3] > 42;
-        if (!fOp && !bOp) continue;
+        if (dF[idx + 3] <= 42) continue;
 
         const nx = (x / (sW - 1)) - 0.5;
         const ny = 0.5 - (y / (sH - 1));
@@ -1504,27 +1510,20 @@ function buildInteractive360Bust(){
         const jy = (hash(y + 17, x + 11) - 0.5) * stepY * 0.24;
         const px = nx * pW + jx;
         const py = (ny + 0.5) * pH + 0.015 + jy;
-        const halfD = calcDepth(nx, ny);
 
-        // Front shell: happy, fresh, full-color face & blazer (+z)
-        if (fOp) {
-          pushGrain(px, py, halfD, dF[idx]/255, dF[idx+1]/255, dF[idx+2]/255);
-        }
-        // Back shell: TRUE back view (hair, neck, tailored black blazer back, NO duplicate face!) (-z)
-        if (bOp) {
-          pushGrain(px, py, -halfD, dB[idx]/255, dB[idx+1]/255, dB[idx+2]/255);
-        }
-        // Solid 3D side silhouette thickness bridge (keeps human width from 90° side angle!)
-        const isEdge = !isOpaque(dF, x-1, y) || !isOpaque(dF, x+1, y) || !isOpaque(dF, x, y-1) || !isOpaque(dF, x, y+1);
-        if (isEdge) {
-          const sr = (bOp ? dB[idx] : dF[idx]) / 255;
-          const sg = (bOp ? dB[idx+1] : dF[idx+1]) / 255;
-          const sb = (bOp ? dB[idx+2] : dF[idx+2]) / 255;
-          for (let s = 1; s <= 4; s++) {
-            const frac = s / 5;
-            const tz = halfD - frac * (halfD * 2);
-            pushGrain(px, py, tz, sr * 0.92, sg * 0.92, sb * 0.92);
-          }
+        // Smooth organic rounded dome depth (meets cleanly at z=0 along the silhouette edge!)
+        const e = distMap[y * sW + x];
+        const smoothE = Math.sin(e * Math.PI * 0.5);
+        const maxZ = (ny > 0.14) ? 0.22 : 0.28;
+        const rz = smoothE * maxZ;
+
+        // Front shell: happy, fresh, full-color portrait (+z)
+        pushGrain(px, py, rz, dF[idx]/255, dF[idx+1]/255, dF[idx+2]/255);
+
+        // Back shell: TRUE back view, strictly clipped inside front silhouette (-z) -> ZERO double ears!
+        const insideEdge = isOp(dF, x-2, y) && isOp(dF, x+2, y) && isOp(dF, x, y-2) && isOp(dF, x, y+2);
+        if (insideEdge && dB[idx + 3] > 42) {
+          pushGrain(px, py, -rz, dB[idx]/255, dB[idx+1]/255, dB[idx+2]/255);
         }
       }
     }
