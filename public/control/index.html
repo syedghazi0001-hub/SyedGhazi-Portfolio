@@ -3,267 +3,336 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Admin Dashboard — Syed Muhammad Ghazi</title>
+<title>Dashboard ‹ Syed Ghazi — Admin</title>
 <meta name="robots" content="noindex, nofollow" />
-<meta name="theme-color" content="#0d0e12" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <style>
   :root {
-    --bg: #0f1115;
-    --sidebar: #181a20;
-    --topbar: #14161b;
-    --card: #1b1d24;
-    --card-2: #22252e;
-    --fg: #f3f4f6;
-    --muted: #9ca3af;
-    --line: rgba(255,255,255,0.10);
-    --line-strong: rgba(255,255,255,0.18);
-    --accent: #ff551a;
-    --accent-soft: rgba(255,85,26,0.14);
-    --ok: #22c55e;
-    --ok-soft: rgba(34,197,94,0.14);
-    --sidebar-w: 244px;
-    --topbar-h: 54px;
+    --wp-admin-theme-color: #2271b1;
+    --wp-admin-theme-color-darker: #135e96;
+    --wp-bar: #1d2327;
+    --wp-submenu: #2c3338;
+    --wp-bg: #f0f0f1;
+    --wp-surface: #ffffff;
+    --wp-border: #c3c4c7;
+    --wp-border-input: #8c8f94;
+    --wp-text: #1d2327;
+    --wp-text-muted: #50575e;
+    --wp-link: #2271b1;
+    --wp-link-hover: #135e96;
+    --wp-red: #d63638;
+    --wp-red-text: #b32d2e;
+    --wp-green: #00a32a;
+    --wp-blue-light: #72aee6;
+    --wp-menu-w: 160px;
+    --wp-bar-h: 32px;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--wp-bg); color: var(--wp-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    font-size: 13px; line-height: 1.4;
+  }
+  a { color: var(--wp-link); text-decoration: none; }
+  a:hover { color: var(--wp-link-hover); }
   .hidden { display: none !important; }
 
-  /* Login Gate */
-  .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at 50% 0%, rgba(255,85,26,0.10), transparent 55%), var(--bg); }
-  .gate { width: min(410px, 100%); background: var(--card); border: 1px solid var(--line-strong); border-radius: 16px; padding: 30px 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); text-align: center; }
-  .gate-logo { width: 46px; height: 46px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 800; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; letter-spacing: -0.04em; }
-  .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-  .gate h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-  .gate p.sub { font-size: 13px; color: var(--muted); margin: 8px 0 20px; line-height: 1.5; }
-
-  /* Form controls */
-  .inp, select, textarea {
-    width: 100%; background: #12141a; border: 1px solid var(--line-strong); color: var(--fg);
-    border-radius: 8px; padding: 10px 12px; font-size: 13.5px; outline: none; font-family: inherit;
-    transition: border-color .15s, box-shadow .15s;
+  /* ================= WP-LOGIN SCREEN ================= */
+  .login-page {
+    min-height: 100vh; background: var(--wp-bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px;
   }
-  .inp:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(255,85,26,0.18); }
-  textarea { resize: vertical; line-height: 1.5; }
-  label.lbl { display: block; font-size: 12px; font-weight: 700; color: #e5e7eb; margin-bottom: 4px; }
-  .field-hint { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; line-height: 1.35; }
-  .field { display: flex; flex-direction: column; }
-
-  /* Buttons */
-  .btn {
-    background: var(--accent); color: #fff; border: none; border-radius: 8px;
-    padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    transition: opacity .15s, transform .1s;
+  .login-wrap { width: 320px; max-width: 100%; }
+  .login-brand {
+    text-align: center; margin-bottom: 20px; font-size: 20px; font-weight: 700; color: var(--wp-text);
   }
-  .btn:hover { opacity: 0.92; }
-  .btn:active { transform: translateY(1px); }
-  .btn-light { background: var(--fg); color: #111; }
-  .btn-ghost {
-    background: rgba(255,255,255,0.04); color: var(--fg); border: 1px solid var(--line-strong);
-    border-radius: 8px; padding: 8px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer;
-    text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all .15s;
+  .login-brand span {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 50%; background: var(--wp-bar); color: #fff;
+    font-size: 18px; font-weight: 700; margin-bottom: 6px;
   }
-  .btn-ghost:hover { border-color: var(--accent); color: #fff; background: rgba(255,85,26,0.08); }
-  .btn-ghost.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn-danger { color: #fca5a5; border-color: rgba(239,68,68,0.35); }
-  .btn-danger:hover { background: rgba(239,68,68,0.16); border-color: #ef4444; color: #fff; }
-  .err { color: #ff7b52; font-size: 12px; min-height: 18px; margin: 6px 0; }
-
-  /* WordPress-style Shell */
-  .wp-shell { display: flex; min-height: 100vh; }
-
-  /* Sidebar */
-  .wp-sidebar {
-    width: var(--sidebar-w); background: var(--sidebar); border-right: 1px solid var(--line);
-    position: fixed; top: 0; left: 0; bottom: 0; z-index: 60;
-    display: flex; flex-direction: column; overflow-y: auto; transition: transform .22s ease;
+  .login-form {
+    background: var(--wp-surface); border: 1px solid var(--wp-border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04); padding: 26px 24px 24px;
   }
-  .sb-brand {
-    height: var(--topbar-h); padding: 0 16px; display: flex; align-items: center; gap: 10px;
-    border-bottom: 1px solid var(--line); flex-shrink: 0;
+  .login-form label { display: block; font-size: 14px; color: var(--wp-text); margin-bottom: 4px; }
+  .login-form input[type="password"] {
+    width: 100%; font-size: 18px; line-height: 1.3333; padding: 4px 8px;
+    border: 1px solid var(--wp-border-input); border-radius: 4px; background: #fff; color: #2c3338;
+    min-height: 40px; margin-bottom: 14px;
   }
-  .sb-brand-badge {
-    width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: #fff;
-    font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  .login-form input[type="password"]:focus {
+    border-color: var(--wp-link); box-shadow: 0 0 0 1px var(--wp-link); outline: none;
   }
-  .sb-brand-txt { line-height: 1.15; }
-  .sb-brand-txt strong { font-size: 13px; display: block; color: #fff; }
-  .sb-brand-txt span { font-size: 10.5px; color: var(--muted); }
-
-  .sb-nav { padding: 12px 10px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
-  .sb-group-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6b7280; padding: 12px 10px 5px; }
-  .sb-item {
-    width: 100%; border: none; background: transparent; color: #d1d5db;
-    padding: 9px 11px; border-radius: 8px; font-size: 13px; font-weight: 600;
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    cursor: pointer; text-align: left; transition: background .14s, color .14s;
+  .login-error {
+    background: #fff; border: 1px solid var(--wp-border); border-left: 4px solid var(--wp-red);
+    box-shadow: 0 1px 1px rgba(0,0,0,0.04); padding: 10px 12px; margin-bottom: 16px;
+    font-size: 13px; color: var(--wp-text);
   }
-  .sb-item-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-  .sb-item svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; }
-  .sb-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
-  .sb-item.active { background: var(--accent); color: #fff; }
-  .sb-item.active svg { opacity: 1; }
-  .sb-badge {
-    font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
-    background: rgba(255,255,255,0.12); color: #e5e7eb; flex-shrink: 0;
+  .login-back { margin-top: 18px; font-size: 13px; padding: 0 4px; }
+  .login-back a { color: var(--wp-text-muted); }
+  .login-back a:hover { color: var(--wp-link); }
+
+  /* ================= WP BUTTONS ================= */
+  .button, .button-primary {
+    display: inline-block; font-size: 13px; line-height: 2.1538; min-height: 30px;
+    margin: 0; padding: 0 10px; cursor: pointer; border-width: 1px; border-style: solid;
+    border-radius: 3px; white-space: nowrap; text-decoration: none; vertical-align: middle;
   }
-  .sb-item.active .sb-badge { background: rgba(255,255,255,0.22); color: #fff; }
-  .sb-badge.on { background: var(--ok-soft); color: #86efac; }
-
-  .sb-sublist { margin: 2px 0 6px 14px; padding-left: 10px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
-  .sb-subitem {
-    border: none; background: transparent; color: #9ca3af; font-size: 12px; font-weight: 500;
-    padding: 6px 9px; border-radius: 6px; text-align: left; cursor: pointer;
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  .button {
+    color: var(--wp-link); border-color: var(--wp-link); background: #f6f7f7;
   }
-  .sb-subitem:hover { color: #fff; background: rgba(255,255,255,0.05); }
-  .sb-subitem.active { color: #fff; background: rgba(255,85,26,0.22); font-weight: 700; }
-
-  .sb-foot { padding: 12px 10px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
-
-  /* Main Area */
-  .wp-main-wrap { margin-left: var(--sidebar-w); flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  .wp-topbar {
-    height: var(--topbar-h); background: var(--topbar); border-bottom: 1px solid var(--line);
-    padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    position: sticky; top: 0; z-index: 40;
+  .button:hover { background: #f0f0f1; border-color: #0a4b78; color: #0a4b78; }
+  .button-primary {
+    background: var(--wp-link); border-color: var(--wp-link); color: #fff;
   }
-  .tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .tb-title { font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tb-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .menu-btn {
-    display: none; border: 1px solid var(--line-strong); background: transparent; color: #fff;
-    border-radius: 7px; padding: 6px 9px; font-size: 15px; cursor: pointer; line-height: 1;
+  .button-primary:hover { background: var(--wp-link-hover); border-color: var(--wp-link-hover); color: #fff; }
+  .button-large { min-height: 32px; line-height: 2.3077; padding: 0 14px; font-size: 13px; }
+  .submitdelete {
+    color: var(--wp-red-text); background: none; border: none; padding: 0; cursor: pointer;
+    font-size: 13px; text-decoration: none;
   }
-  .status-pill {
-    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-    background: var(--accent-soft); color: #ff8c66; border: 1px solid rgba(255,85,26,0.35);
-    display: inline-flex; align-items: center; gap: 6px;
+  .submitdelete:hover { color: var(--wp-red); text-decoration: underline; }
+
+  /* ================= WP ADMIN BAR (TOP) ================= */
+  #wpadminbar {
+    position: fixed; top: 0; left: 0; right: 0; height: var(--wp-bar-h);
+    background: var(--wp-bar); color: #f0f0f1; z-index: 9999;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px;
   }
-  .status-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-  .status-ok { background: var(--ok-soft); color: #86efac; border-color: rgba(34,197,94,0.35); }
-
-  .wp-content { padding: 24px 26px 70px; max-width: 1080px; width: 100%; }
-  .page-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-  .page-head h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-  .page-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
-
-  /* Cards & Grids */
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-  .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
-  .card-head h2 { font-size: 16px; font-weight: 700; }
-  .card-head .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .grid { display: grid; gap: 16px; }
-  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
-  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; cursor: pointer; transition: border-color .15s, transform .12s; }
-  .kpi:hover { border-color: var(--accent); transform: translateY(-1px); }
-  .kpi-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-  .kpi-val { font-size: 28px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
-  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
-
-  /* Sections Selector Bar (WordPress-style sub-tabs) */
-  .sec-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .sec-btn {
-    background: var(--card); color: #d1d5db; border: 1px solid var(--line-strong);
-    border-radius: 8px; padding: 8px 13px; font-size: 12.5px; font-weight: 600;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all .15s;
+  .ab-group { display: flex; align-items: center; height: 100%; }
+  .ab-item {
+    display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 10px;
+    color: #f0f0f1; text-decoration: none; background: transparent; border: none;
+    cursor: pointer; font-size: 13px; font-family: inherit;
   }
-  .sec-btn .num { font-size: 10.5px; font-family: monospace; color: var(--muted); }
-  .sec-btn:hover { border-color: var(--accent); color: #fff; }
-  .sec-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .sec-btn.active .num { color: rgba(255,255,255,0.85); }
-  .sec-btn.add-btn { border-style: dashed; color: #ff9c7a; border-color: rgba(255,85,26,0.45); }
-  .sec-btn.add-btn:hover { background: var(--accent-soft); color: #fff; }
+  .ab-item:hover { background: var(--wp-submenu); color: var(--wp-blue-light); }
+  .ab-badge {
+    font-size: 11px; padding: 1px 7px; border-radius: 2px; background: var(--wp-submenu); color: #f0f0f1;
+  }
+  .ab-badge.connected { color: #68de7c; }
+  .ab-badge.local { color: #f0c33c; }
+  #wp-menu-toggle { display: none; }
 
-  .where-pill {
-    display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700;
-    padding: 3px 9px; border-radius: 6px; background: rgba(255,255,255,0.07); color: #d1d5db;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* ================= WP LEFT SIDEBAR (#adminmenu) ================= */
+  #adminmenuback {
+    position: fixed; top: var(--wp-bar-h); bottom: 0; left: 0; width: var(--wp-menu-w);
+    background: var(--wp-bar); z-index: 9990; overflow-y: auto;
+  }
+  #adminmenu { list-style: none; margin: 12px 0; padding: 0; }
+  #adminmenu li.wp-menu-separator { height: 5px; margin: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  #adminmenu .wp-menu-btn {
+    width: 100%; display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+    background: transparent; border: none; color: #f0f0f1; font-size: 13px; font-weight: 400;
+    text-align: left; cursor: pointer; position: relative; font-family: inherit; line-height: 1.4;
+  }
+  #adminmenu .wp-menu-btn:hover { background: #191e23; color: var(--wp-blue-light); }
+  #adminmenu .wp-menu-btn svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.72; }
+  #adminmenu .wp-menu-btn:hover svg { opacity: 1; }
+  #adminmenu .wp-menu-btn.current {
+    background: var(--wp-link); color: #fff; font-weight: 600;
+  }
+  #adminmenu .wp-menu-btn.current svg { opacity: 1; }
+  #adminmenu .wp-menu-btn.current::after {
+    content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    border: 8px solid transparent; border-right-color: var(--wp-bg);
+  }
+  .update-plugins {
+    display: inline-block; vertical-align: top; margin-left: auto;
+    padding: 0 5px; min-width: 18px; height: 18px; border-radius: 9px;
+    background: var(--wp-red); color: #fff; font-size: 10px; line-height: 18px; text-align: center; font-weight: 600;
+  }
+  .awaiting-mod { background: var(--wp-green); }
+  .wp-submenu { list-style: none; margin: 0; padding: 6px 0; background: var(--wp-submenu); }
+  .wp-submenu button {
+    width: 100%; background: transparent; border: none; color: rgba(240,246,252,0.75);
+    padding: 5px 12px 5px 34px; font-size: 12.5px; text-align: left; cursor: pointer; font-family: inherit;
+  }
+  .wp-submenu button:hover { color: var(--wp-blue-light); }
+  .wp-submenu button.current { color: #fff; font-weight: 600; }
+
+  /* ================= MAIN CONTENT (#wpcontent) ================= */
+  #wpcontent {
+    margin-left: var(--wp-menu-w); padding-top: var(--wp-bar-h); min-height: 100vh;
+  }
+  #wpbody-content { padding: 14px 22px 60px; max-width: 1120px; }
+
+  .wrap-head {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 6px 0 14px;
+  }
+  .wrap-head h1 {
+    font-size: 23px; font-weight: 400; margin: 0; padding: 0; color: var(--wp-text); line-height: 1.3;
+  }
+  .page-title-action {
+    display: inline-block; padding: 4px 8px; font-size: 13px; font-weight: 600;
+    border: 1px solid var(--wp-link); border-radius: 2px; background: #f6f7f7; color: var(--wp-link);
+    cursor: pointer; text-decoration: none;
+  }
+  .page-title-action:hover { background: #f0f0f1; border-color: #0a4b78; color: #0a4b78; }
+
+  /* WP Notices */
+  .notice {
+    background: #fff; border: 1px solid var(--wp-border); border-left: 4px solid var(--wp-green);
+    box-shadow: 0 1px 1px rgba(0,0,0,0.04); padding: 9px 12px; margin: 0 0 14px;
+    display: flex; align-items: center; justify-content: space-between; font-size: 13px;
+  }
+  .notice-error { border-left-color: var(--wp-red); }
+  .notice-dismiss {
+    background: none; border: none; color: #787c82; cursor: pointer; font-size: 16px; line-height: 1; padding: 0 4px;
+  }
+  .notice-dismiss:hover { color: var(--wp-red-text); }
+
+  /* WP Postbox / Meta Box */
+  .postbox {
+    background: var(--wp-surface); border: 1px solid var(--wp-border);
+    box-shadow: 0 1px 1px rgba(0,0,0,0.04); margin-bottom: 18px;
+  }
+  .postbox-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; border-bottom: 1px solid var(--wp-border); background: #fff;
+  }
+  .postbox-header h2 { font-size: 14px; font-weight: 600; margin: 0; color: var(--wp-text); }
+  .postbox .inside { padding: 12px 14px; }
+
+  /* Dashboard 2-col grid */
+  .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .glance-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .glance-list li button {
+    background: none; border: none; padding: 0; color: var(--wp-link); font-size: 13px; cursor: pointer; font-family: inherit;
+  }
+  .glance-list li button:hover { color: var(--wp-link-hover); text-decoration: underline; }
+
+  /* Classic WP Form Table */
+  table.form-table { width: 100%; border-collapse: collapse; margin: 0; }
+  table.form-table th {
+    width: 200px; text-align: left; vertical-align: top; padding: 12px 10px 12px 0;
+    font-weight: 600; font-size: 13px; color: var(--wp-text);
+  }
+  table.form-table td { padding: 10px 0; vertical-align: top; }
+  .regular-text, .large-text, select.wp-select {
+    font-family: inherit; font-size: 14px; line-height: 1.5; color: #2c3338;
+    background: #fff; border: 1px solid var(--wp-border-input); border-radius: 4px;
+    padding: 4px 8px; min-height: 30px; width: 100%; max-width: 520px;
+  }
+  .large-text { max-width: 680px; }
+  .regular-text:focus, .large-text:focus, select.wp-select:focus {
+    border-color: var(--wp-link); box-shadow: 0 0 0 1px var(--wp-link); outline: none;
+  }
+  p.description { margin: 4px 0 0; font-size: 12.5px; color: var(--wp-text-muted); font-style: normal; }
+
+  /* Section filter bar (WP subsubsub style + button tabs) */
+  .subsubsub {
+    list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .subsubsub button {
+    background: #fff; border: 1px solid var(--wp-border); border-radius: 3px;
+    padding: 5px 10px; font-size: 13px; color: var(--wp-link); cursor: pointer; font-family: inherit;
+  }
+  .subsubsub button:hover { border-color: var(--wp-link); color: var(--wp-link-hover); }
+  .subsubsub button.current {
+    background: var(--wp-link); border-color: var(--wp-link); color: #fff; font-weight: 600;
+  }
+  .subsubsub button.add-sec { border-style: dashed; color: var(--wp-text); }
+
+  /* Classic WP List Table */
+  .wp-list-table {
+    width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--wp-border);
+    box-shadow: 0 1px 1px rgba(0,0,0,0.04); font-size: 13px;
+  }
+  .wp-list-table th, .wp-list-table td {
+    padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid #f0f0f1;
+  }
+  .wp-list-table thead th, .wp-list-table tfoot th {
+    font-weight: 400; color: var(--wp-text); border-bottom: 1px solid var(--wp-border);
+    background: #fff; font-size: 13px;
+  }
+  .wp-list-table tfoot th { border-top: 1px solid var(--wp-border); border-bottom: none; }
+  .wp-list-table tbody tr:nth-child(odd) { background: #f6f7f7; }
+  .wp-list-table tbody tr:hover { background: #f0f6fc; }
+  .row-actions { margin-top: 4px; font-size: 12px; color: #a7aaad; display: flex; gap: 6px; flex-wrap: wrap; }
+  .row-actions button {
+    background: none; border: none; padding: 0; color: var(--wp-link); cursor: pointer; font-size: 12px; font-family: inherit;
+  }
+  .row-actions button:hover { text-decoration: underline; }
+  .row-actions button.submitdelete { color: var(--wp-red-text); }
+
+  .major-publishing-actions {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: #f6f7f7; border-top: 1px solid var(--wp-border);
   }
 
-  .actions-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
-
-  /* Orders & Projects list rows */
-  .item-row { background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-  .toast { position: fixed; bottom: 22px; right: 22px; background: #fff; color: #0b0b0c; padding: 11px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; box-shadow: 0 14px 36px rgba(0,0,0,0.5); display: none; z-index: 99; }
-  .toast.show { display: block; }
-
-  /* Mobile overlay backdrop */
-  .sb-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 55; }
-  .sb-backdrop.show { display: block; }
-
-  @media (max-width: 900px) {
-    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .status-tag {
+    display: inline-block; padding: 2px 7px; border-radius: 3px; font-size: 11.5px; font-weight: 600;
+    background: #dcdcde; color: #2c3338;
   }
+  .status-tag.new { background: #fcf0f1; color: #8a2424; border: 1px solid #f0b8b9; }
+  .status-tag.prog { background: #fcf9e8; color: #614200; border: 1px solid #f0e1a1; }
+  .status-tag.done { background: #edfaef; color: #005c12; border: 1px solid #b8e6bf; }
+
+  .table-scroll { overflow-x: auto; }
+  .mobile-overlay { display: none; position: fixed; inset: var(--wp-bar-h) 0 0 0; background: rgba(0,0,0,0.4); z-index: 9985; }
+  .mobile-overlay.open { display: block; }
+
   @media (max-width: 820px) {
-    .wp-sidebar { transform: translateX(-100%); }
-    .wp-sidebar.open { transform: translateX(0); }
-    .wp-main-wrap { margin-left: 0; }
-    .menu-btn { display: inline-flex; }
-    .wp-content { padding: 18px 14px 60px; }
-    .row2 { grid-template-columns: 1fr; }
+    :root { --wp-bar-h: 46px; }
+    #wp-menu-toggle { display: inline-flex; }
+    #adminmenuback { transform: translateX(-100%); transition: transform .18s ease; }
+    #adminmenuback.open { transform: translateX(0); }
+    #wpcontent { margin-left: 0; }
+    #wpbody-content { padding: 12px 12px 50px; }
+    .dash-grid { grid-template-columns: 1fr; }
+    table.form-table, table.form-table tbody, table.form-table tr, table.form-table th, table.form-table td { display: block; width: 100%; }
+    table.form-table th { padding: 10px 0 4px; }
+    table.form-table td { padding: 0 0 10px; }
+    .regular-text, .large-text, select.wp-select { max-width: 100%; }
   }
 </style>
 </head>
 <body>
 
-<!-- Login Gate -->
-<div id="gate-view" class="gate-wrap">
-  <div class="gate">
-    <div class="gate-logo">SG</div>
-    <div class="eyebrow">WordPress-Style Admin</div>
-    <h1>/control</h1>
-    <p class="sub">Enter your admin password to manage sections, projects, live deals, contacts &amp; orders.</p>
-    <form id="login-form" onsubmit="return doLogin(event)">
-      <input class="inp" id="pw-input" type="password" placeholder="Admin password" autocomplete="current-password" autofocus required />
-      <div class="err" id="pw-err"></div>
-      <button class="btn" type="submit" style="width:100%; padding:11px;">Log In to Dashboard →</button>
+<!-- wp-login.php style gate -->
+<div id="gate-view" class="login-page">
+  <div class="login-wrap">
+    <div class="login-brand"><span>SG</span><div>Syed Ghazi</div></div>
+    <div id="pw-err" class="login-error hidden"></div>
+    <form class="login-form" onsubmit="return doLogin(event)">
+      <label for="pw-input">Password</label>
+      <input id="pw-input" type="password" autocomplete="current-password" autofocus required />
+      <button type="submit" class="button-primary button-large" style="width:100%;">Log In</button>
     </form>
-    <div style="margin-top:16px;">
-      <a class="btn-ghost" href="/">← Back to Live Portfolio</a>
-    </div>
+    <div class="login-back"><a href="/">← Go to Syed Ghazi</a></div>
   </div>
 </div>
 
-<!-- WordPress-Style Dashboard Shell -->
-<div id="admin-view" class="wp-shell hidden">
-  <div id="sb-backdrop" class="sb-backdrop" onclick="toggleMobileSidebar(false)"></div>
-
-  <aside id="wp-sidebar" class="wp-sidebar">
-    <div class="sb-brand">
-      <div class="sb-brand-badge">SG</div>
-      <div class="sb-brand-txt">
-        <strong>Syed Ghazi</strong>
-        <span>Portfolio CMS</span>
-      </div>
+<!-- wp-admin shell -->
+<div id="admin-view" class="hidden">
+  <header id="wpadminbar">
+    <div class="ab-group">
+      <button type="button" id="wp-menu-toggle" class="ab-item" onclick="toggleMenu()" aria-label="Menu">☰</button>
+      <a href="/" target="_blank" rel="noopener" class="ab-item"><strong>Syed Ghazi</strong> ↗</a>
+      <span id="db-badge" class="ab-item"><span class="ab-badge">Checking…</span></span>
     </div>
-    <nav class="sb-nav" id="sidebar-nav"></nav>
-    <div class="sb-foot">
-      <a class="btn-ghost" href="/" target="_blank" rel="noopener" style="justify-content:center;">View Live Site ↗</a>
-      <button class="btn-ghost" onclick="doLock()" style="justify-content:center;">Log Out</button>
+    <div class="ab-group">
+      <button type="button" class="ab-item" onclick="doLock()">Log Out</button>
     </div>
-  </aside>
+  </header>
 
-  <div class="wp-main-wrap">
-    <header class="wp-topbar">
-      <div class="tb-left">
-        <button class="menu-btn" type="button" onclick="toggleMobileSidebar()" aria-label="Menu">☰</button>
-        <div class="tb-title" id="topbar-title">Dashboard</div>
-      </div>
-      <div class="tb-right">
-        <span id="db-badge" class="status-pill">Checking D1...</span>
-        <a class="btn-ghost" href="/" target="_blank" rel="noopener" style="padding:6px 11px;font-size:12px;">Live Site ↗</a>
-      </div>
-    </header>
+  <div id="mobile-overlay" class="mobile-overlay" onclick="toggleMenu(false)"></div>
 
-    <main class="wp-content" id="tab-content"></main>
-  </div>
+  <nav id="adminmenuback" aria-label="Main menu">
+    <ul id="adminmenu"></ul>
+  </nav>
+
+  <main id="wpcontent">
+    <div id="wpbody-content">
+      <div id="notice-area"></div>
+      <div id="tab-content"></div>
+    </div>
+  </main>
 </div>
-
-<div class="toast" id="toast"></div>
 
 <script>
 const DEFAULT_PW_HASH = "ea48475829993c97acaec1f56357e6500ba3441b5c37411e338976e14a0fa369";
@@ -271,17 +340,20 @@ const STORE_KEY = "syed_ghazi_portfolio_v9";
 const SESSION_KEY = "sg_control_unlocked_v1";
 const D1_SQL = "CREATE TABLE IF NOT EXISTS profile ( id INTEGER PRIMARY KEY CHECK (id = 1), name TEXT NOT NULL, role TEXT NOT NULL, qualification TEXT DEFAULT '', status TEXT DEFAULT 'AVAILABLE WORLDWIDE', bio TEXT DEFAULT '', photo_url TEXT DEFAULT '', updated_at TEXT DEFAULT CURRENT_TIMESTAMP ); CREATE TABLE IF NOT EXISTS chapters ( id TEXT PRIMARY KEY, title TEXT NOT NULL, sub TEXT DEFAULT '', desc TEXT DEFAULT '', cta TEXT DEFAULT '', list_title TEXT DEFAULT '', list_json TEXT DEFAULT '[]' ); CREATE TABLE IF NOT EXISTS contacts ( key TEXT PRIMARY KEY, value TEXT DEFAULT '' ); CREATE TABLE IF NOT EXISTS projects ( id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT DEFAULT 'Website', location TEXT DEFAULT '', description TEXT DEFAULT '', url TEXT DEFAULT '', image_url TEXT DEFAULT '', created_at TEXT DEFAULT CURRENT_TIMESTAMP ); CREATE TABLE IF NOT EXISTS orders ( id TEXT PRIMARY KEY, client_name TEXT NOT NULL, client_contact TEXT NOT NULL, project_type TEXT NOT NULL, budget TEXT DEFAULT '', timeline TEXT DEFAULT '', ref_link TEXT DEFAULT '', details TEXT NOT NULL, file_name TEXT DEFAULT '', file_r2_key TEXT DEFAULT '', status TEXT DEFAULT 'New', created_at TEXT DEFAULT CURRENT_TIMESTAMP ); CREATE TABLE IF NOT EXISTS settings ( key TEXT PRIMARY KEY, value TEXT DEFAULT '' );";
 
-const CORE_SECTION_KEYS = ['intro','services','stack','why','trust','hosting','faq','contact'];
-
-const SECTION_META = {
-  intro:    { num:'01', label:'Intro',    where:'Hero Landing Screen — left headline, bio, CTA button & right Core Focus list.' },
-  services: { num:'02', label:'Services', where:'02 Services chapter — main heading, description & capability list.' },
-  stack:    { num:'03', label:'Stack',    where:'03 Tech Stack chapter — heading, overview & tools list on the right.' },
-  why:      { num:'04', label:'Why Me',   where:'04 Why Choose Me chapter — value proposition & advantages list.' },
-  trust:    { num:'05', label:'Trust',    where:'05 Trust & Standards chapter — agreement terms & work standards.' },
-  hosting:  { num:'06', label:'Setup',    where:'06 Complete Launch & Free On-Page SEO chapter — checklist items.' },
-  faq:      { num:'07', label:'FAQ',      where:'07 Quick Answers chapter — common client questions.' },
-  contact:  { num:'08', label:'Contact',  where:'08 Order Live chapter — direct contact heading & How It Works steps.' }
+const CORE_KEYS = ['intro','services','stack','why','trust','hosting','faq','contact'];
+const SECTION_LABELS = {
+  intro:'01 Intro', services:'02 Services', stack:'03 Stack', why:'04 Why Me',
+  trust:'05 Trust', hosting:'06 Setup', faq:'07 FAQ', contact:'08 Contact'
+};
+const SECTION_WHERE = {
+  intro:'Hero screen (left heading, bio, button & Core Focus list)',
+  services:'Services screen (heading, intro & capability rows)',
+  stack:'Stack screen (heading, intro & tools list)',
+  why:'Why Me screen (heading, intro & advantages)',
+  trust:'Trust screen (heading, intro & standards)',
+  hosting:'Setup screen (heading, intro & launch checklist)',
+  faq:'FAQ screen (heading, intro & questions)',
+  contact:'Contact screen (heading, intro & steps)'
 };
 
 const DEFAULT_CHAPTERS = {
@@ -296,17 +368,7 @@ const DEFAULT_CHAPTERS = {
 };
 
 function defaultDeal(){
-  return {
-    enabled: false,
-    autoPopup: true,
-    badge: 'LIMITED DEAL',
-    title: '',
-    description: '',
-    ctaLabel: 'Claim This Deal →',
-    ctaUrl: '',
-    validUntil: '',
-    imageUrl: ''
-  };
+  return { enabled:false, autoPopup:true, badge:'LIMITED DEAL', title:'', description:'', ctaLabel:'Claim This Deal →', ctaUrl:'', validUntil:'', imageUrl:'' };
 }
 
 let state = {
@@ -320,38 +382,44 @@ let state = {
 };
 
 let activeTab = 'dashboard';
-let activeSectionKey = 'intro';
-let addingSection = false;
+let activeSec = 'intro';
+let addingSec = false;
 let dbConnected = false;
 
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600); }
-function ensureDeal(){ if(!state.deal || typeof state.deal !== 'object') state.deal = defaultDeal(); return state.deal; }
-function sectionKeys(){ return Object.keys(state.chapters); }
-function getSecLabel(k){ return SECTION_META[k] ? SECTION_META[k].label : k.charAt(0).toUpperCase() + k.slice(1).replace(/[_-]/g,' '); }
-function getSecNum(k, idx){ return SECTION_META[k] ? SECTION_META[k].num : String(idx + 1).padStart(2,'0'); }
-function getSecWhere(k){ return SECTION_META[k] ? SECTION_META[k].where : `Custom section ("${k}") stored live in Cloudflare D1.`; }
+function ensureDeal(){ if(!state.deal || typeof state.deal!=='object') state.deal = defaultDeal(); return state.deal; }
+function secKeys(){ return Object.keys(state.chapters); }
+function secLabel(k){ return SECTION_LABELS[k] || k; }
+function secWhere(k){ return SECTION_WHERE[k] || `Custom section (${k})`; }
 
-function toggleMobileSidebar(force){
-  const sb = document.getElementById('wp-sidebar');
-  const bd = document.getElementById('sb-backdrop');
-  const open = typeof force === 'boolean' ? force : !sb.classList.contains('open');
-  sb.classList.toggle('open', open);
-  bd.classList.toggle('show', open);
+function showNotice(msg, isErr){
+  const el = document.getElementById('notice-area');
+  if(!el) return;
+  el.innerHTML = `<div class="notice${isErr?' notice-error':''}"><span>${esc(msg)}</span><button type="button" class="notice-dismiss" onclick="this.parentElement.remove()">×</button></div>`;
+  clearTimeout(window._nt);
+  window._nt = setTimeout(()=>{ if(el) el.innerHTML=''; }, 4000);
+}
+
+function toggleMenu(force){
+  const m = document.getElementById('adminmenuback');
+  const o = document.getElementById('mobile-overlay');
+  const open = typeof force === 'boolean' ? force : !m.classList.contains('open');
+  m.classList.toggle('open', open);
+  o.classList.toggle('open', open);
 }
 
 function goTab(tab, secKey){
   activeTab = tab;
   if (tab === 'sections') {
-    if (secKey === '__new__') { addingSection = true; }
+    if (secKey === '__new__') { addingSec = true; }
     else {
-      addingSection = false;
-      if (secKey && state.chapters[secKey]) activeSectionKey = secKey;
-      else if (!state.chapters[activeSectionKey]) activeSectionKey = sectionKeys()[0] || 'intro';
+      addingSec = false;
+      if (secKey && state.chapters[secKey]) activeSec = secKey;
+      else if (!state.chapters[activeSec]) activeSec = secKeys()[0] || 'intro';
     }
   }
-  toggleMobileSidebar(false);
-  renderSidebar();
+  toggleMenu(false);
+  renderMenu();
   renderTab();
 }
 
@@ -362,8 +430,7 @@ async function sha256Hex(str){
 
 function loadLocal(){
   try {
-    const raw = localStorage.getItem(STORE_KEY);
-    if (!raw) return;
+    const raw = localStorage.getItem(STORE_KEY); if (!raw) return;
     const p = JSON.parse(raw);
     if (p.auth && p.auth.pwHash) state.auth.pwHash = p.auth.pwHash;
     if (p.profile) state.profile = { ...state.profile, ...p.profile };
@@ -400,26 +467,26 @@ async function syncFromD1(){
       const j = await or.json();
       if (j.ok && Array.isArray(j.orders)) state.orders = j.orders;
     }
-    badge.textContent = dbConnected ? 'D1 Live Connected' : 'Local Mode';
-    badge.className = dbConnected ? 'status-pill status-ok' : 'status-pill';
+    badge.innerHTML = dbConnected
+      ? '<span class="ab-badge connected">D1 Connected</span>'
+      : '<span class="ab-badge local">Local Mode</span>';
     localStorage.setItem(STORE_KEY, JSON.stringify(state));
-    renderSidebar(); renderTab();
+    renderMenu(); renderTab();
   } catch {
-    badge.textContent = 'Local Mode';
+    badge.innerHTML = '<span class="ab-badge local">Local Mode</span>';
   }
 }
 
 async function persist(msg){
-  msg = msg || 'Saved live!';
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
   try {
     const r = await fetch('/api/site', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ state }) });
     if (r.ok) {
       const j = await r.json();
-      if (j.ok) { toast(msg + ' (D1 Synced)'); return; }
+      if (j.ok) { showNotice(msg + ' — synced to D1.'); return; }
     }
   } catch {}
-  toast(msg + ' (Saved locally)');
+  showNotice(msg + ' — saved locally.');
 }
 
 async function doLogin(e){
@@ -428,10 +495,12 @@ async function doLogin(e){
   const h = await sha256Hex(v);
   if (h === state.auth.pwHash) {
     sessionStorage.setItem(SESSION_KEY, '1');
-    document.getElementById('pw-err').textContent = '';
+    document.getElementById('pw-err').classList.add('hidden');
     showAdmin();
   } else {
-    document.getElementById('pw-err').textContent = 'Incorrect password.';
+    const er = document.getElementById('pw-err');
+    er.innerHTML = '<strong>Error:</strong> Incorrect password.';
+    er.classList.remove('hidden');
   }
   return false;
 }
@@ -444,345 +513,311 @@ function doLock(){
 function showAdmin(){
   document.getElementById('gate-view').classList.add('hidden');
   document.getElementById('admin-view').classList.remove('hidden');
-  renderSidebar(); renderTab(); syncFromD1();
+  renderMenu(); renderTab(); syncFromD1();
 }
 
-const ICONS = {
-  dashboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
-  profile:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
-  sections:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
-  work:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
-  deals:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41 11 3H4v7l9.59 9.59a2 2 0 0 0 2.82 0l4.18-4.18a2 2 0 0 0 0-2.82z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
-  contact:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.1 5.18 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.72c.12.9.34 1.77.65 2.6a2 2 0 0 1-.45 2.11L9 10.7a16 16 0 0 0 4.3 4.3l1.27-1.3a2 2 0 0 1 2.11-.45c.83.31 1.7.53 2.6.65A2 2 0 0 1 22 16.92z"/></svg>',
-  orders:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>',
-  security:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+const DASH_SVG = {
+  dashboard: '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M3.76 17.01h12.48c1.25-1.42 2.01-3.28 2.01-5.32 0-4.5-3.65-8.15-8.15-8.15S1.95 7.19 1.95 11.69c0 2.04.76 3.9 2.01 5.32zm6.24-6.91l3.6-2.4-.9 1.09-2.7 3.31c-.55 0-1-.45-1-1 0-.42.26-.78.63-.92z"/></svg>',
+  sections:  '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M18 3H2v14h16V3zm-2 12H4V5h12v10zM6 7h8v2H6V7zm0 4h5v2H6v-2z"/></svg>',
+  work:      '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M17 4H3c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h14c.55 0 1-.45 1-1V5c0-.55-.45-1-1-1zm-1 10H4V6h12v8zM6 12l2.5-3 2 2.5L12.5 9l1.5 3H6z"/></svg>',
+  deals:     '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M11 2H3v8l7 7 8-8-7-7zM6.5 7C5.67 7 5 6.33 5 5.5S5.67 4 6.5 4 8 4.67 8 5.5 7.33 7 6.5 7z"/></svg>',
+  orders:    '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M15 3H5c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 10H6v-1.5h8V13zm0-3H6V8.5h8V10zm0-3H6V5.5h8V7z"/></svg>',
+  profile:   '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 9.25c-2.27 0-2.73-3.44-2.73-3.44C7 4.02 7.82 2 9.97 2c2.16 0 2.98 2.02 2.71 3.81 0 0-.41 3.44-2.68 3.44zm0 2.57L12.72 10c2.39 0 4.52 2.33 4.52 4.53v2.49s-3.65 1.13-7.24 1.13c-3.65 0-7.24-1.13-7.24-1.13v-2.49c0-2.25 1.94-4.48 4.47-4.48z"/></svg>',
+  contact:   '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M18 5c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h14c.55 0 1-.45 1-1V5zm-1.6.8L10 10.6 3.6 5.8h12.8z"/></svg>',
+  security:  '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M18 12h-2.18c-.17.7-.44 1.35-.81 1.93l1.54 1.54-2.1 2.1-1.54-1.54c-.58.36-1.23.63-1.91.79V19H8v-2.18c-.68-.16-1.33-.43-1.91-.79l-1.54 1.54-2.12-2.12 1.54-1.54c-.36-.58-.63-1.23-.79-1.91H1V9h2.18c.16-.68.43-1.33.79-1.91L2.43 5.55l2.12-2.12 1.54 1.54c.58-.36 1.23-.63 1.91-.79V2h3v2.18c.68.16 1.33.43 1.91.79l1.54-1.54 2.12 2.12-1.54 1.54c.36.58.63 1.23.79 1.91H18v3zm-8-3c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>'
 };
 
-function renderSidebar(){
-  const keys = sectionKeys();
-  const dealOn = !!ensureDeal().enabled;
+function renderMenu(){
+  const keys = secKeys();
   const newOrders = state.orders.filter(o => (o.status||'New') === 'New').length;
+  const dealOn = !!ensureDeal().enabled;
 
-  const btn = (k, lbl, badge='', badgeCls='') =>
-    `<button class="sb-item${activeTab===k?' active':''}" onclick="goTab('${k}')">
-       <span class="sb-item-left">${ICONS[k]||''}<span>${lbl}</span></span>
-       ${badge ? `<span class="sb-badge${badgeCls?' '+badgeCls:''}">${badge}</span>` : ''}
-     </button>`;
+  const item = (k, lbl, badgeHtml='') =>
+    `<li><button type="button" class="wp-menu-btn${activeTab===k?' current':''}" onclick="goTab('${k}')">${DASH_SVG[k]||''}<span>${lbl}</span>${badgeHtml}</button></li>`;
 
   const secSub = activeTab === 'sections' ? `
-    <div class="sb-sublist">
-      ${keys.map((k,i) => `<button class="sb-subitem${!addingSection && activeSectionKey===k?' active':''}" onclick="goTab('sections','${esc(k)}')">
-        <span>${getSecNum(k,i)} · ${esc(getSecLabel(k))}</span>
-      </button>`).join('')}
-      <button class="sb-subitem${addingSection?' active':''}" onclick="goTab('sections','__new__')" style="color:#ff9c7a;font-weight:700;">
-        <span>+ Add New Section</span>
-      </button>
-    </div>` : '';
+    <ul class="wp-submenu">
+      ${keys.map(k => `<li><button type="button" class="${!addingSec && activeSec===k?'current':''}" onclick="goTab('sections','${esc(k)}')">${esc(secLabel(k))}</button></li>`).join('')}
+      <li><button type="button" class="${addingSec?'current':''}" onclick="goTab('sections','__new__')">Add New</button></li>
+    </ul>` : '';
 
-  document.getElementById('sidebar-nav').innerHTML = `
-    <div class="sb-group-lbl">Overview</div>
-    ${btn('dashboard','Dashboard')}
-    ${btn('orders','Orders', state.orders.length ? (newOrders || state.orders.length) : '')}
-    <div class="sb-group-lbl">Content (CMS)</div>
-    ${btn('profile','Profile')}
-    ${btn('sections','Sections', keys.length)}
+  document.getElementById('adminmenu').innerHTML = `
+    ${item('dashboard','Dashboard')}
+    <li class="wp-menu-separator"></li>
+    ${item('sections','Sections')}
     ${secSub}
-    ${btn('work','My Work', state.projects.length || '')}
-    ${btn('deals','Live Deal', dealOn ? 'ON' : 'OFF', dealOn ? 'on' : '')}
-    <div class="sb-group-lbl">Settings</div>
-    ${btn('contact','Contact & Socials')}
-    ${btn('security','DB & Security')}
+    ${item('work','My Work')}
+    ${item('orders','Orders', newOrders ? `<span class="update-plugins">${newOrders}</span>` : '')}
+    ${item('deals','Live Deal', dealOn ? `<span class="update-plugins awaiting-mod">ON</span>` : '')}
+    <li class="wp-menu-separator"></li>
+    ${item('profile','Profile')}
+    ${item('contact','Contact')}
+    ${item('security','Settings')}
   `;
-
-  const titles = {
-    dashboard:'Dashboard', profile:'Profile Details',
-    sections: addingSection ? 'Sections / Add New' : `Sections / ${getSecLabel(activeSectionKey)}`,
-    work:'My Work (Projects)', deals:'Live Deal & Popup Ad',
-    contact:'Contact & Socials', orders:'Client Orders', security:'Database & Security'
-  };
-  document.getElementById('topbar-title').textContent = titles[activeTab] || 'Dashboard';
 }
 
 function renderTab(){
   const el = document.getElementById('tab-content');
-  const keys = sectionKeys();
+  const keys = secKeys();
+  const dealOn = !!ensureDeal().enabled;
 
   if (activeTab === 'dashboard') {
-    const dealOn = !!ensureDeal().enabled;
     const newOrders = state.orders.filter(o => (o.status||'New') === 'New').length;
     el.innerHTML = `
-      <div class="page-head">
-        <div>
-          <h1>Welcome back, ${esc((state.profile.name||'Syed').split(' ')[0])}</h1>
-          <p>Manage your live 3D portfolio content, sections, deals, and incoming client orders.</p>
-        </div>
-        <button class="btn" onclick="goTab('sections','intro')">Edit Sections →</button>
-      </div>
-      <div class="kpi-grid">
-        <div class="kpi" onclick="goTab('sections','intro')">
-          <div class="kpi-lbl">Site Sections</div>
-          <div class="kpi-val">${keys.length}</div>
-          <div class="kpi-sub">Click any section button to edit</div>
-        </div>
-        <div class="kpi" onclick="goTab('work')">
-          <div class="kpi-lbl">My Work Projects</div>
-          <div class="kpi-val">${state.projects.length}</div>
-          <div class="kpi-sub">Live portfolio cards</div>
-        </div>
-        <div class="kpi" onclick="goTab('orders')">
-          <div class="kpi-lbl">Client Orders</div>
-          <div class="kpi-val">${state.orders.length}</div>
-          <div class="kpi-sub">${newOrders} new pending</div>
-        </div>
-        <div class="kpi" onclick="goTab('deals')">
-          <div class="kpi-lbl">Live Deal Popup</div>
-          <div class="kpi-val" style="color:${dealOn?'#86efac':'#9ca3af'}">${dealOn?'ON':'OFF'}</div>
-          <div class="kpi-sub">${dealOn ? esc(state.deal.badge||'ACTIVE') : 'Currently hidden'}</div>
-        </div>
-      </div>
-      <div class="row2">
-        <div class="card">
-          <div class="card-head"><div><h2>Quick Section Edit</h2><div class="sub">Jump straight into any page section</div></div></div>
-          <div class="sec-bar" style="margin-bottom:0;">
-            ${keys.map((k,i) => `<button class="sec-btn" onclick="goTab('sections','${esc(k)}')"><span class="num">${getSecNum(k,i)}</span>${esc(getSecLabel(k))}</button>`).join('')}
-            <button class="sec-btn add-btn" onclick="goTab('sections','__new__')">+ Add Section</button>
+      <div class="wrap-head"><h1>Dashboard</h1></div>
+      <div class="dash-grid">
+        <div class="postbox">
+          <div class="postbox-header"><h2>At a Glance</h2></div>
+          <div class="inside">
+            <ul class="glance-list">
+              <li><button onclick="goTab('sections','intro')">${keys.length} Sections</button></li>
+              <li><button onclick="goTab('work')">${state.projects.length} Projects</button></li>
+              <li><button onclick="goTab('orders')">${state.orders.length} Orders (${newOrders} New)</button></li>
+              <li><button onclick="goTab('deals')">Live Deal: ${dealOn?'ON':'OFF'}</button></li>
+            </ul>
+            <p class="description" style="margin-top:14px;">Database: ${dbConnected ? 'Cloudflare D1 connected' : 'Local browser storage'}.</p>
           </div>
         </div>
-        <div class="card">
-          <div class="card-head"><div><h2>Recent Orders</h2><div class="sub">Latest client submissions</div></div><button class="btn-ghost" onclick="goTab('orders')">View All</button></div>
-          <div class="grid" style="gap:10px;">
-            ${state.orders.slice(0,3).map(o => `<div class="item-row" style="padding:10px 12px;">
-              <div><strong style="font-size:13px;">${esc(o.name)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(o.type)}</div></div>
-              <span class="status-pill">${esc(o.status||'New')}</span>
-            </div>`).join('') || '<div style="font-size:13px;color:var(--muted);">No orders yet. New submissions appear here live.</div>'}
+        <div class="postbox">
+          <div class="postbox-header"><h2>Sections</h2></div>
+          <div class="inside">
+            <ul class="subsubsub" style="margin:0;">
+              ${keys.map(k => `<li><button onclick="goTab('sections','${esc(k)}')">${esc(secLabel(k))}</button></li>`).join('')}
+              <li><button class="add-sec" onclick="goTab('sections','__new__')">+ Add New</button></li>
+            </ul>
           </div>
+        </div>
+      </div>
+      <div class="postbox">
+        <div class="postbox-header"><h2>Recent Orders</h2><button class="button" onclick="goTab('orders')">View All</button></div>
+        <div class="table-scroll">
+          <table class="wp-list-table">
+            <thead><tr><th>Client</th><th>Service</th><th>Status</th></tr></thead>
+            <tbody>
+              ${state.orders.slice(0,5).map(o => {
+                const st = o.status||'New';
+                const cls = st==='Done'?'done':(st==='In Progress'?'prog':'new');
+                return `<tr><td><strong>${esc(o.name)}</strong></td><td>${esc(o.type)}</td><td><span class="status-tag ${cls}">${esc(st)}</span></td></tr>`;
+              }).join('') || '<tr><td colspan="3">No orders found.</td></tr>'}
+            </tbody>
+          </table>
         </div>
       </div>
     `;
-  } else if (activeTab === 'profile') {
-    el.innerHTML = `
-      <div class="page-head"><div><h1>Profile Details</h1><p>Shown on your portfolio header, intro metadata, and SEO identity.</p></div></div>
-      <div class="card grid">
-        <div class="row2">
-          <div class="field"><label class="lbl">Full Name</label><span class="field-hint">Displayed in header &amp; Google title</span><input class="inp" id="pf-name" value="${esc(state.profile.name)}" /></div>
-          <div class="field"><label class="lbl">Status Badge</label><span class="field-hint">Uppercase badge under hero title</span><input class="inp" id="pf-status" value="${esc(state.profile.status)}" /></div>
-        </div>
-        <div class="field"><label class="lbl">Role / Title</label><span class="field-hint">e.g. Web Developer &amp; Software Developer</span><input class="inp" id="pf-role" value="${esc(state.profile.role)}" /></div>
-        <div class="field"><label class="lbl">Short Bio</label><span class="field-hint">Concise summary shown in profile &amp; search snippets</span><textarea class="inp" id="pf-bio" rows="3">${esc(state.profile.bio)}</textarea></div>
-        <div class="actions-row">
-          <span style="font-size:12px;color:var(--muted);">Syncs straight to Cloudflare D1</span>
-          <button class="btn" onclick="saveProfile()">Save Profile →</button>
-        </div>
-      </div>`;
   } else if (activeTab === 'sections') {
     const bar = `
-      <div class="sec-bar">
-        ${keys.map((k,i) => `<button class="sec-btn${!addingSection && activeSectionKey===k?' active':''}" onclick="goTab('sections','${esc(k)}')"><span class="num">${getSecNum(k,i)}</span>${esc(getSecLabel(k))}</button>`).join('')}
-        <button class="sec-btn add-btn${addingSection?' active':''}" onclick="goTab('sections','__new__')">+ Add New Section</button>
-      </div>`;
+      <ul class="subsubsub">
+        ${keys.map(k => `<li><button class="${!addingSec && activeSec===k?'current':''}" onclick="goTab('sections','${esc(k)}')">${esc(secLabel(k))}</button></li>`).join('')}
+        <li><button class="add-sec${addingSec?' current':''}" onclick="goTab('sections','__new__')">+ Add New</button></li>
+      </ul>`;
 
-    if (addingSection) {
+    if (addingSec) {
       el.innerHTML = `
-        <div class="page-head"><div><h1>Add New Section</h1><p>Create a new custom content section saved directly in your Cloudflare D1 database.</p></div></div>
+        <div class="wrap-head"><h1>Add New Section</h1></div>
         ${bar}
-        <div class="card grid">
-          <div class="card-head"><div><h2>New Section Details</h2><div class="sub">Fill in the heading, subtitle, description &amp; optional right-panel bullets.</div></div></div>
-          <div class="row2">
-            <div class="field"><label class="lbl">Section Key (ID)</label><span class="field-hint">Short lowercase slug (e.g. testimonials, pricing)</span><input class="inp" id="ns-key" placeholder="e.g. testimonials" /></div>
-            <div class="field"><label class="lbl">Eyebrow / Subtitle</label><span class="field-hint">Small uppercase tag above the main title</span><input class="inp" id="ns-sub" placeholder="e.g. CLIENT FEEDBACK" /></div>
+        <div class="postbox">
+          <div class="postbox-header"><h2>New Section</h2></div>
+          <div class="inside">
+            <table class="form-table">
+              <tr><th><label for="ns-key">Slug (ID)</label></th><td><input class="regular-text" id="ns-key" placeholder="testimonials" /><p class="description">Lowercase letters, numbers, dashes only.</p></td></tr>
+              <tr><th><label for="ns-title">Heading</label></th><td><input class="regular-text" id="ns-title" placeholder="What Clients Say." /></td></tr>
+              <tr><th><label for="ns-sub">Subtitle</label></th><td><input class="regular-text" id="ns-sub" placeholder="CLIENT REVIEWS" /></td></tr>
+              <tr><th><label for="ns-desc">Description</label></th><td><textarea class="large-text" id="ns-desc" rows="3"></textarea></td></tr>
+              <tr><th><label for="ns-cta">Button Text</label></th><td><input class="regular-text" id="ns-cta" placeholder="Start a Project →" /></td></tr>
+              <tr><th><label for="ns-lt">Right Column Heading</label></th><td><input class="regular-text" id="ns-lt" placeholder="REVIEWS" /></td></tr>
+              <tr><th><label for="ns-list">List Items</label></th><td><textarea class="large-text" id="ns-list" rows="4"></textarea><p class="description">One item per line.</p></td></tr>
+            </table>
           </div>
-          <div class="field"><label class="lbl">Main Heading (Left Big Title)</label><input class="inp" id="ns-title" placeholder="e.g. What Clients Say." /></div>
-          <div class="field"><label class="lbl">Section Description (Body Text)</label><textarea class="inp" id="ns-desc" rows="3" placeholder="Short paragraph explaining this section..."></textarea></div>
-          <div class="row2">
-            <div class="field"><label class="lbl">Button Text (CTA)</label><input class="inp" id="ns-cta" placeholder="e.g. Start a Project →" /></div>
-            <div class="field"><label class="lbl">Right Panel Heading</label><input class="inp" id="ns-lt" placeholder="e.g. HIGHLIGHTS" /></div>
-          </div>
-          <div class="field"><label class="lbl">Right Panel Bullet Items</label><span class="field-hint">One item per line</span><textarea class="inp" id="ns-list" rows="4" placeholder="Point 1&#10;Point 2&#10;Point 3"></textarea></div>
-          <div class="actions-row">
-            <button class="btn-ghost" onclick="goTab('sections','${esc(activeSectionKey)}')">Cancel</button>
-            <button class="btn" onclick="createSection()">+ Create &amp; Save Section</button>
+          <div class="major-publishing-actions">
+            <button type="button" class="button" onclick="goTab('sections','${esc(activeSec)}')">Cancel</button>
+            <button type="button" class="button-primary" onclick="createSection()">Publish</button>
           </div>
         </div>`;
     } else {
-      const k = activeSectionKey;
+      const k = activeSec;
       const c = state.chapters[k] || { title:'', sub:'', desc:'', cta:'', listTitle:'', list:[] };
-      const isCore = CORE_SECTION_KEYS.includes(k);
+      const isCore = CORE_KEYS.includes(k);
       el.innerHTML = `
-        <div class="page-head">
-          <div>
-            <h1>Sections Editor</h1>
-            <p>Select any section button below to edit its exact headline, intro text, CTA button &amp; right-side bullets.</p>
-          </div>
+        <div class="wrap-head">
+          <h1>Sections</h1>
+          <button type="button" class="page-title-action" onclick="goTab('sections','__new__')">Add New</button>
         </div>
         ${bar}
-        <div class="card grid">
-          <div class="card-head">
-            <div>
-              <h2>${esc(getSecNum(k, keys.indexOf(k)))} — ${esc(getSecLabel(k))}</h2>
-              <div class="sub">${esc(getSecWhere(k))}</div>
-            </div>
-            <span class="where-pill">slug: ${esc(k)}</span>
+        <div class="postbox">
+          <div class="postbox-header">
+            <h2>${esc(secLabel(k))}</h2>
+            <span class="description" style="margin:0;">${esc(secWhere(k))}</span>
           </div>
-          <div class="row2">
-            <div class="field">
-              <label class="lbl">Main Heading (Left Big Title)</label>
-              <span class="field-hint">Appears as the large bold heading on the left side</span>
-              <input class="inp" id="ch-t" value="${esc(c.title)}" placeholder="Section heading" />
-            </div>
-            <div class="field">
-              <label class="lbl">Eyebrow / Subtitle</label>
-              <span class="field-hint">Small uppercase label directly beneath the heading</span>
-              <input class="inp" id="ch-s" value="${esc(c.sub)}" placeholder="UPPERCASE SUBTITLE" />
-            </div>
+          <div class="inside">
+            <table class="form-table">
+              <tr><th><label for="ch-t">Heading</label></th><td><input class="regular-text" id="ch-t" value="${esc(c.title)}" /><p class="description">Main title on the left side.</p></td></tr>
+              <tr><th><label for="ch-s">Subtitle</label></th><td><input class="regular-text" id="ch-s" value="${esc(c.sub)}" /><p class="description">Uppercase label below the heading.</p></td></tr>
+              <tr><th><label for="ch-d">Description</label></th><td><textarea class="large-text" id="ch-d" rows="3">${esc(c.desc)}</textarea><p class="description">Intro paragraph for this section.</p></td></tr>
+              <tr><th><label for="ch-c">Button Text</label></th><td><input class="regular-text" id="ch-c" value="${esc(c.cta)}" /></td></tr>
+              <tr><th><label for="ch-lt">Right Heading</label></th><td><input class="regular-text" id="ch-lt" value="${esc(c.listTitle)}" /></td></tr>
+              <tr><th><label for="ch-l">List Items</label></th><td><textarea class="large-text" id="ch-l" rows="5">${esc((c.list||[]).join('\n'))}</textarea><p class="description">One item per line.</p></td></tr>
+            </table>
           </div>
-          <div class="field">
-            <label class="lbl">Section Intro Description</label>
-            <span class="field-hint">Short paragraph shown under the heading and subtitle</span>
-            <textarea class="inp" id="ch-d" rows="3" placeholder="Section description...">${esc(c.desc)}</textarea>
-          </div>
-          <div class="row2">
-            <div class="field">
-              <label class="lbl">Primary Button Text (CTA)</label>
-              <span class="field-hint">Black/white rounded action button label</span>
-              <input class="inp" id="ch-c" value="${esc(c.cta)}" placeholder="e.g. Start a Project →" />
-            </div>
-            <div class="field">
-              <label class="lbl">Right Panel Heading</label>
-              <span class="field-hint">Small uppercase heading above the right-side list</span>
-              <input class="inp" id="ch-lt" value="${esc(c.listTitle)}" placeholder="e.g. CORE FOCUS" />
-            </div>
-          </div>
-          <div class="field">
-            <label class="lbl">Right Panel Bullet Items</label>
-            <span class="field-hint">One item per line — shown on the right column of this section</span>
-            <textarea class="inp" id="ch-l" rows="5" placeholder="Bullet item 1&#10;Bullet item 2">${esc((c.list||[]).join('\n'))}</textarea>
-          </div>
-          <div class="actions-row">
-            <div>
-              ${isCore
-                ? `<span style="font-size:12px;color:var(--muted);">Core section — protected from deletion</span>`
-                : `<button class="btn-ghost btn-danger" onclick="deleteSection('${esc(k)}')">Delete Section</button>`}
-            </div>
-            <button class="btn" onclick="saveCurrentSection('${esc(k)}')">Save "${esc(getSecLabel(k))}" →</button>
+          <div class="major-publishing-actions">
+            <div>${isCore ? `<span class="description" style="margin:0;">Slug: <code>${esc(k)}</code></span>` : `<button type="button" class="submitdelete" onclick="deleteSection('${esc(k)}')">Delete Section</button>`}</div>
+            <button type="button" class="button-primary" onclick="saveCurrentSection('${esc(k)}')">Save Changes</button>
           </div>
         </div>`;
     }
   } else if (activeTab === 'work') {
     el.innerHTML = `
-      <div class="page-head"><div><h1>My Work (Projects)</h1><p>Add real client projects to showcase in your portfolio gallery.</p></div></div>
-      <div class="grid">
-        <div class="card grid">
-          <div class="card-head"><div><h2>Add New Project Card</h2></div></div>
-          <div class="row2">
-            <div class="field"><label class="lbl">Project / Business Name</label><input class="inp" id="wk-title" placeholder="e.g. Al-Noor Clinic App" /></div>
-            <div class="field"><label class="lbl">Category</label><input class="inp" id="wk-cat" placeholder="Website / CRM / Store" value="Website" /></div>
-          </div>
-          <div class="row2">
-            <div class="field"><label class="lbl">Client Location</label><input class="inp" id="wk-loc" placeholder="e.g. Lahore / UK" /></div>
-            <div class="field"><label class="lbl">Live URL</label><input class="inp" id="wk-url" placeholder="https://..." /></div>
-          </div>
-          <div class="field"><label class="lbl">Screenshot Image URL (optional)</label><input class="inp" id="wk-img" placeholder="https://..." /></div>
-          <div class="field"><label class="lbl">Project Description</label><textarea class="inp" id="wk-desc" rows="2" placeholder="Business details &amp; what you built for them..."></textarea></div>
-          <div class="actions-row"><span></span><button class="btn" onclick="addProject()">+ Add Project Card</button></div>
+      <div class="wrap-head"><h1>My Work</h1></div>
+      <div class="postbox">
+        <div class="postbox-header"><h2>Add Project</h2></div>
+        <div class="inside">
+          <table class="form-table">
+            <tr><th><label for="wk-title">Title</label></th><td><input class="regular-text" id="wk-title" /></td></tr>
+            <tr><th><label for="wk-cat">Category</label></th><td><input class="regular-text" id="wk-cat" value="Website" /></td></tr>
+            <tr><th><label for="wk-loc">Location</label></th><td><input class="regular-text" id="wk-loc" /></td></tr>
+            <tr><th><label for="wk-url">URL</label></th><td><input class="regular-text" id="wk-url" placeholder="https://" /></td></tr>
+            <tr><th><label for="wk-img">Image URL</label></th><td><input class="regular-text" id="wk-img" placeholder="https://" /></td></tr>
+            <tr><th><label for="wk-desc">Description</label></th><td><textarea class="large-text" id="wk-desc" rows="2"></textarea></td></tr>
+          </table>
         </div>
-        <div class="card grid">
-          <div class="card-head"><div><h2>Saved Projects (${state.projects.length})</h2></div></div>
-          ${state.projects.map((p,i) => `
-            <div class="item-row">
-              <div>
-                <strong>${esc(p.title)}</strong> <span style="font-size:11.5px;color:var(--muted);">(${esc(p.category)}${p.location?' • '+esc(p.location):''})</span>
-                ${p.url?`<div style="font-size:12px;color:#ff8c66;margin-top:3px;">${esc(p.url)}</div>`:''}
-                ${p.description?`<div style="font-size:12.5px;color:#d1d5db;margin-top:4px;">${esc(p.description)}</div>`:''}
-              </div>
-              <button class="btn-ghost btn-danger" onclick="delProject(${i})">Delete</button>
-            </div>`).join('') || '<div style="color:var(--muted);font-size:13px;">No projects yet — My Work stays hidden on live site until you add one.</div>'}
+        <div class="major-publishing-actions">
+          <span></span>
+          <button type="button" class="button-primary" onclick="addProject()">Add Project</button>
         </div>
+      </div>
+      <div class="table-scroll">
+        <table class="wp-list-table">
+          <thead><tr><th>Title</th><th>Category</th><th>Location</th><th>URL</th></tr></thead>
+          <tbody>
+            ${state.projects.map((p,i) => `
+              <tr>
+                <td><strong>${esc(p.title)}</strong>
+                  <div class="row-actions"><button class="submitdelete" onclick="delProject(${i})">Delete</button></div>
+                </td>
+                <td>${esc(p.category)}</td>
+                <td>${esc(p.location)}</td>
+                <td>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a>`:''}</td>
+              </tr>`).join('') || '<tr><td colspan="4">No projects found.</td></tr>'}
+          </tbody>
+        </table>
+      </div>`;
+  } else if (activeTab === 'orders') {
+    el.innerHTML = `
+      <div class="wrap-head"><h1>Orders</h1></div>
+      <div class="table-scroll">
+        <table class="wp-list-table">
+          <thead><tr><th>Client</th><th>Contact</th><th>Service</th><th>Details</th><th>Status</th></tr></thead>
+          <tbody>
+            ${state.orders.length ? state.orders.map((o,i) => {
+              const st = o.status||'New';
+              const cls = st==='Done'?'done':(st==='In Progress'?'prog':'new');
+              return `<tr>
+                <td><strong>${esc(o.name)}</strong>
+                  <div class="row-actions">
+                    <button onclick="cycleOrder(${i})">Change Status</button> |
+                    <button class="submitdelete" onclick="delOrder(${i})">Delete</button>
+                  </div>
+                </td>
+                <td>${esc(o.phone||o.contact||'')}</td>
+                <td>${esc(o.type)}${o.budget?`<br><span class="description">${esc(o.budget)}</span>`:''}</td>
+                <td>${esc(o.details)}</td>
+                <td><span class="status-tag ${cls}">${esc(st)}</span></td>
+              </tr>`;
+            }).join('') : '<tr><td colspan="5">No orders found.</td></tr>'}
+          </tbody>
+          <tfoot><tr><th>Client</th><th>Contact</th><th>Service</th><th>Details</th><th>Status</th></tr></tfoot>
+        </table>
       </div>`;
   } else if (activeTab === 'deals') {
     const d = ensureDeal();
     el.innerHTML = `
-      <div class="page-head"><div><h1>Live Deal &amp; Popup Ad</h1><p>Publish a limited-time offer banner with optional photo upload.</p></div></div>
-      <div class="card grid">
-        <div class="row2">
-          <label style="display:flex;align-items:center;gap:9px;cursor:pointer;font-size:13.5px;font-weight:600;padding:10px 12px;background:var(--card-2);border-radius:8px;border:1px solid var(--line);">
-            <input type="checkbox" id="dl-enabled" ${d.enabled?'checked':''} /> Enable Live Deal Button &amp; Popup
-          </label>
-          <label style="display:flex;align-items:center;gap:9px;cursor:pointer;font-size:13.5px;font-weight:600;padding:10px 12px;background:var(--card-2);border-radius:8px;border:1px solid var(--line);">
-            <input type="checkbox" id="dl-auto" ${d.autoPopup!==false?'checked':''} /> Auto-open Popup on Visit
-          </label>
+      <div class="wrap-head"><h1>Live Deal</h1></div>
+      <div class="postbox">
+        <div class="postbox-header"><h2>Popup Settings</h2></div>
+        <div class="inside">
+          <table class="form-table">
+            <tr><th>Visibility</th><td>
+              <label style="display:inline-flex;align-items:center;gap:6px;margin-right:18px;"><input type="checkbox" id="dl-enabled" ${d.enabled?'checked':''} /> Enable Live Deal</label>
+              <label style="display:inline-flex;align-items:center;gap:6px;"><input type="checkbox" id="dl-auto" ${d.autoPopup!==false?'checked':''} /> Auto-open popup</label>
+            </td></tr>
+            <tr><th><label for="dl-badge">Badge</label></th><td><input class="regular-text" id="dl-badge" value="${esc(d.badge||'LIMITED DEAL')}" /></td></tr>
+            <tr><th><label for="dl-valid">Valid Until</label></th><td><input class="regular-text" id="dl-valid" value="${esc(d.validUntil||'')}" placeholder="31 Dec 2026" /></td></tr>
+            <tr><th><label for="dl-title">Headline</label></th><td><input class="regular-text" id="dl-title" value="${esc(d.title||'')}" /></td></tr>
+            <tr><th><label for="dl-desc">Details</label></th><td><textarea class="large-text" id="dl-desc" rows="3">${esc(d.description||'')}</textarea></td></tr>
+            <tr><th><label for="dl-cta">Button Text</label></th><td><input class="regular-text" id="dl-cta" value="${esc(d.ctaLabel||'Claim This Deal →')}" /></td></tr>
+            <tr><th><label for="dl-url">Custom URL</label></th><td><input class="regular-text" id="dl-url" value="${esc(d.ctaUrl||'')}" placeholder="Leave empty for Order Form" /></td></tr>
+            <tr><th><label for="dl-img">Image</label></th><td>
+              <div style="margin-bottom:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <input type="file" id="dl-file" accept="image/*" onchange="handleDealPhotoUpload(this)" />
+                <button type="button" class="button" onclick="clearDealPhoto()">Remove</button>
+              </div>
+              <input class="regular-text" id="dl-img" value="${esc(d.imageUrl||'')}" oninput="updateDealPreview()" />
+              <img id="dl-preview" src="${esc(d.imageUrl||'')}" alt="" style="display:${d.imageUrl?'block':'none'};margin-top:8px;max-height:140px;border:1px solid #c3c4c7;" />
+            </td></tr>
+          </table>
         </div>
-        <div class="row2">
-          <div class="field"><label class="lbl">Badge / Tag</label><input class="inp" id="dl-badge" value="${esc(d.badge||'LIMITED DEAL')}" placeholder="LIMITED OFFER" /></div>
-          <div class="field"><label class="lbl">Valid Until (optional)</label><input class="inp" id="dl-valid" value="${esc(d.validUntil||'')}" placeholder="e.g. 31 Dec 2026" /></div>
+        <div class="major-publishing-actions">
+          <button type="button" class="submitdelete" onclick="disableDeal()">Turn Off</button>
+          <button type="button" class="button-primary" onclick="saveDealTab()">Save Changes</button>
         </div>
-        <div class="field"><label class="lbl">Deal Headline</label><input class="inp" id="dl-title" value="${esc(d.title||'')}" placeholder="e.g. 20% Off Business Website + Free Setup" /></div>
-        <div class="field"><label class="lbl">Offer Details</label><textarea class="inp" id="dl-desc" rows="3" placeholder="Short offer summary shown inside the popup card...">${esc(d.description||'')}</textarea></div>
-        <div class="row2">
-          <div class="field"><label class="lbl">CTA Button Text</label><input class="inp" id="dl-cta" value="${esc(d.ctaLabel||'Claim This Deal →')}" /></div>
-          <div class="field"><label class="lbl">Custom Link URL (optional)</label><span class="field-hint">Leave empty to open the live Order Form</span><input class="inp" id="dl-url" value="${esc(d.ctaUrl||'')}" placeholder="https://wa.me/..." /></div>
+      </div>`;
+  } else if (activeTab === 'profile') {
+    el.innerHTML = `
+      <div class="wrap-head"><h1>Profile</h1></div>
+      <div class="postbox">
+        <div class="inside">
+          <table class="form-table">
+            <tr><th><label for="pf-name">Full Name</label></th><td><input class="regular-text" id="pf-name" value="${esc(state.profile.name)}" /></td></tr>
+            <tr><th><label for="pf-role">Role</label></th><td><input class="regular-text" id="pf-role" value="${esc(state.profile.role)}" /></td></tr>
+            <tr><th><label for="pf-status">Status Badge</label></th><td><input class="regular-text" id="pf-status" value="${esc(state.profile.status)}" /></td></tr>
+            <tr><th><label for="pf-bio">Bio</label></th><td><textarea class="large-text" id="pf-bio" rows="3">${esc(state.profile.bio)}</textarea></td></tr>
+          </table>
         </div>
-        <div class="field">
-          <label class="lbl">Deal Banner Photo (Upload or Paste URL)</label>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 8px;">
-            <input type="file" id="dl-file" accept="image/*" onchange="handleDealPhotoUpload(this)" style="font-size:12px;color:#d4d4d8;" />
-            <button type="button" class="btn-ghost" onclick="clearDealPhoto()" style="padding:5px 10px;font-size:11.5px;">Remove Photo</button>
-          </div>
-          <input class="inp" id="dl-img" value="${esc(d.imageUrl||'')}" placeholder="https://... (auto-filled on upload)" oninput="updateDealPreview()" />
-          <img id="dl-preview" src="${esc(d.imageUrl||'')}" alt="Deal Preview" style="margin-top:10px;max-height:150px;border-radius:10px;border:1px solid var(--line-strong);display:${d.imageUrl?'block':'none'};" />
-        </div>
-        <div class="actions-row">
-          <button class="btn-ghost" onclick="disableDeal()">Turn Off Deal</button>
-          <button class="btn" onclick="saveDealTab()">Save Live Deal →</button>
+        <div class="major-publishing-actions">
+          <span></span>
+          <button type="button" class="button-primary" onclick="saveProfile()">Save Changes</button>
         </div>
       </div>`;
   } else if (activeTab === 'contact') {
     const fields = [['email','Email'],['phone','Phone'],['whatsapp','WhatsApp'],['github','GitHub URL'],['linkedin','LinkedIn URL'],['instagram','Instagram URL']];
     el.innerHTML = `
-      <div class="page-head"><div><h1>Contact &amp; Socials</h1><p>Leave any field empty to hide its button on the live portfolio.</p></div></div>
-      <div class="card grid">
-        <div class="row2">
-          ${fields.map(([k,lbl]) => `<div class="field"><label class="lbl">${lbl}</label><input class="inp" id="ct-${k}" value="${esc(state.contacts[k])}" placeholder="Leave empty to hide" /></div>`).join('')}
+      <div class="wrap-head"><h1>Contact</h1></div>
+      <div class="postbox">
+        <div class="inside">
+          <table class="form-table">
+            ${fields.map(([k,lbl]) => `<tr><th><label for="ct-${k}">${lbl}</label></th><td><input class="regular-text" id="ct-${k}" value="${esc(state.contacts[k])}" /></td></tr>`).join('')}
+          </table>
         </div>
-        <div class="actions-row"><span></span><button class="btn" onclick="saveContacts()">Save Contacts →</button></div>
-      </div>`;
-  } else if (activeTab === 'orders') {
-    el.innerHTML = `
-      <div class="page-head"><div><h1>Client Orders (${state.orders.length})</h1><p>Click a status button to cycle New → In Progress → Done.</p></div></div>
-      <div class="grid">
-        ${state.orders.length ? state.orders.map((o,i) => `
-          <div class="card grid" style="gap:8px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-              <div><strong style="font-size:15px;">${esc(o.name)}</strong> — <span style="color:var(--accent);font-weight:700;">${esc(o.type)}</span></div>
-              <div style="display:flex;gap:8px;">
-                <button class="btn-ghost active" onclick="cycleOrder(${i})">${esc(o.status||'New')}</button>
-                <button class="btn-ghost btn-danger" onclick="delOrder(${i})">Delete</button>
-              </div>
-            </div>
-            <div style="font-size:12px;color:var(--muted);">${esc(o.phone||o.contact||'')} ${o.budget?'• Budget: '+esc(o.budget):''} ${o.timeline?'• Timeline: '+esc(o.timeline):''}</div>
-            <p style="font-size:13.5px;line-height:1.5;color:#e5e7eb;">${esc(o.details)}</p>
-          </div>`).join('') : `<div class="card" style="color:var(--muted);font-size:13.5px;">No orders received yet. When someone submits the Order form on your portfolio, it appears here live.</div>`}
+        <div class="major-publishing-actions">
+          <span></span>
+          <button type="button" class="button-primary" onclick="saveContacts()">Save Changes</button>
+        </div>
       </div>`;
   } else if (activeTab === 'security') {
     el.innerHTML = `
-      <div class="page-head"><div><h1>Database &amp; Security</h1><p>Update your admin password, export backups, or copy the D1 SQL schema.</p></div></div>
-      <div class="grid">
-        <div class="card grid">
-          <div class="card-head"><div><h2>Change Admin Password</h2></div></div>
-          <div class="row2" style="align-items:end;">
-            <div class="field"><label class="lbl">New Password</label><input class="inp" id="sec-pw" type="password" placeholder="Min 6 characters" /></div>
-            <div><button class="btn" onclick="changePw()">Update Password</button></div>
-          </div>
+      <div class="wrap-head"><h1>Settings</h1></div>
+      <div class="postbox">
+        <div class="postbox-header"><h2>Password</h2></div>
+        <div class="inside">
+          <table class="form-table">
+            <tr><th><label for="sec-pw">New Password</label></th><td><input class="regular-text" id="sec-pw" type="password" placeholder="Min 6 characters" /></td></tr>
+          </table>
         </div>
-        <div class="card grid">
-          <div class="card-head"><div><h2>Backup &amp; Restore JSON</h2></div></div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="btn-ghost" onclick="exportJson()">Export Backup JSON</button>
-            <label class="btn-ghost" style="cursor:pointer;">Import Backup JSON<input type="file" accept=".json" style="display:none" onchange="importJson(event)" /></label>
-          </div>
+        <div class="major-publishing-actions">
+          <span></span>
+          <button type="button" class="button-primary" onclick="changePw()">Update Password</button>
         </div>
-        <div class="card grid">
-          <div class="card-head"><div><h2>Cloudflare D1 Schema (SQL)</h2></div><button class="btn-ghost" onclick="navigator.clipboard.writeText(D1_SQL);toast('SQL copied!')">Copy SQL</button></div>
-          <textarea class="inp" rows="5" readonly style="font-family:monospace;font-size:11.5px;">${D1_SQL}</textarea>
+      </div>
+      <div class="postbox">
+        <div class="postbox-header"><h2>Backup &amp; Restore</h2></div>
+        <div class="inside" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="button" onclick="exportJson()">Export JSON</button>
+          <label class="button" style="cursor:pointer;">Import JSON<input type="file" accept=".json" style="display:none" onchange="importJson(event)" /></label>
+        </div>
+      </div>
+      <div class="postbox">
+        <div class="postbox-header"><h2>Cloudflare D1 Schema</h2><button type="button" class="button" onclick="navigator.clipboard.writeText(D1_SQL);showNotice('SQL copied.')">Copy SQL</button></div>
+        <div class="inside">
+          <textarea class="large-text" rows="5" readonly style="font-family:monospace;font-size:11.5px;max-width:100%;">${D1_SQL}</textarea>
         </div>
       </div>`;
   }
@@ -804,12 +839,12 @@ function saveCurrentSection(k){
     listTitle: document.getElementById('ch-lt').value,
     list: document.getElementById('ch-l').value.split('\n').map(x=>x.trim()).filter(Boolean)
   };
-  persist(getSecLabel(k) + ' saved');
+  persist(secLabel(k) + ' saved');
 }
 function createSection(){
-  const rawKey = (document.getElementById('ns-key').value || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');
-  if (!rawKey) return toast('Enter a section ID (e.g. testimonials)');
-  if (state.chapters[rawKey]) return toast('That section ID already exists');
+  const rawKey = (document.getElementById('ns-key').value||'').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');
+  if (!rawKey) return showNotice('Enter a valid slug.', true);
+  if (state.chapters[rawKey]) return showNotice('Slug already exists.', true);
   state.chapters[rawKey] = {
     title: document.getElementById('ns-title').value.trim() || rawKey,
     sub: document.getElementById('ns-sub').value.trim(),
@@ -818,33 +853,29 @@ function createSection(){
     listTitle: document.getElementById('ns-lt').value.trim(),
     list: document.getElementById('ns-list').value.split('\n').map(x=>x.trim()).filter(Boolean)
   };
-  addingSection = false;
-  activeSectionKey = rawKey;
-  persist('New section added');
-  renderSidebar(); renderTab();
+  addingSec = false; activeSec = rawKey;
+  persist('Section added'); renderMenu(); renderTab();
 }
 function deleteSection(k){
-  if (CORE_SECTION_KEYS.includes(k)) return;
+  if (CORE_KEYS.includes(k)) return;
   delete state.chapters[k];
-  activeSectionKey = sectionKeys()[0] || 'intro';
-  persist('Section deleted');
-  renderSidebar(); renderTab();
+  activeSec = secKeys()[0] || 'intro';
+  persist('Section deleted'); renderMenu(); renderTab();
 }
 function addProject(){
   const title = document.getElementById('wk-title').value.trim();
-  if (!title) return toast('Enter project title');
+  if (!title) return showNotice('Enter a title.', true);
   state.projects.unshift({
-    id: 'prj_' + Date.now(),
-    title,
+    id:'prj_'+Date.now(), title,
     category: document.getElementById('wk-cat').value.trim() || 'Website',
     location: document.getElementById('wk-loc').value.trim(),
     url: document.getElementById('wk-url').value.trim(),
     imageUrl: document.getElementById('wk-img').value.trim(),
     description: document.getElementById('wk-desc').value.trim()
   });
-  persist('Project added'); renderSidebar(); renderTab();
+  persist('Project added'); renderMenu(); renderTab();
 }
-function delProject(i){ state.projects.splice(i,1); persist('Project deleted'); renderSidebar(); renderTab(); }
+function delProject(i){ state.projects.splice(i,1); persist('Project deleted'); renderMenu(); renderTab(); }
 function saveContacts(){
   ['email','phone','whatsapp','github','linkedin','instagram'].forEach(k => {
     state.contacts[k] = document.getElementById('ct-'+k).value.trim();
@@ -856,18 +887,18 @@ function cycleOrder(i){
   o.status = seq[(seq.indexOf(o.status||'New')+1)%seq.length];
   localStorage.setItem(STORE_KEY, JSON.stringify(state));
   fetch('/api/orders', { method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id:o.id, status:o.status }) }).catch(()=>{});
-  renderSidebar(); renderTab(); toast('Order marked ' + o.status);
+  renderMenu(); renderTab(); showNotice('Order marked ' + o.status + '.');
 }
 function delOrder(i){
   const o=state.orders[i]; if(!o) return;
   state.orders.splice(i,1);
   localStorage.setItem(STORE_KEY, JSON.stringify(state));
-  fetch('/api/orders?id=' + encodeURIComponent(o.id), { method:'DELETE' }).catch(()=>{});
-  renderSidebar(); renderTab(); toast('Order deleted');
+  fetch('/api/orders?id='+encodeURIComponent(o.id), { method:'DELETE' }).catch(()=>{});
+  renderMenu(); renderTab(); showNotice('Order deleted.');
 }
 async function changePw(){
   const np = document.getElementById('sec-pw').value;
-  if (!np || np.length < 6) return toast('Min 6 characters');
+  if (!np || np.length < 6) return showNotice('Minimum 6 characters required.', true);
   state.auth.pwHash = await sha256Hex(np);
   document.getElementById('sec-pw').value = '';
   persist('Password updated');
@@ -875,67 +906,56 @@ async function changePw(){
 function exportJson(){
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
-  a.download='syed-ghazi-backup.json'; a.click(); toast('Backup exported');
+  a.download='syed-ghazi-backup.json'; a.click(); showNotice('Backup exported.');
 }
 function importJson(e){
   const f=e.target.files?.[0]; if(!f) return;
   const r=new FileReader();
-  r.onload=()=>{ try{ state=JSON.parse(r.result); persist('Backup restored'); renderSidebar(); renderTab(); } catch { toast('Invalid JSON'); } };
+  r.onload=()=>{ try{ state=JSON.parse(r.result); persist('Backup restored'); renderMenu(); renderTab(); } catch { showNotice('Invalid JSON file.', true); } };
   r.readAsText(f);
 }
 function handleDealPhotoUpload(inp){
-  const f = inp.files && inp.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = () => {
-    const img = new Image();
-    img.onload = () => {
-      const maxW = 900;
-      const scale = Math.min(1, maxW / img.width);
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.width * scale);
-      c.height = Math.round(img.height * scale);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      const dataUrl = c.toDataURL('image/jpeg', 0.80);
-      const urlEl = document.getElementById('dl-img');
-      if (urlEl) urlEl.value = dataUrl;
-      updateDealPreview();
-      toast('Photo ready — click Save Live Deal!');
+  const f=inp.files && inp.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const maxW=900, scale=Math.min(1,maxW/img.width), c=document.createElement('canvas');
+      c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const urlEl=document.getElementById('dl-img'); if(urlEl) urlEl.value=c.toDataURL('image/jpeg',0.80);
+      updateDealPreview(); showNotice('Photo loaded — click Save Changes.');
     };
-    img.src = r.result;
+    img.src=r.result;
   };
   r.readAsDataURL(f);
 }
 function updateDealPreview(){
-  const val = (document.getElementById('dl-img')?.value || '').trim();
-  const prev = document.getElementById('dl-preview');
-  if (!prev) return;
-  if (val) { prev.src = val; prev.style.display = 'block'; }
-  else { prev.src = ''; prev.style.display = 'none'; }
+  const val=(document.getElementById('dl-img')?.value||'').trim(), prev=document.getElementById('dl-preview');
+  if(!prev) return;
+  if(val){ prev.src=val; prev.style.display='block'; } else { prev.src=''; prev.style.display='none'; }
 }
 function clearDealPhoto(){
-  const urlEl = document.getElementById('dl-img'); if (urlEl) urlEl.value = '';
-  const fEl = document.getElementById('dl-file'); if (fEl) fEl.value = '';
-  updateDealPreview();
+  const u=document.getElementById('dl-img'), f=document.getElementById('dl-file');
+  if(u) u.value=''; if(f) f.value=''; updateDealPreview();
 }
 function saveDealTab(){
-  state.deal = {
-    enabled: !!document.getElementById('dl-enabled').checked,
-    autoPopup: !!document.getElementById('dl-auto').checked,
-    badge: document.getElementById('dl-badge').value.trim() || 'LIMITED DEAL',
-    validUntil: document.getElementById('dl-valid').value.trim(),
-    title: document.getElementById('dl-title').value.trim(),
-    description: document.getElementById('dl-desc').value.trim(),
-    ctaLabel: document.getElementById('dl-cta').value.trim() || 'Claim This Deal →',
-    ctaUrl: document.getElementById('dl-url').value.trim(),
-    imageUrl: document.getElementById('dl-img').value.trim()
+  state.deal={
+    enabled:!!document.getElementById('dl-enabled').checked,
+    autoPopup:!!document.getElementById('dl-auto').checked,
+    badge:document.getElementById('dl-badge').value.trim()||'LIMITED DEAL',
+    validUntil:document.getElementById('dl-valid').value.trim(),
+    title:document.getElementById('dl-title').value.trim(),
+    description:document.getElementById('dl-desc').value.trim(),
+    ctaLabel:document.getElementById('dl-cta').value.trim()||'Claim This Deal →',
+    ctaUrl:document.getElementById('dl-url').value.trim(),
+    imageUrl:document.getElementById('dl-img').value.trim()
   };
-  persist(state.deal.enabled ? 'Live Deal published!' : 'Live Deal saved (OFF)');
-  renderSidebar();
+  persist('Deal saved'); renderMenu();
 }
 function disableDeal(){
-  state.deal = { ...ensureDeal(), enabled: false };
-  persist('Live Deal turned off');
-  renderSidebar(); renderTab();
+  state.deal={ ...ensureDeal(), enabled:false };
+  persist('Deal turned off'); renderMenu(); renderTab();
 }
 
 loadLocal();
