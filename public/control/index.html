@@ -143,6 +143,7 @@ async function syncFromD1(){
           if (j.data.chapters) state.chapters = { ...state.chapters, ...j.data.chapters };
           if (j.data.contacts) state.contacts = { ...state.contacts, ...j.data.contacts };
           if (Array.isArray(j.data.projects)) state.projects = j.data.projects;
+          if (j.data.deal && typeof j.data.deal === 'object') state.deal = { ...defaultDeal(), ...j.data.deal };
         }
       }
     }
@@ -197,11 +198,27 @@ function showAdmin(){
   renderTabs(); renderTab(); syncFromD1();
 }
 
+function defaultDeal(){
+  return {
+    enabled: false,
+    autoPopup: true,
+    badge: 'LIMITED DEAL',
+    title: '',
+    description: '',
+    ctaLabel: 'Claim This Deal →',
+    ctaUrl: '',
+    validUntil: '',
+    imageUrl: ''
+  };
+}
+function ensureDeal(){ if(!state.deal || typeof state.deal !== 'object') state.deal = defaultDeal(); return state.deal; }
+
 function renderTabs(){
   const tabs = [
     ['profile','Profile'],
     ['sections','Sections'],
     ['work', `My Work (${state.projects.length})`],
+    ['deals', 'Live Deal / Popup'],
     ['contact','Contact'],
     ['orders', `Orders (${state.orders.length})`],
     ['security','DB & Security']
@@ -278,6 +295,35 @@ function renderTab(){
         <div style="font-size:12px;color:var(--muted);">${esc(o.phone||o.contact||'')} ${o.budget?'• Budget: '+esc(o.budget):''} ${o.timeline?'• Timeline: '+esc(o.timeline):''}</div>
         <p style="font-size:13px;line-height:1.5;">${esc(o.details)}</p>
       </div>`).join('') : `<div class="card" style="color:var(--muted);font-size:13px;">No orders received yet. When someone submits the Order form on your portfolio, it appears here live.</div>`) + `</div>`;
+  } else if (activeTab === 'deals') {
+    const d = ensureDeal();
+    el.innerHTML = `<div class="card grid">
+      <h2>Live Deal &amp; Popup Ad</h2>
+      <p style="font-size:12.5px;color:#a1a1aa;margin:0;">When enabled, a <strong>Live Deal</strong> button appears in the top-right on both Desktop &amp; Mobile. If Auto-Open is ON, visitors see the popup once per visit.</p>
+      <div class="row2">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
+          <input type="checkbox" id="dl-enabled" ${d.enabled?'checked':''} /> Enable Live Deal Button &amp; Popup
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
+          <input type="checkbox" id="dl-auto" ${d.autoPopup!==false?'checked':''} /> Auto-open Popup on Site Visit
+        </label>
+      </div>
+      <div class="row2">
+        <div><label class="lbl">Badge / Tag</label><input class="inp" id="dl-badge" value="${esc(d.badge||'LIMITED DEAL')}" placeholder="LIMITED OFFER" /></div>
+        <div><label class="lbl">Valid Until (optional)</label><input class="inp" id="dl-valid" value="${esc(d.validUntil||'')}" placeholder="e.g. 31 Dec 2026" /></div>
+      </div>
+      <div><label class="lbl">Deal Headline</label><input class="inp" id="dl-title" value="${esc(d.title||'')}" placeholder="e.g. 20% Off Business Website + Free Setup" /></div>
+      <div><label class="lbl">Offer Details</label><textarea class="inp" id="dl-desc" rows="3" placeholder="Short offer summary shown inside the popup card...">${esc(d.description||'')}</textarea></div>
+      <div class="row2">
+        <div><label class="lbl">CTA Button Text</label><input class="inp" id="dl-cta" value="${esc(d.ctaLabel||'Claim This Deal →')}" /></div>
+        <div><label class="lbl">Custom Link URL (leave empty to open Order Form)</label><input class="inp" id="dl-url" value="${esc(d.ctaUrl||'')}" placeholder="https://wa.me/..." /></div>
+      </div>
+      <div><label class="lbl">Banner Image URL (optional)</label><input class="inp" id="dl-img" value="${esc(d.imageUrl||'')}" placeholder="https://..." /></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn" onclick="saveDealTab()">Save Live Deal</button>
+        <button class="btn-ghost" onclick="disableDeal()">Turn Off Deal</button>
+      </div>
+    </div>`;
   } else if (activeTab === 'security') {
     el.innerHTML = `<div class="grid">
       <div class="card grid">
@@ -377,6 +423,25 @@ function importJson(e){
 
 loadLocal();
 if (sessionStorage.getItem(SESSION_KEY) === '1') showAdmin();
+function saveDealTab(){
+  state.deal = {
+    enabled: !!document.getElementById('dl-enabled').checked,
+    autoPopup: !!document.getElementById('dl-auto').checked,
+    badge: document.getElementById('dl-badge').value.trim() || 'LIMITED DEAL',
+    validUntil: document.getElementById('dl-valid').value.trim(),
+    title: document.getElementById('dl-title').value.trim(),
+    description: document.getElementById('dl-desc').value.trim(),
+    ctaLabel: document.getElementById('dl-cta').value.trim() || 'Claim This Deal →',
+    ctaUrl: document.getElementById('dl-url').value.trim(),
+    imageUrl: document.getElementById('dl-img').value.trim()
+  };
+  persist(state.deal.enabled ? 'Live Deal published!' : 'Live Deal saved (OFF)');
+}
+function disableDeal(){
+  state.deal = { ...ensureDeal(), enabled: false };
+  persist('Live Deal turned off');
+  renderTab();
+}
 </script>
 </body>
 </html>

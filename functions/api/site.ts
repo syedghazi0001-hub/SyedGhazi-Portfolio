@@ -14,11 +14,17 @@ export async function onRequestGet(context: { env: Env }) {
       db.prepare('SELECT * FROM projects ORDER BY created_at DESC').all()
     ]);
     let pwHash: string | null = null;
+    let deal: any = null;
     try {
-      const s = await db.prepare('SELECT value FROM settings WHERE key = ?').bind('pw_hash').first();
-      pwHash = s?.value || null;
+      const sRows = await db.prepare('SELECT key, value FROM settings').all();
+      for (const sr of (sRows.results || [])) {
+        if (sr.key === 'pw_hash') pwHash = sr.value || null;
+        if (sr.key === 'deal_config' && sr.value) {
+          try { deal = JSON.parse(sr.value); } catch {}
+        }
+      }
     } catch {}
-    if (!profileRow && !(chapRows.results?.length) && !(projRows.results?.length) && !(contactRows.results?.length)) {
+    if (!profileRow && !(chapRows.results?.length) && !(projRows.results?.length) && !(contactRows.results?.length) && !deal) {
       return json({ ok: true, empty: true });
     }
     const chapters: Record<string, any> = {};
@@ -39,6 +45,7 @@ export async function onRequestGet(context: { env: Env }) {
       ok: true,
       data: {
         pwHash,
+        deal,
         profile: profileRow ? {
           name: profileRow.name, role: profileRow.role,
           qualification: profileRow.qualification || '', status: profileRow.status || 'AVAILABLE WORLDWIDE',
@@ -87,9 +94,12 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
         'INSERT INTO projects (id, title, category, location, description, url, image_url) VALUES (?, ?, ?, ?, ?, ?, ?)'
       ).bind(p.id||`prj_${i}`, p.title||'', p.category||'Website', p.location||'', p.description||'', p.url||'', p.imageUrl||''));
     });
+    stmts.push(db.prepare("CREATE TABLE IF NOT EXISTS settings ( key TEXT PRIMARY KEY, value TEXT DEFAULT '' )"));
     if (state.auth?.pwHash) {
-      stmts.push(db.prepare("CREATE TABLE IF NOT EXISTS settings ( key TEXT PRIMARY KEY, value TEXT DEFAULT '' )"));
       stmts.push(db.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind('pw_hash', state.auth.pwHash));
+    }
+    if (state.deal && typeof state.deal === 'object') {
+      stmts.push(db.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind('deal_config', JSON.stringify(state.deal)));
     }
     await db.batch(stmts);
     return json({ ok: true });

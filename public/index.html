@@ -9,6 +9,11 @@
 <meta name="author" content="Syed Muhammad Ghazi" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#050506" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Syed Ghazi" />
+<link rel="manifest" href="/manifest.webmanifest" />
 <link rel="canonical" href="https://syedghazideveloper.pages.dev/" />
 
 <!-- Favicons -->
@@ -463,9 +468,119 @@
     }
   }
 
+
+  /* Google-style Slim Top PWA Install Notification Bar */
+  .pwa-bar {
+    position: fixed; top: 10px; left: 50%; transform: translateX(-50%) translateY(-120px);
+    z-index: 95; display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px 8px 12px; border-radius: 999px;
+    background: rgba(12,12,15,0.95); color: #f3f3ef;
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    backdrop-filter: blur(12px);
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    max-width: calc(100vw - 24px);
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    opacity: 0; pointer-events: none;
+  }
+  .pwa-bar.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+  .pwa-bar img { width: 22px; height: 22px; border-radius: 6px; flex: 0 0 auto; }
+  .pwa-bar .pwa-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pwa-bar .pwa-inst {
+    border: none; border-radius: 999px; padding: 6px 12px;
+    background: #10b981; color: #052e16; font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif; font-size: 11.5px; cursor: pointer;
+    flex: 0 0 auto;
+  }
+  .pwa-bar .pwa-x {
+    background: none; border: none; color: #a1a1aa; cursor: pointer;
+    font-size: 14px; padding: 0 4px; flex: 0 0 auto;
+  }
+
+  /* Top-Right Live Deal Button (visible on BOTH Desktop & Mobile) */
+  .deal-link {
+    background: rgba(255,85,26,0.14) !important;
+    border: 1px solid rgba(255,85,26,0.65) !important;
+    color: var(--orange) !important;
+    border-radius: 999px; padding: 5px 11px !important;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10.5px;
+    font-weight: 600; letter-spacing: 0.04em;
+    display: inline-flex; align-items: center; gap: 6px;
+    cursor: pointer; white-space: nowrap;
+  }
+  .deal-link::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--orange); display: inline-block;
+    animation: dealPulse 1.6s infinite;
+  }
+  @keyframes dealPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
+  @media (max-width: 920px) {
+    .deal-link { padding: 4px 9px !important; font-size: 10px; }
+  }
+
+  /* Live Deal Popup Modal */
+  .deal-modal {
+    position: fixed; inset: 0; z-index: 120;
+    background: rgba(0,0,0,0.68); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .deal-modal.open { display: flex; }
+  .deal-card {
+    width: 100%; max-width: 440px; border-radius: 20px; overflow: hidden;
+    background: #0a0c0b; color: #f3f3ef;
+    border: 1px solid rgba(16,185,129,0.38);
+    box-shadow: 0 28px 70px rgba(0,0,0,0.72);
+    position: relative;
+  }
+  .deal-card img.deal-banner { width: 100%; max-height: 200px; object-fit: cover; display: block; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .deal-body { padding: 20px 22px 22px; }
+  .deal-badge {
+    display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #10b981; background: rgba(16,185,129,0.14);
+    border: 1px solid rgba(16,185,129,0.4); border-radius: 999px;
+    padding: 4px 10px; margin-bottom: 10px;
+  }
+  .deal-title { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.2; margin: 0 0 8px; }
+  .deal-desc { font-size: 13.5px; color: rgba(243,243,239,0.82); line-height: 1.5; margin: 0 0 12px; }
+  .deal-valid { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #ff551a; margin-bottom: 14px; }
+  .deal-actions { display: flex; gap: 10px; align-items: center; }
+  .deal-cta {
+    flex: 1; text-align: center; text-decoration: none;
+    border: none; border-radius: 10px; padding: 11px 16px;
+    background: #10b981; color: #052e16; font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif; font-size: 13.5px; cursor: pointer;
+  }
+  .deal-close-x {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    width: 30px; height: 30px; border-radius: 999px;
+    background: rgba(0,0,0,0.65); color: #fff;
+    border: 1px solid rgba(255,255,255,0.22); cursor: pointer; font-size: 14px;
+  }
 </style>
 </head>
 <body>
+<div class="pwa-bar" id="pwa-bar">
+  <img src="/icon-192.png" alt="Syed Ghazi" />
+  <span class="pwa-txt" id="pwa-txt">Install Syed Ghazi App</span>
+  <button type="button" class="pwa-inst" id="pwa-inst-btn" onclick="triggerPwaInstall()">Install</button>
+  <button type="button" class="pwa-x" onclick="dismissPwaBar()" aria-label="Dismiss">✕</button>
+</div>
+<div class="deal-modal" id="deal-modal" onclick="if(event.target===this)closeDealModal()">
+  <div class="deal-card">
+    <button type="button" class="deal-close-x" onclick="closeDealModal()" aria-label="Close">✕</button>
+    <img class="deal-banner" id="deal-banner" src="" alt="Live Deal" style="display:none;" />
+    <div class="deal-body">
+      <div class="deal-badge" id="deal-badge">LIMITED DEAL</div>
+      <h3 class="deal-title" id="deal-title"></h3>
+      <p class="deal-desc" id="deal-desc"></p>
+      <div class="deal-valid" id="deal-valid" style="display:none;"></div>
+      <div class="deal-actions">
+        <button type="button" class="deal-cta" id="deal-cta-btn" onclick="claimDeal()">Claim This Deal →</button>
+      </div>
+    </div>
+  </div>
+</div>
 <canvas id="film-grain"></canvas>
 <div id="scene-wrap"></div>
 <canvas id="wipe-canvas"></canvas>
@@ -717,8 +832,10 @@ async function syncFromD1(){
       if (d.chapters) state.chapters = { ...state.chapters, ...d.chapters };
       if (d.contacts) state.contacts = { ...state.contacts, ...d.contacts };
       if (Array.isArray(d.projects)) state.projects = d.projects;
+      if (d.deal && typeof d.deal === 'object') state.deal = d.deal;
       try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
       syncHud();
+      maybeAutoOpenDeal();
     }
   } catch {}
 }
@@ -1001,9 +1118,12 @@ function syncHud(){
   // Top nav (NO public Admin button!)
   const socials=getSocialLinks();
   const workBtn = state.projects.length>0 ? `<button class="work-link" onclick="openWorkModal()">My Work (${state.projects.length})</button>` : '';
+  const dealBtn = (state.deal && state.deal.enabled && state.deal.title)
+    ? `<button type="button" class="deal-link" onclick="openDealModal()">Live Deal</button>` : '';
   document.getElementById('top-nav').innerHTML=
     socials.slice(0,3).map(s=>`<a href="${s.href}" target="_blank" rel="noopener">${s.label}</a>`).join('')
     + workBtn
+    + dealBtn
     + `<button class="accent-link" onclick="openOrderDrawer()">Order Live</button>`;
 
   const cs=document.getElementById('hud-contact-strip');
@@ -1863,6 +1983,94 @@ async function changeAdminPassword(){
 }
 function exportBackup(){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})); a.download='syed-ghazi-portfolio-backup.json'; a.click(); showToast('Backup exported'); }
 function importBackup(e){ const f=e.target.files?.[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ state=JSON.parse(r.result); saveState(); renderAdminTab('security'); showToast('Backup restored'); } catch { showToast('Invalid JSON'); } }; r.readAsText(f); }
+
+// --- Live Deal Popup Ad System (controlled via /control -> Live Deal / Popup) ---
+function openDealModal(){
+  const d = state.deal;
+  if (!d || !d.enabled || !d.title) return;
+  document.getElementById('deal-badge').textContent = d.badge || 'LIMITED DEAL';
+  document.getElementById('deal-title').textContent = d.title || '';
+  document.getElementById('deal-desc').textContent = d.description || '';
+  const vEl = document.getElementById('deal-valid');
+  if (d.validUntil) { vEl.textContent = 'Valid until: ' + d.validUntil; vEl.style.display = 'block'; }
+  else { vEl.style.display = 'none'; }
+  const bImg = document.getElementById('deal-banner');
+  if (d.imageUrl) { bImg.src = d.imageUrl; bImg.style.display = 'block'; }
+  else { bImg.style.display = 'none'; }
+  document.getElementById('deal-cta-btn').textContent = d.ctaLabel || 'Claim This Deal →';
+  document.getElementById('deal-modal').classList.add('open');
+}
+function closeDealModal(){
+  document.getElementById('deal-modal').classList.remove('open');
+  try { sessionStorage.setItem('ghazi_deal_seen', '1'); } catch {}
+}
+function claimDeal(){
+  const d = state.deal || {};
+  closeDealModal();
+  if (d.ctaUrl && /^https?:\/\//i.test(d.ctaUrl)) {
+    window.open(d.ctaUrl, '_blank', 'noopener');
+  } else {
+    openOrderDrawer();
+    const det = document.getElementById('ord-details');
+    if (det && !det.value.trim()) det.value = 'Interested in Live Deal: ' + (d.title || '');
+  }
+}
+function maybeAutoOpenDeal(){
+  const d = state.deal;
+  if (!d || !d.enabled || !d.title || d.autoPopup === false) return;
+  try { if (sessionStorage.getItem('ghazi_deal_seen') === '1') return; } catch {}
+  setTimeout(()=>{ if (!document.querySelector('.drawer.open,.work-modal.open,.overlay-screen.open')) openDealModal(); }, 1350);
+}
+
+// --- PWA Install Banner & Service Worker ---
+let deferredInstallPrompt = null;
+const isStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+function showPwaBar(msg, showBtn){
+  if (isStandalone) return;
+  try { if (sessionStorage.getItem('ghazi_pwa_dismiss') === '1') return; } catch {}
+  const bar = document.getElementById('pwa-bar');
+  const txt = document.getElementById('pwa-txt');
+  const btn = document.getElementById('pwa-inst-btn');
+  if (!bar) return;
+  if (txt && msg) txt.textContent = msg;
+  if (btn) btn.style.display = showBtn ? 'inline-block' : 'none';
+  bar.classList.add('show');
+}
+function dismissPwaBar(){
+  const bar = document.getElementById('pwa-bar');
+  if (bar) bar.classList.remove('show');
+  try { sessionStorage.setItem('ghazi_pwa_dismiss', '1'); } catch {}
+}
+async function triggerPwaInstall(){
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    try { await deferredInstallPrompt.userChoice; } catch {}
+    deferredInstallPrompt = null;
+    dismissPwaBar();
+  } else if (isIOS) {
+    showPwaBar('Tap Share → Add to Home Screen', false);
+  }
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  setTimeout(()=>showPwaBar('Install Syed Ghazi App', true), 1100);
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  dismissPwaBar();
+  showToast('App installed!');
+});
+if (isIOS && !isStandalone) {
+  setTimeout(()=>showPwaBar('Tap Share → Add to Home Screen', false), 1800);
+}
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  });
+}
 
 buildTimeline(); buildServiceChips(); handleResize(); applyChapterThemeAndScene(0); syncHud(); applyRoute(); syncFromD1(); animate();
 </script>
