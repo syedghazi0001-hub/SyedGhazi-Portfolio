@@ -88,7 +88,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       ).bind(p.id||`prj_${i}`, p.title||'', p.category||'Website', p.location||'', p.description||'', p.url||'', p.imageUrl||''));
     });
     if (state.auth?.pwHash) {
-      stmts.push(db.prepare('CREATE TABLE IF NOT EXISTS settings ( key TEXT PRIMARY KEY, value TEXT DEFAULT '' )'));
+      stmts.push(db.prepare("CREATE TABLE IF NOT EXISTS settings ( key TEXT PRIMARY KEY, value TEXT DEFAULT '' )"));
       stmts.push(db.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind('pw_hash', state.auth.pwHash));
     }
     await db.batch(stmts);
