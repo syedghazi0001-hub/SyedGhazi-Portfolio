@@ -518,6 +518,31 @@
     .deal-link { padding: 4px 9px !important; font-size: 10px; }
   }
 
+  /* Dedicated Floating Live Deal Pill (Top-Center, shifts Left when PWA bar shows) */
+  .live-deal-pill {
+    position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+    z-index: 94; display: none; align-items: center; gap: 7px;
+    padding: 7px 14px; border-radius: 999px;
+    background: rgba(14,12,11,0.92); color: #ff551a;
+    border: 1px solid rgba(255,85,26,0.72);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+    backdrop-filter: blur(10px);
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; white-space: nowrap;
+    transition: left 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .live-deal-pill.show { display: inline-flex; }
+  .live-deal-pill.beside-pwa { left: 14px; transform: translateX(0); }
+  .live-deal-pill::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: #ff551a; display: inline-block; animation: dealPulse 1.5s infinite;
+  }
+  @media (max-width: 920px) {
+    .live-deal-pill { top: 56px; font-size: 10px; padding: 6px 11px; }
+    .live-deal-pill.beside-pwa { left: 12px; top: 56px; transform: translateX(0); }
+  }
+
   /* Live Deal Popup Modal */
   .deal-modal {
     position: fixed; inset: 0; z-index: 120;
@@ -566,6 +591,7 @@
   <button type="button" class="pwa-inst" id="pwa-inst-btn" onclick="triggerPwaInstall()">Install</button>
   <button type="button" class="pwa-x" onclick="dismissPwaBar()" aria-label="Dismiss">✕</button>
 </div>
+<button type="button" class="live-deal-pill" id="live-deal-pill" onclick="openDealModal()">Live Deal</button>
 <div class="deal-modal" id="deal-modal" onclick="if(event.target===this)closeDealModal()">
   <div class="deal-card">
     <button type="button" class="deal-close-x" onclick="closeDealModal()" aria-label="Close">✕</button>
@@ -785,7 +811,8 @@ const DEFAULT_STATE = {
   chapters: structuredClone(DEFAULT_CHAPTER_CONTENT),
   contacts: { whatsapp:'', phone:'', email:'', instagram:'', tiktok:'', github:'', linkedin:'' },
   projects: [], // Strictly hidden when empty!
-  orders: []
+  orders: [],
+  deal: null
 };
 let state = loadState();
 function loadState(){
@@ -798,7 +825,8 @@ function loadState(){
       chapters: { ...structuredClone(DEFAULT_CHAPTER_CONTENT), ...(p.chapters||{}) },
       contacts: { ...DEFAULT_STATE.contacts, ...(p.contacts||{}) },
       projects: Array.isArray(p.projects)?p.projects:[],
-      orders: Array.isArray(p.orders)?p.orders:[]
+      orders: Array.isArray(p.orders)?p.orders:[],
+      deal: (p.deal && typeof p.deal === 'object') ? p.deal : null
     };
   } catch { return structuredClone(DEFAULT_STATE); }
 }
@@ -937,16 +965,71 @@ function closeMobilePanel(){
   if (bd) bd.classList.remove('open');
   if (btn) btn.classList.remove('active');
 }
-function selectServiceModel(key){
-  activeServiceKey = key;
-  const svc = SERVICES_CATALOG.find(s => s.key === key) || SERVICES_CATALOG[0];
-  if (CHAPTERS[currentIdx]?.id === 'services') {
+let isSvcAnimating = false;
+function animateServiceSwap(nextKey, dir = 1){
+  if (isSvcAnimating || nextKey === activeServiceKey) return;
+  const curIdx = SERVICES_CATALOG.findIndex(s => s.key === activeServiceKey);
+  const nxtIdx = SERVICES_CATALOG.findIndex(s => s.key === nextKey);
+  if (nxtIdx < 0) return;
+  if (CHAPTERS[currentIdx]?.id !== 'services') { activeServiceKey = nextKey; syncHud(); return; }
+  if (dir === 0) dir = nxtIdx >= curIdx ? 1 : -1;
+  isSvcAnimating = true;
+  const startY = heroGroup.position.y;
+  const exitY = startY + (dir > 0 ? 3.8 : -3.4);
+  const enterY = startY + (dir > 0 ? -3.2 : 3.4);
+  const t0 = performance.now(), exitDur = 210, enterDur = 280;
+  function exitStep(now){
+    const p = Math.min(1, (now - t0) / exitDur);
+    const e = p * p;
+    heroGroup.position.y = startY + (exitY - startY) * e;
+    const sc = 1 - 0.22 * e;
+    heroGroup.scale.setScalar(sc);
+    if (p < 1) { requestAnimationFrame(exitStep); return; }
+    // Swap to new service model while keeping room & environment untouched!
+    activeServiceKey = nextKey;
     buildChapterScene(currentIdx);
-    const cta = document.getElementById('hud-cta');
-    if (cta) cta.textContent = 'Order ' + svc.tag + ' →';
+    syncHud();
+    heroGroup.position.y = enterY;
+    heroGroup.scale.setScalar(0.84);
+    const t1 = performance.now();
+    function enterStep(now2){
+      const p2 = Math.min(1, (now2 - t1) / enterDur);
+      const e2 = 1 - Math.pow(1 - p2, 3);
+      heroGroup.position.y = enterY + (0 - enterY) * e2;
+      heroGroup.scale.setScalar(0.84 + 0.16 * e2);
+      if (p2 < 1) { requestAnimationFrame(enterStep); return; }
+      heroGroup.position.y = 0;
+      heroGroup.scale.setScalar(1);
+      isSvcAnimating = false;
+    }
+    requestAnimationFrame(enterStep);
   }
+  requestAnimationFrame(exitStep);
+}
+function handleVerticalStep(dir){
+  if (isWiping || isSvcAnimating) return;
+  if (CHAPTERS[currentIdx]?.id === 'services') {
+    const sIdx = Math.max(0, SERVICES_CATALOG.findIndex(s => s.key === activeServiceKey));
+    const nextS = sIdx + dir;
+    if (nextS >= 0 && nextS < SERVICES_CATALOG.length) {
+      animateServiceSwap(SERVICES_CATALOG[nextS].key, dir);
+      return;
+    }
+  }
+  const target = currentIdx + dir;
+  if (target >= 0 && target < CHAPTERS.length) goToChapter(target);
+}
+function selectServiceModel(key){
+  const curIdx = SERVICES_CATALOG.findIndex(s => s.key === activeServiceKey);
+  const nxtIdx = SERVICES_CATALOG.findIndex(s => s.key === key);
+  const dir = nxtIdx >= curIdx ? 1 : -1;
   if (window.innerWidth <= 920) closeMobilePanel();
-  syncHud();
+  if (CHAPTERS[currentIdx]?.id === 'services') {
+    animateServiceSwap(key, dir);
+  } else {
+    activeServiceKey = key;
+    syncHud();
+  }
 }
 
 let currentIdx=0, isWiping=false;
@@ -1029,7 +1112,21 @@ window.addEventListener('popstate', applyRoute);
 window.addEventListener('hashchange', applyRoute);
 
 // HUD & Content Sync
-function buildServiceChips(sel='Website / Portfolio'){ const s=document.getElementById('ord-type'); if(s) s.value = PROJECT_TYPES.includes(sel) ? sel : PROJECT_TYPES[0]; }
+function getActiveDealOptionValue(){
+  return (state.deal && state.deal.enabled && state.deal.title) ? ('Live Deal: ' + state.deal.title) : null;
+}
+function buildServiceChips(sel='Websites & Portfolios'){
+  const s=document.getElementById('ord-type'); if(!s) return;
+  const dealVal = getActiveDealOptionValue();
+  let html = '';
+  if (dealVal) {
+    html += `<optgroup label="Live Deals"><option value="${esc(dealVal)}">🔥 ${esc(dealVal)}</option></optgroup>`;
+  }
+  html += `<optgroup label="Services">` + PROJECT_TYPES.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('') + `</optgroup>`;
+  s.innerHTML = html;
+  if (dealVal && sel === dealVal) s.value = dealVal;
+  else s.value = PROJECT_TYPES.includes(sel) ? sel : PROJECT_TYPES[0];
+}
 function selectServiceChip(t){ const s=document.getElementById('ord-type'); if(s) s.value=t; }
 function buildTimeline(){ const el=document.getElementById('timeline'); el.querySelectorAll('.tl-item').forEach(n=>n.remove()); CHAPTERS.forEach((ch,i)=>{ const b=document.createElement('button'); b.className='tl-item'+(i===currentIdx?' active':''); b.innerHTML=`<span class="tl-num">${ch.num}</span><span class="tl-lbl">${ch.short}</span>`; b.onclick=()=>goToChapter(i); el.appendChild(b); }); positionTlDot(); }
 function positionTlDot(){
@@ -1118,13 +1215,11 @@ function syncHud(){
   // Top nav (NO public Admin button!)
   const socials=getSocialLinks();
   const workBtn = state.projects.length>0 ? `<button class="work-link" onclick="openWorkModal()">My Work (${state.projects.length})</button>` : '';
-  const dealBtn = (state.deal && state.deal.enabled && state.deal.title)
-    ? `<button type="button" class="deal-link" onclick="openDealModal()">Live Deal</button>` : '';
   document.getElementById('top-nav').innerHTML=
     socials.slice(0,3).map(s=>`<a href="${s.href}" target="_blank" rel="noopener">${s.label}</a>`).join('')
     + workBtn
-    + dealBtn
     + `<button class="accent-link" onclick="openOrderDrawer()">Order Live</button>`;
+  syncDealPill();
 
   const cs=document.getElementById('hud-contact-strip');
   if(ch.id==='contact'&&socials.length>0){ cs.style.display='flex'; cs.innerHTML=socials.map(s=>`<a class="contact-chip" href="${s.href}" target="_blank" rel="noopener">${s.label} ↗</a>`).join(''); } else cs.style.display='none';
@@ -1771,16 +1866,15 @@ window.addEventListener('touchend',(e)=>{
   // Require deliberate vertical swipe (swipe UP = next chapter, swipe DOWN = previous chapter)
   if(Math.abs(dy) >= 42 && Math.abs(dy) > Math.abs(dx) * 1.15){
     swipeLock=true;
-    if(dy < 0 && currentIdx < CHAPTERS.length - 1) goToChapter(currentIdx + 1);
-    else if(dy > 0 && currentIdx > 0) goToChapter(currentIdx - 1);
+    handleVerticalStep(dy < 0 ? 1 : -1);
     setTimeout(()=>swipeLock=false, 650);
   }
 },{passive:true});
 
 wrap.addEventListener('dblclick',()=>{ if(!isTouchUI()){ applyChapterThemeAndScene(currentIdx); showToast('View reset'); } });
 let wheelLock=false;
-window.addEventListener('wheel',(e)=>{ if(document.querySelector('.drawer.open,.work-modal.open,.overlay-screen.open')||Math.abs(e.deltaY)<28||wheelLock||isWiping) return; wheelLock=true; if(e.deltaY>0&&currentIdx<CHAPTERS.length-1) goToChapter(currentIdx+1); else if(e.deltaY<0&&currentIdx>0) goToChapter(currentIdx-1); setTimeout(()=>wheelLock=false,680); },{passive:true});
-window.addEventListener('keydown',(e)=>{ if(document.querySelector('.drawer.open,.work-modal.open,.overlay-screen.open')){ if(e.key==='Escape'){ closeDrawers(); closeWorkModal(); } return; } if(e.key==='ArrowDown'||e.key==='ArrowRight') goToChapter(currentIdx+1); if(e.key==='ArrowUp'||e.key==='ArrowLeft') goToChapter(currentIdx-1); });
+window.addEventListener('wheel',(e)=>{ if(document.querySelector('.drawer.open,.work-modal.open,.overlay-screen.open,.deal-modal.open')||Math.abs(e.deltaY)<28||wheelLock||isWiping||isSvcAnimating) return; wheelLock=true; handleVerticalStep(e.deltaY>0?1:-1); setTimeout(()=>wheelLock=false,560); },{passive:true});
+window.addEventListener('keydown',(e)=>{ if(document.querySelector('.drawer.open,.work-modal.open,.overlay-screen.open,.deal-modal.open')){ if(e.key==='Escape'){ closeDrawers(); closeWorkModal(); closeDealModal(); } return; } if(e.key==='ArrowDown'||e.key==='ArrowRight') handleVerticalStep(1); if(e.key==='ArrowUp'||e.key==='ArrowLeft') handleVerticalStep(-1); });
 function handleResize(){ const w=window.innerWidth,h=window.innerHeight; camera.aspect=w/h; if(w<920){ camera.fov=46; camera.position.set(0,3.6,18.2); turntable.position.set(0,-1.88,0); } else { camera.fov=34; camera.position.set(0,3.2,13.6); turntable.position.set(0,-1.08,0); } camera.lookAt(0,w<920?0.45:0.96,0); camera.updateProjectionMatrix(); renderer.setSize(w,h); resizeWipe(); positionTlDot(); }
 window.addEventListener('resize',handleResize);
 
@@ -2004,15 +2098,33 @@ function closeDealModal(){
   document.getElementById('deal-modal').classList.remove('open');
   try { sessionStorage.setItem('ghazi_deal_seen', '1'); } catch {}
 }
+function syncDealPill(){
+  const pill = document.getElementById('live-deal-pill');
+  const pwa = document.getElementById('pwa-bar');
+  if (!pill) return;
+  const active = !!(state.deal && state.deal.enabled && state.deal.title);
+  pill.classList.toggle('show', active);
+  if (active) {
+    pill.textContent = state.deal.badge ? ('Live Deal · ' + state.deal.badge) : 'Live Deal';
+    pill.classList.toggle('beside-pwa', !!(pwa && pwa.classList.contains('show')));
+  }
+}
 function claimDeal(){
   const d = state.deal || {};
   closeDealModal();
   if (d.ctaUrl && /^https?:\/\//i.test(d.ctaUrl)) {
     window.open(d.ctaUrl, '_blank', 'noopener');
   } else {
-    openOrderDrawer();
+    const dealVal = getActiveDealOptionValue();
+    openOrderDrawer(dealVal || undefined);
     const det = document.getElementById('ord-details');
-    if (det && !det.value.trim()) det.value = 'Interested in Live Deal: ' + (d.title || '');
+    if (det) {
+      const lines = ['Selected Live Deal: ' + (d.title || '')];
+      if (d.badge) lines.push('Badge: ' + d.badge);
+      if (d.description) lines.push('Offer: ' + d.description);
+      if (d.validUntil) lines.push('Valid Until: ' + d.validUntil);
+      det.value = lines.join('\n');
+    }
   }
 }
 function maybeAutoOpenDeal(){
@@ -2037,11 +2149,13 @@ function showPwaBar(msg, showBtn){
   if (txt && msg) txt.textContent = msg;
   if (btn) btn.style.display = showBtn ? 'inline-block' : 'none';
   bar.classList.add('show');
+  syncDealPill();
 }
 function dismissPwaBar(){
   const bar = document.getElementById('pwa-bar');
   if (bar) bar.classList.remove('show');
   try { sessionStorage.setItem('ghazi_pwa_dismiss', '1'); } catch {}
+  syncDealPill();
 }
 async function triggerPwaInstall(){
   if (deferredInstallPrompt) {
