@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #070708;
+  --surface: #111113;
+  --glass: rgba(15, 15, 17, 0.75);
+  --border: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.34);
+  --text: #f5f5f5;
+  --muted: #a1a1aa;
+  --accent: #f5f5f5;
+  --accent-inv: #070708;
+}
+body.chapter-light {
+  --bg: #f3f3f0;
+  --surface: #ffffff;
+  --glass: rgba(255, 255, 255, 0.8);
+  --border: rgba(10, 10, 10, 0.12);
+  --border-strong: rgba(10, 10, 10, 0.3);
+  --text: #09090b;
+  --muted: #52525b;
+  --accent: #09090b;
+  --accent-inv: #f3f3f0;
+}
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s ease;
+}
