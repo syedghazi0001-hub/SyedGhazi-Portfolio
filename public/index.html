@@ -386,8 +386,12 @@
 
 
 
-  /* Smooth Horizontal Sliding Timeline Bar */
+  /* Smooth Horizontal Sliding Timeline Bar (single row, never wraps 07/08) */
   .timeline {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
     overflow-x: auto !important;
     scroll-behavior: smooth;
     scrollbar-width: none;
@@ -1253,6 +1257,24 @@ function makeSetupTex(){
     ctx.fillStyle=i===0||i===1?'#ff551a':'#10b981'; ctx.font='700 20px monospace'; ctx.textAlign='right'; ctx.fillText(tag,932,y+35); ctx.textAlign='left';
   });
   const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+}
+
+function applyChapterThemeAndScene(idx){
+  const ch = CHAPTERS[idx] || CHAPTERS[0];
+  const isLight = ch.theme === 'light';
+  document.body.classList.toggle('light', isLight);
+  roomLineMat.color.setHex(isLight ? 0x0a0a0c : 0xffffff);
+  roomLineMat.opacity = isLight ? 0.12 : 0.11;
+  ambDustMat.color.setHex(isLight ? 0x111114 : 0xffffff);
+  ambDustMat.opacity = isLight ? 0.22 : 0.25;
+  discMat.map = isLight ? lightPodTex : darkPodTex;
+  discMat.needsUpdate = true;
+  rimMat.color.setHex(isLight ? 0x0a0a0c : 0xffffff);
+  rimMat.opacity = isLight ? 0.20 : 0.15;
+  turntable.rotation.set(0, 0, 0);
+  velX = 0; velY = 0;
+  buildChapterScene(idx);
+  positionTlDot();
 }
 
 function buildChapterScene(idx){
