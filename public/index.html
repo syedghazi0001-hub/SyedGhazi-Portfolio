@@ -1292,7 +1292,7 @@ function buildChapterScene(idx){
   } else if(ch.id==='services' && (!activeSvcObj || activeSvcObj.model==='ws')){
     const ws=new THREE.Group(); ws.position.set(0,0.04,-0.35);
     ws.add(thickSlab(2.35,0.16,1.42,0.14,mDark).translateY(0.08)); ws.add(new THREE.Mesh(new THREE.BoxGeometry(0.52,1.12,0.26),mMid).translateY(0.62).translateZ(-0.2));
-    ws.add(thickSlab(4.15,2.65,0.38,0.16,mDark).translateY(2.05)); ws.add(new THREE.Mesh(new THREE.PlaneGeometry(3.82,2.34),new THREE.MeshBasicMaterial({map:(activeSvcObj && activeSvcObj.key==='web') ? makePortfolioTex() : makeWebTex()})).translateY(2.05).translateZ(0.232));
+    ws.add(thickSlab(4.15,2.65,0.38,0.16,mDark).translateY(2.05)); ws.add(new THREE.Mesh(new THREE.PlaneGeometry(3.82,2.34),new THREE.MeshBasicMaterial({map:(activeSvcObj && activeSvcObj.key==='web') ? makePortfolioTex() : makeWebTex()})).translateY(2.05).translateZ(0.238));
     ws.add(thickSlab(1.8,0.75,0.12,0.08,mMid).translateY(2.05).translateZ(-0.24)); for(let v=0;v<5;v++) ws.add(new THREE.Mesh(new THREE.BoxGeometry(2.6,0.06,0.05),mMid).translateY(2.62+v*0.11).translateZ(-0.22));
     ws.add(new THREE.Mesh(new THREE.CylinderGeometry(0.10,0.10,0.10,16),mOrange).rotateX(Math.PI/2).translateY(1.25).translateZ(-0.24));
     const as=new THREE.Shape(); as.moveTo(0,0); as.lineTo(0.46,-1.1); as.lineTo(0.22,-0.9); as.lineTo(0.35,-1.32); as.lineTo(0.16,-1.38); as.lineTo(0.03,-0.95); as.lineTo(-0.22,-1.1); as.closePath();
@@ -1313,7 +1313,7 @@ function buildChapterScene(idx){
     let qNum=42; const kMat=new THREE.MeshBasicMaterial({map:makeKioskTex(qNum)});
     const k=new THREE.Group(); k.position.set(0,0.04,-0.3);
     k.add(thickSlab(2.85,0.22,1.58,0.16,mMid).translateY(0.11)); k.add(thickSlab(2.55,3.25,0.78,0.20,mDark).translateY(1.82));
-    k.add(new THREE.Mesh(new THREE.PlaneGeometry(2.12,2.38),kMat).translateY(2.02).translateZ(0.432));
+    k.add(new THREE.Mesh(new THREE.PlaneGeometry(2.12,2.38),kMat).translateY(2.02).translateZ(0.438));
     k.add(new THREE.Mesh(new THREE.BoxGeometry(1.12,0.09,0.08),mOrange).translateY(0.62).translateZ(0.42)); k.add(thickSlab(0.88,0.44,0.05,0.04,mLight).translateY(0.50).translateZ(0.49));
     k.add(thickSlab(1.85,2.25,0.08,0.10,mMid).translateY(1.65).translateZ(-0.44)); for(let l=0;l<4;l++) k.add(new THREE.Mesh(new THREE.BoxGeometry(1.25,0.07,0.05),mDark).translateY(2.1+l*0.18).translateZ(-0.49));
     k.add(new THREE.Mesh(new THREE.BoxGeometry(0.18,0.42,0.08),mOrange).translateX(0.65).translateY(1.45).translateZ(-0.50));
@@ -1328,9 +1328,9 @@ function buildChapterScene(idx){
     // Thick sleek phone chassis
     apk.add(thickSlab(1.85, 3.25, 0.26, 0.18, mDark).translateY(1.85));
     // Front screen plate
-    apk.add(new THREE.Mesh(new THREE.PlaneGeometry(1.56, 2.86), new THREE.MeshBasicMaterial({ map: makeAndroidTex() })).translateY(1.85).translateZ(0.165));
+    apk.add(new THREE.Mesh(new THREE.PlaneGeometry(1.56, 2.86), new THREE.MeshBasicMaterial({ map: makeAndroidTex() })).translateY(1.85).translateZ(0.178));
     // Camera notch pill
-    apk.add(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.09, 0.06), mOrange).translateY(3.10).translateZ(0.175));
+    apk.add(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.09, 0.06), mOrange).translateY(3.10).translateZ(0.186));
     // Rear triple-camera bump + vertical accent stripe
     apk.add(thickSlab(0.68, 0.88, 0.12, 0.09, mMid).translateX(-0.42).translateY(2.75).translateZ(-0.17));
     for(let ci=0; ci<3; ci++) apk.add(new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,0.08,16), ci===2?mOrange:mDark).rotateX(Math.PI/2).translateX(-0.42).translateY(3.00-ci*0.26).translateZ(-0.23));
@@ -1413,7 +1413,7 @@ function buildChapterScene(idx){
     hs.add(thickSlab(4.8, 0.24, 1.9, 0.16, mMid).translateY(0.12));
     // Left-center Launch Checklist Console Screen
     hs.add(thickSlab(3.35, 2.25, 0.34, 0.14, mDark).translateX(-0.52).translateY(1.62));
-    hs.add(new THREE.Mesh(new THREE.PlaneGeometry(3.04, 1.92), new THREE.MeshBasicMaterial({ map: makeSetupTex() })).translateX(-0.52).translateY(1.62).translateZ(0.205));
+    hs.add(new THREE.Mesh(new THREE.PlaneGeometry(3.04, 1.92), new THREE.MeshBasicMaterial({ map: makeSetupTex() })).translateX(-0.52).translateY(1.62).translateZ(0.218));
     // Rear cooling fins on console
     for(let fv=0; fv<4; fv++) hs.add(new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.06, 0.06), mMid).translateX(-0.52).translateY(2.25-fv*0.26).translateZ(-0.20));
     hs.add(new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.82, 0.26), mMid).translateX(-0.52).translateY(0.54).translateZ(-0.08));
@@ -1449,15 +1449,15 @@ function buildChapterScene(idx){
     sw.add(thickSlab(4.9, 0.22, 1.9, 0.16, mMid).translateY(0.11));
     // Primary wide software dashboard monitor
     sw.add(thickSlab(3.45, 2.28, 0.34, 0.14, mDark).translateX(-0.55).translateY(1.66));
-    sw.add(new THREE.Mesh(new THREE.PlaneGeometry(3.16, 1.98), new THREE.MeshBasicMaterial({ map: makeDashboardTex() })).translateX(-0.55).translateY(1.66).translateZ(0.205));
+    sw.add(new THREE.Mesh(new THREE.PlaneGeometry(3.16, 1.98), new THREE.MeshBasicMaterial({ map: makeDashboardTex() })).translateX(-0.55).translateY(1.66).translateZ(0.218));
     sw.add(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.78, 0.24), mMid).translateX(-0.55).translateY(0.54).translateZ(-0.12));
     // Rear dashboard chassis vent bars
     for(let rv=0; rv<4; rv++) sw.add(new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.06, 0.06), mMid).translateX(-0.55).translateY(2.25-rv*0.26).translateZ(-0.20));
     // Angled side API code tablet
     const tab = new THREE.Group(); tab.position.set(1.78, 1.38, 0.28); tab.rotation.y = -0.32;
     tab.add(thickSlab(1.22, 1.56, 0.18, 0.10, mDark));
-    tab.add(new THREE.Mesh(new THREE.PlaneGeometry(1.04, 1.34), new THREE.MeshBasicMaterial({ map: makeCodeTabletTex() })).translateZ(0.115));
-    tab.add(new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.05, 0.05), mOrange).translateY(-0.62).translateZ(0.12));
+    tab.add(new THREE.Mesh(new THREE.PlaneGeometry(1.04, 1.34), new THREE.MeshBasicMaterial({ map: makeCodeTabletTex() })).translateZ(0.138));
+    tab.add(new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.05, 0.05), mOrange).translateY(-0.62).translateZ(0.146));
     sw.add(tab);
     heroGroup.add(sw); registerDraggable(sw, { float:true, amp:0.08, speed:1.1 });
     [{t:'Dashboard',x:-2.75,y:2.85,rz:0.05,acc:false},{t:'Edge API',x:2.75,y:2.65,rz:-0.06,acc:true}].forEach(c=>{
