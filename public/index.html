@@ -234,6 +234,86 @@
     .drawer { top: 8px; right: 8px; bottom: 8px; width: calc(100vw - 16px); border-radius: 18px; }
     .work-modal { padding: 20px 16px 40px; }
   }
+
+  /* Clean Green & Black Order Drawer Theme */
+  #order-drawer {
+    background: #070b08;
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    color: #ecfdf5;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  }
+  #order-drawer .drawer-head {
+    border-bottom: 1px solid rgba(16, 185, 129, 0.16);
+  }
+  #order-drawer .drawer-head h2 {
+    font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #f0fdf4;
+  }
+  #order-drawer .drawer-head p {
+    color: rgba(167, 243, 208, 0.65); font-size: 11.5px;
+  }
+  #order-drawer .drawer-close:hover {
+    background: #10b981; border-color: #10b981; color: #052e16;
+  }
+  #order-drawer .field label {
+    color: #86efac; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+  }
+  #order-drawer input,
+  #order-drawer select,
+  #order-drawer textarea {
+    background: #0d1410;
+    border: 1px solid rgba(16, 185, 129, 0.24);
+    color: #ecfdf5;
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    font-family: inherit;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  #order-drawer select {
+    cursor: pointer;
+    appearance: auto;
+  }
+  #order-drawer select option {
+    background: #0d1410;
+    color: #ecfdf5;
+  }
+  #order-drawer input:focus,
+  #order-drawer select:focus,
+  #order-drawer textarea:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+  }
+  #order-drawer .file-drop {
+    background: #0d1410;
+    border: 1px dashed rgba(16, 185, 129, 0.35);
+    color: #bbf7d0;
+  }
+  #order-drawer .btn-primary {
+    background: #10b981;
+    color: #052e16;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.15s ease;
+  }
+  #order-drawer .btn-primary:hover {
+    background: #34d399;
+    transform: translateY(-1px);
+  }
+  #order-drawer .btn-ghost {
+    border-color: rgba(16, 185, 129, 0.3);
+    color: #a7f3d0;
+  }
+  #order-drawer .btn-ghost:hover {
+    border-color: #10b981;
+    color: #10b981;
+  }
+
 </style>
 </head>
 <body>
@@ -313,24 +393,62 @@
 <div class="drawer-backdrop" id="order-backdrop" onclick="closeDrawers()"></div>
 <section class="drawer" id="order-drawer">
   <div class="drawer-head">
-    <div><h2>Start a Project</h2><p>Global remote delivery · Direct to /control inbox</p></div>
+    <div><h2>Start a Project</h2><p>Direct order form · Saved straight to my inbox</p></div>
     <button class="drawer-close" onclick="closeDrawers()">×</button>
   </div>
   <form class="drawer-body" id="order-form" onsubmit="submitOrder(event)">
-    <div class="field"><label>Project Type</label><div class="service-chips" id="service-chips"></div><input type="hidden" id="ord-type" value="Website / Portfolio" /></div>
-    <div class="row2">
-      <div class="field"><label>Your Name</label><input id="ord-name" required placeholder="Alex Morgan" /></div>
-      <div class="field"><label>Email / WhatsApp</label><input id="ord-phone" required placeholder="you@company.com or +1..." /></div>
+    <div class="field">
+      <label>What do you need?</label>
+      <select id="ord-type" required>
+        <option value="Website / Portfolio">Website / Portfolio</option>
+        <option value="E-Commerce Store">E-Commerce Store</option>
+        <option value="Attendance Management System">Attendance Management System</option>
+        <option value="Client Management System">Client Management System (CRM)</option>
+        <option value="Token / Queue System">Token / Queue System</option>
+        <option value="Appointment Management System">Appointment Management System</option>
+        <option value="Custom Software">Custom Software &amp; API</option>
+        <option value="Domain & Free Hosting Setup">Domain &amp; Free Hosting Setup</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Your Name</label>
+      <input id="ord-name" required placeholder="Enter your full name" />
     </div>
     <div class="row2">
-      <div class="field"><label>Budget (Optional)</label><input id="ord-budget" placeholder="e.g. $500 – $2,000" /></div>
-      <div class="field"><label>Timeline (Optional)</label><input id="ord-timeline" placeholder="e.g. 2–3 weeks" /></div>
+      <div class="field">
+        <label>Email</label>
+        <input id="ord-email" type="email" required placeholder="you@domain.com" />
+      </div>
+      <div class="field">
+        <label>WhatsApp Number</label>
+        <input id="ord-phone" required placeholder="+92 300 0000000" />
+      </div>
     </div>
-    <div class="field"><label>Reference Website Link</label><input id="ord-ref" type="url" placeholder="https://inspiration-site.com" /></div>
-    <div class="field"><label>Project Brief</label><textarea id="ord-details" required placeholder="Goals, pages, or workflow requirements..."></textarea></div>
-    <label class="file-drop"><span id="ord-file-label">Attach brief or screenshot (optional)</span><span style="color:var(--orange);font-weight:600;">Browse</span><input id="ord-file" type="file" style="display:none;" onchange="document.getElementById('ord-file-label').textContent = this.files[0]?.name || 'Attach brief or screenshot (optional)';" /></label>
-    <button class="btn-primary" type="submit">Submit Order Request →</button>
-    <a class="btn-ghost" id="ord-wa-btn" target="_blank" rel="noopener" style="display:none;">Chat Direct on WhatsApp ↗</a>
+    <div class="row2">
+      <div class="field">
+        <label>Budget (Optional)</label>
+        <input id="ord-budget" placeholder="e.g. Rs 25,000 or $300" />
+      </div>
+      <div class="field">
+        <label>Timeline (Optional)</label>
+        <input id="ord-timeline" placeholder="e.g. 1–3 weeks" />
+      </div>
+    </div>
+    <div class="field">
+      <label>Reference Website (Optional)</label>
+      <input id="ord-ref" type="url" placeholder="https://example.com" />
+    </div>
+    <div class="field">
+      <label>Project Details</label>
+      <textarea id="ord-details" required rows="3" placeholder="Tell me briefly about your business and what you want built..."></textarea>
+    </div>
+    <label class="file-drop">
+      <span id="ord-file-label">Attach brief or screenshot (optional)</span>
+      <span style="color:#10b981;font-weight:700;">Browse</span>
+      <input id="ord-file" type="file" style="display:none;" onchange="document.getElementById('ord-file-label').textContent = this.files[0]?.name || 'Attach brief or screenshot (optional)';" />
+    </label>
+    <button class="btn-primary" type="submit">Send Order Request →</button>
+    <a class="btn-ghost" id="ord-wa-btn" target="_blank" rel="noopener" style="display:none;">Chat on WhatsApp ↗</a>
   </form>
 </section>
 
@@ -376,15 +494,14 @@ function createGrainMatTexture(baseHex, grainAmp=22){
   ctx.putImageData(img,0,0); const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(2,2); return t;
 }
 
-const PROJECT_TYPES = ['Website / Portfolio','E-Commerce Store','Attendance Management System','Client Management System','Token / Queue System','Appointment Management System','Custom Software'];
+const PROJECT_TYPES = ['Website / Portfolio','E-Commerce Store','Attendance Management System','Client Management System','Token / Queue System','Appointment Management System','Custom Software','Domain & Free Hosting Setup'];
 
 const DEFAULT_CHAPTER_CONTENT = {
-  intro:    { title:'Web Developer & Software Developer.', sub:'AVAILABLE WORLDWIDE', desc:'I engineer high-speed websites, e-commerce stores, management software, and live queue systems for businesses worldwide.', cta:'Start Exploring →', listTitle:'WHAT I BUILD', list:['Responsive websites & portfolios','Multi-category e-commerce stores','Attendance & client CRM software','Token queue & booking systems'] },
-  websites: { title:'Websites & E-Commerce.', sub:'GLOBAL WEB DEVELOPMENT', desc:'Bold responsive brand sites, portfolios, and e-commerce storefronts with clean self-managed admin controls.', cta:'Order Website →', listTitle:'DELIVERABLES', list:['Desktop, tablet & mobile precision','Multi-category carts & checkout','Built-in CMS for text & media','Next.js + Cloudflare edge speed'] },
-  systems:  { title:'Attendance & Client CRM.', sub:'MANAGEMENT SOFTWARE', desc:'Solid internal command dashboards built for staff attendance tracking, client pipelines, and clean SQL reporting.', cta:'Order System →', listTitle:'DELIVERABLES', list:['Daily staff attendance & logs','Client history & follow-ups','Role-based admin dashboards','Cloudflare D1 SQL + R2 files'] },
-  tokens:   { title:'Token Queues & Appointments.', sub:'LIVE QUEUE ENGINE', desc:'Standing counter display kiosks, thermal ticket dispensers, and slot scheduling for clinics and service desks.', cta:'Order Queue →', listTitle:'DELIVERABLES', list:['Live counter calling display','Digital & printable ticket slips','Time-slot appointment booking','Instant multi-screen status sync'] },
-  software: { title:'Custom Software.', sub:'APIS & EDGE INFRASTRUCTURE', desc:'Scalable web software, server-backed APIs, and custom automations engineered cleanly around your operations.', cta:'Start a Project →', listTitle:'DELIVERABLES', list:['High-throughput edge APIs','Analytics & ops consoles','Automated JSON/SQL backups','GitHub & Cloudflare ready code'] },
-  contact:  { title:"Let's build something bold.", sub:'OPEN FOR GLOBAL CLIENTS', desc:'Submit your brief or reference link via Order Live. Every request goes directly into the protected /control inbox.', cta:'Order Live →', listTitle:'STATUS', list:['Remote delivery worldwide','Clean scalable Next.js codebase','Self-editable Admin included','Fast response via live inbox'] }
+  intro:    { title:'Web Developer & Software Developer.', sub:'AVAILABLE WORLDWIDE', desc:'I build fast custom websites, e-commerce stores, management software, and live queue systems — designed cleanly for real businesses.', cta:'Start a Project →', listTitle:'CORE FOCUS', list:['Custom websites & portfolios','E-commerce stores & order flows','Attendance & client CRM software','Token queue & booking systems'] },
+  services: { title:'All Services, One Developer.', sub:'WEB & SOFTWARE SERVICES', desc:'Everything your business needs under one roof — from responsive websites and online stores to custom CRM, attendance, and token queue software.', cta:'Order a Service →', listTitle:'SERVICES OFFERED', list:['Websites & E-Commerce Stores','Attendance & Client CRM Systems','Token Queues & Appointment Booking','Custom Software, APIs & Dashboards'] },
+  why:      { title:'Why Work With Me.', sub:'QUALITY & RELIABILITY', desc:'No bloated templates or confusing agency delays. You work directly with the developer building your product — clean code, sharp design, and fast delivery.', cta:'Discuss Your Project →', listTitle:'WHAT SETS ME APART', list:['Fast loading on mobile & desktop','Clean, maintainable production code','Direct communication & clear milestones','SEO, security & responsive polish'] },
+  hosting:  { title:'Domain & Free Hosting Setup.', sub:'COMPLETE END-TO-END LAUNCH', desc:'I handle the entire technical launch — domain connection, SSL security, GitHub auto-deploy, free Cloudflare Pages hosting, and D1 database setup.', cta:'Book Full Setup →', listTitle:'INCLUDED IN LAUNCH', list:['Custom domain & HTTPS SSL setup','Free Cloudflare Pages + GitHub deploy','D1 SQL database & admin panel wiring','Full handover & post-launch guidance'] },
+  contact:  { title:'Order Live.', sub:'DIRECT CONTACT', desc:'Pick what you need from the order form — share your goals and budget, and I will get back to you quickly with a clear plan and timeline.', cta:'Place Order →', listTitle:'HOW WE START', list:['Select service & submit brief','Fast quote & delivery schedule','Live preview & revisions','Domain launch & full handover'] }
 };
 
 const STORE_KEY = 'syed_ghazi_portfolio_v9';
@@ -462,12 +579,11 @@ async function fetchOrdersFromD1(){
 }
 
 const CHAPTERS = [
-  { id:'intro', num:'01', short:'Intro', theme:'dark', ringText:'SYED GHAZI', ctaAction:'next', next:'Websites' },
-  { id:'websites', num:'02', short:'Websites', theme:'light', ringText:'WEBSITES', ctaAction:'order:Website / Portfolio', next:'Systems' },
-  { id:'systems', num:'03', short:'Systems', theme:'dark', ringText:'SYSTEMS', ctaAction:'order:Attendance Management System', next:'Tokens' },
-  { id:'tokens', num:'04', short:'Tokens', theme:'light', ringText:'TOKENS', ctaAction:'order:Token / Queue System', next:'Software' },
-  { id:'software', num:'05', short:'Software', theme:'dark', ringText:'SOFTWARE', ctaAction:'order:Custom Software', next:'Contact' },
-  { id:'contact', num:'06', short:'Contact', theme:'dark', ringText:()=>state.contacts.email?state.contacts.email.toUpperCase():'SYED GHAZI', ctaAction:'order', next:null }
+  { id:'intro',    num:'01', short:'Intro',    theme:'dark',  ringText:'SYED GHAZI',  ctaAction:'next',                       next:'Services' },
+  { id:'services', num:'02', short:'Services', theme:'light', ringText:'SERVICES',    ctaAction:'order:Website / Portfolio',  next:'Why Me' },
+  { id:'why',      num:'03', short:'Why Me',   theme:'dark',  ringText:'QUALITY',     ctaAction:'order:Custom Software',      next:'Hosting' },
+  { id:'hosting',  num:'04', short:'Hosting',  theme:'light', ringText:'FREE SETUP',  ctaAction:'order:Domain & Free Hosting Setup', next:'Contact' },
+  { id:'contact',  num:'05', short:'Contact',  theme:'dark',  ringText:()=>state.contacts.email?state.contacts.email.toUpperCase():'SYED GHAZI', ctaAction:'order', next:null }
 ];
 
 let currentIdx=0, isWiping=false;
@@ -550,8 +666,8 @@ window.addEventListener('popstate', applyRoute);
 window.addEventListener('hashchange', applyRoute);
 
 // HUD & Content Sync
-function buildServiceChips(sel='Website / Portfolio'){ document.getElementById('ord-type').value=sel; document.getElementById('service-chips').innerHTML=PROJECT_TYPES.map(t=>`<button type="button" class="svc-chip${t===sel?' active':''}" onclick="selectServiceChip('${t}')">${t}</button>`).join(''); }
-function selectServiceChip(t){ document.getElementById('ord-type').value=t; document.querySelectorAll('.svc-chip').forEach(el=>el.classList.toggle('active',el.textContent===t)); }
+function buildServiceChips(sel='Website / Portfolio'){ const s=document.getElementById('ord-type'); if(s) s.value = PROJECT_TYPES.includes(sel) ? sel : PROJECT_TYPES[0]; }
+function selectServiceChip(t){ const s=document.getElementById('ord-type'); if(s) s.value=t; }
 function buildTimeline(){ const el=document.getElementById('timeline'); el.querySelectorAll('.tl-item').forEach(n=>n.remove()); CHAPTERS.forEach((ch,i)=>{ const b=document.createElement('button'); b.className='tl-item'+(i===currentIdx?' active':''); b.innerHTML=`<span class="tl-num">${ch.num}</span><span class="tl-lbl">${ch.short}</span>`; b.onclick=()=>goToChapter(i); el.appendChild(b); }); positionTlDot(); }
 function positionTlDot(){ const dot=document.getElementById('tl-dot'), items=document.querySelectorAll('.tl-item'); if(!items[currentIdx]) return; const r=items[currentIdx].getBoundingClientRect(), pr=document.getElementById('timeline').getBoundingClientRect(); dot.style.transform=`translateX(${Math.max(0,r.left-pr.left+8)}px)`; }
 function getSocialLinks(){ const c=state.contacts, o=[]; if(c.whatsapp) o.push({label:'WhatsApp',href:`https://wa.me/${c.whatsapp.replace(/\D/g,'')}`}); if(c.phone) o.push({label:'Phone',href:`tel:${c.phone.trim()}`}); if(c.email) o.push({label:'Email',href:`mailto:${c.email.trim()}`}); if(c.instagram) o.push({label:'Instagram',href:c.instagram.startsWith('http')?c.instagram:`https://instagram.com/${c.instagram.replace('@','')}`}); if(c.tiktok) o.push({label:'TikTok',href:c.tiktok.startsWith('http')?c.tiktok:`https://tiktok.com/@${c.tiktok.replace('@','')}`}); if(c.github) o.push({label:'GitHub',href:c.github.startsWith('http')?c.github:`https://github.com/${c.github.replace('@','')}`}); if(c.linkedin) o.push({label:'LinkedIn',href:c.linkedin.startsWith('http')?c.linkedin:`https://linkedin.com/in/${c.linkedin}`}); return o; }
@@ -702,14 +818,57 @@ let dotSpriteTex=null;
 function getDotSprite(){ if(dotSpriteTex) return dotSpriteTex; const c=document.createElement('canvas'); c.width=32; c.height=32; const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(16,16,13,0,Math.PI*2); ctx.fill(); dotSpriteTex=new THREE.CanvasTexture(c); return dotSpriteTex; }
 
 function buildInteractive360Bust(){
-  const g=new THREE.Group(), n=BUST_360_PTS.length;
+  const g=new THREE.Group(), baseN=BUST_360_PTS.length;
+  // 4-Layer Volumetric Particle Bust:
+  // L1: Primary crisp high-density facial likeness (7,648 pts)
+  // L2: Mid-depth sculpted relief shell (3,824 offset pts)
+  // L3: Rear/side volume thicken shell (2,550 pts)
+  // L4: Outer fine rim-light micro-dust aura (1,912 pts)
+  const l2=Math.floor(baseN/2), l3=Math.floor(baseN/3), l4=Math.floor(baseN/4);
+  const n = baseN + l2 + l3 + l4;
   const home=new Float32Array(n*3), pos=new Float32Array(n*3), vel=new Float32Array(n*3), col=new Float32Array(n*3);
-  for(let i=0;i<n;i++){ const [wx,wy,wz,br]=BUST_360_PTS[i]; const x=wx*1.12,y=wy*1.12-0.05,z=wz*1.16-0.25; home[i*3]=pos[i*3]=x; home[i*3+1]=pos[i*3+1]=y; home[i*3+2]=pos[i*3+2]=z; col[i*3]=br; col[i*3+1]=br; col[i*3+2]=br; }
-  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3)); geo.setAttribute('color',new THREE.BufferAttribute(col,3));
-  g.add(new THREE.Points(geo, new THREE.PointsMaterial({ size:0.056, map:getDotSprite(), alphaTest:0.3, vertexColors:true, transparent:true, opacity:0.96 })));
-  const core=new THREE.Mesh(new THREE.SphereGeometry(0.72,24,24), new THREE.MeshBasicMaterial({ color:0x070709, transparent:true, opacity:0.72 }));
-  core.scale.set(1.18,0.95,0.58); core.position.set(0,1.02,-0.30); g.add(core);
-  activeBustPhysics={ group:g, geo, home, pos, vel, n }; return g;
+  let k=0;
+  const pushPt=(x,y,z,c)=>{ home[k*3]=pos[k*3]=x; home[k*3+1]=pos[k*3+1]=y; home[k*3+2]=pos[k*3+2]=z; col[k*3]=c; col[k*3+1]=c; col[k*3+2]=c; k++; };
+
+  // Layer 1: Primary crisp surface
+  for(let i=0;i<baseN;i++){
+    const [wx,wy,wz,br]=BUST_360_PTS[i];
+    pushPt(wx*1.12, wy*1.12-0.05, wz*1.16-0.25, Math.min(1, br*1.08));
+  }
+  // Layer 2: Mid-depth volumetric relief shell
+  for(let i=0;i<baseN;i+=2){
+    if(k>=n) break;
+    const [wx,wy,wz,br]=BUST_360_PTS[i];
+    const d=(i%4===0?1:-1)*0.026;
+    pushPt(wx*1.145 + d*0.5, wy*1.12-0.05 + d*0.15, wz*1.18-0.25 + d, Math.max(0.28, br*0.82));
+  }
+  // Layer 3: Inner thickness shell (eliminates hollow gaps when rotating 360)
+  for(let i=0;i<baseN;i+=3){
+    if(k>=n) break;
+    const [wx,wy,wz,br]=BUST_360_PTS[i];
+    pushPt(wx*1.07, wy*1.10-0.06, wz*1.04-0.29, Math.max(0.18, br*0.52));
+  }
+  // Layer 4: Outer atmospheric rim aura
+  for(let i=0;i<baseN;i+=4){
+    if(k>=n) break;
+    const [wx,wy,wz,br]=BUST_360_PTS[i];
+    const s=1.165 + ((i%5)*0.008);
+    pushPt(wx*s, wy*1.13-0.04 + (((i%7)-3)*0.009), wz*1.21-0.24, Math.min(1, br*0.92));
+  }
+
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  g.add(new THREE.Points(geo, new THREE.PointsMaterial({ size:0.052, map:getDotSprite(), alphaTest:0.22, vertexColors:true, transparent:true, opacity:0.95 })));
+
+  // Sculpted matte dark inner core (head + neck + shoulders) for solid lifelike silhouette
+  const headCore=new THREE.Mesh(new THREE.SphereGeometry(0.68,28,28), new THREE.MeshBasicMaterial({ color:0x060607, transparent:true, opacity:0.86 }));
+  headCore.scale.set(1.02,1.12,0.72); headCore.position.set(0,1.62,-0.32); g.add(headCore);
+  const torsoCore=new THREE.Mesh(new THREE.SphereGeometry(0.84,28,28), new THREE.MeshBasicMaterial({ color:0x060607, transparent:true, opacity:0.84 }));
+  torsoCore.scale.set(1.22,0.92,0.58); torsoCore.position.set(0,0.88,-0.32); g.add(torsoCore);
+
+  activeBustPhysics={ group:g, geo, home, pos, vel, n:k };
+  return g;
 }
 function makeGlyphTex(ch,hex){ const c=document.createElement('canvas'); c.width=160; c.height=180; const ctx=c.getContext('2d'); ctx.clearRect(0,0,160,180); ctx.fillStyle=hex; ctx.font='700 144px "Space Grotesk", sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(ch,80,96); const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t; }
 function buildCurved3DLetters(text,isLight){
@@ -748,7 +907,7 @@ function buildChapterScene(idx){
       ? [{t:'Web Dev',x:-2.7,y:2.85,rz:0.07,acc:false},{t:'Software',x:2.7,y:2.95,rz:-0.06,acc:false},{t:'Next.js',x:-2.8,y:1.55,rz:-0.05,acc:false},{t:'Order Live',x:2.7,y:1.65,rz:0.05,acc:true,act:'order'}]
       : [{t:'Order Live',x:-2.7,y:2.55,rz:0.06,acc:true,act:'order'},{t:'Worldwide',x:2.7,y:2.45,rz:-0.06,acc:false}];
     chips.forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12,speed:1.25}); });
-  } else if(ch.id==='websites'){
+  } else if(ch.id==='services'){
     const ws=new THREE.Group(); ws.position.set(0,0.04,-0.35);
     ws.add(thickSlab(2.35,0.16,1.42,0.14,mDark).translateY(0.08)); ws.add(new THREE.Mesh(new THREE.BoxGeometry(0.52,1.12,0.26),mMid).translateY(0.62).translateZ(-0.2));
     ws.add(thickSlab(4.15,2.65,0.38,0.16,mDark).translateY(2.05)); ws.add(new THREE.Mesh(new THREE.PlaneGeometry(3.82,2.34),new THREE.MeshBasicMaterial({map:makeWebTex()})).translateY(2.05).translateZ(0.232));
@@ -758,7 +917,7 @@ function buildChapterScene(idx){
     const arrow=new THREE.Mesh(new THREE.ExtrudeGeometry(as,{depth:0.18,bevelEnabled:true,bevelThickness:0.03,bevelSize:0.02,bevelSegments:2}),mOrange); arrow.position.set(1.25,2.55,0.48); arrow.rotation.z=-0.3; arrow.scale.setScalar(0.75); ws.add(arrow);
     heroGroup.add(ws); registerDraggable(ws,{float:true,amp:0.07,speed:0.9});
     [{t:'Next.js',x:-2.75,y:2.95,rz:0.06,acc:false},{t:'Order Live',x:2.72,y:2.95,rz:-0.05,acc:true,act:'order:Website / Portfolio'}].forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.1); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12}); });
-  } else if(ch.id==='systems'){
+  } else if(ch.id==='why'){
     const sys=new THREE.Group(); sys.position.set(0,0.04,-0.35);
     sys.add(thickSlab(3.65,0.16,2.15,0.16,mMid).translateY(0.08).translateZ(0.15)); sys.add(new THREE.Mesh(new THREE.BoxGeometry(0.58,1.02,0.28),mMid).translateY(0.56).translateZ(-0.25));
     sys.add(thickSlab(4.2,2.6,0.42,0.16,mDark).translateY(2.08).translateZ(-0.18)); sys.add(new THREE.Mesh(new THREE.PlaneGeometry(3.86,2.3),new THREE.MeshBasicMaterial({map:makeDashTex()})).translateY(2.08).translateZ(0.076));
@@ -768,7 +927,7 @@ function buildChapterScene(idx){
     for(let r=0;r<3;r++) for(let c=0;c<8;c++){ const k=thickSlab(0.23,0.10,0.23,0.04,(r===1&&c===6)?mOrange:mLight); k.position.set(-1.05+c*0.30,0.14,-0.30+r*0.30); kb.add(k); }
     sys.add(kb); heroGroup.add(sys); registerDraggable(sys,{float:true,amp:0.07,speed:0.95});
     [{t:'Attendance',x:-2.75,y:2.85,rz:0.05,acc:false},{t:'Client CRM',x:2.75,y:2.85,rz:-0.05,acc:false},{t:'Order Live',x:2.65,y:1.65,rz:0.04,acc:true,act:'order:Attendance Management System'}].forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.15); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12}); });
-  } else if(ch.id==='tokens'){
+  } else if(ch.id==='hosting'){
     let qNum=42; const kMat=new THREE.MeshBasicMaterial({map:makeKioskTex(qNum)});
     const k=new THREE.Group(); k.position.set(0,0.04,-0.3);
     k.add(thickSlab(2.85,0.22,1.58,0.16,mMid).translateY(0.11)); k.add(thickSlab(2.55,3.25,0.78,0.20,mDark).translateY(1.82));
@@ -848,7 +1007,7 @@ function openAdminDrawer(){ closeDrawers(); document.getElementById('order-backd
 function closeDrawers(){ document.getElementById('order-backdrop').classList.remove('open'); document.getElementById('order-drawer').classList.remove('open'); document.getElementById('admin-drawer').classList.remove('open'); }
 async function submitOrder(e){
   e.preventDefault(); const f=document.getElementById('ord-file');
-  const o={ id:'ORD-'+Date.now().toString().slice(-6), name:document.getElementById('ord-name').value.trim(), phone:document.getElementById('ord-phone').value.trim(), type:document.getElementById('ord-type').value, budget:document.getElementById('ord-budget').value.trim(), timeline:document.getElementById('ord-timeline').value.trim(), refUrl:document.getElementById('ord-ref').value.trim(), details:document.getElementById('ord-details').value.trim(), fileName:f.files?.[0]?.name||'', status:'New', createdAt:new Date().toLocaleString() };
+  const o={ id:'ORD-'+Date.now().toString().slice(-6), name:document.getElementById('ord-name').value.trim(), phone:((document.getElementById('ord-email')?.value.trim()||'') + ' | WA: ' + document.getElementById('ord-phone').value.trim()).replace(/^ \| WA: /,''), type:document.getElementById('ord-type').value, budget:document.getElementById('ord-budget').value.trim(), timeline:document.getElementById('ord-timeline').value.trim(), refUrl:document.getElementById('ord-ref').value.trim(), details:document.getElementById('ord-details').value.trim(), fileName:f.files?.[0]?.name||'', status:'New', createdAt:new Date().toLocaleString() };
   state.orders.unshift(o);
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
   try {

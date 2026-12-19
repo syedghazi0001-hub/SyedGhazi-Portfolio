@@ -84,12 +84,11 @@ const SESSION_KEY = "sg_control_unlocked_v1";
 const D1_SQL = "CREATE TABLE IF NOT EXISTS profile ( id INTEGER PRIMARY KEY CHECK (id = 1), name TEXT NOT NULL, role TEXT NOT NULL, qualification TEXT DEFAULT '', status TEXT DEFAULT 'AVAILABLE WORLDWIDE', bio TEXT DEFAULT '', photo_url TEXT DEFAULT '', updated_at TEXT DEFAULT CURRENT_TIMESTAMP ); CREATE TABLE IF NOT EXISTS chapters ( id TEXT PRIMARY KEY, title TEXT NOT NULL, sub TEXT DEFAULT '', desc TEXT DEFAULT '', cta TEXT DEFAULT '', list_title TEXT DEFAULT '', list_json TEXT DEFAULT '[]' ); CREATE TABLE IF NOT EXISTS contacts ( key TEXT PRIMARY KEY, value TEXT DEFAULT '' ); CREATE TABLE IF NOT EXISTS projects ( id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT DEFAULT 'Website', location TEXT DEFAULT '', description TEXT DEFAULT '', url TEXT DEFAULT '', image_url TEXT DEFAULT '', created_at TEXT DEFAULT CURRENT_TIMESTAMP ); CREATE TABLE IF NOT EXISTS orders ( id TEXT PRIMARY KEY, client_name TEXT NOT NULL, client_contact TEXT NOT NULL, project_type TEXT NOT NULL, budget TEXT DEFAULT '', timeline TEXT DEFAULT '', ref_link TEXT DEFAULT '', details TEXT NOT NULL, file_name TEXT DEFAULT '', file_r2_key TEXT DEFAULT '', status TEXT DEFAULT 'New', created_at TEXT DEFAULT CURRENT_TIMESTAMP ); CREATE TABLE IF NOT EXISTS settings ( key TEXT PRIMARY KEY, value TEXT DEFAULT '' );";
 
 const DEFAULT_CHAPTERS = {
-  intro: { title:'Web Developer &\nSoftware Developer', sub:'AVAILABLE WORLDWIDE', desc:'I build custom websites, e-commerce platforms, attendance & client CRM systems, token queues, and appointment scheduling software.', cta:'Start Exploring →', listTitle:'CORE FOCUS', list:['Custom Websites & Portfolios','E-Commerce Stores','Attendance & CRM Systems','Token Queues & APIs'] },
-  websites: { title:'Websites & E-Commerce', sub:'FULL-STACK WEB DEVELOPMENT', desc:'Modern responsive brand sites, portfolios, and multi-category e-commerce stores with clean carts and self-managed admin panels.', cta:'Order Website →', listTitle:'WHAT I BUILD', list:['Responsive business websites & portfolios','Multi-category e-commerce catalogs & carts','Clean admin dashboard for text & images','Fast Cloudflare edge deployment'] },
-  systems: { title:'Attendance & Client CRM', sub:'MANAGEMENT SOFTWARE', desc:'Custom internal operations software built for teams — staff attendance tracking, client pipelines, and structured edge SQL storage.', cta:'Order System →', listTitle:'WHAT I BUILD', list:['Staff attendance & daily reporting logs','Client CRM with status & follow-up history','Role-based dashboards & permissions','Cloudflare D1 SQL storage'] },
-  tokens: { title:'Token Queues & Appointments', sub:'LIVE OPERATIONS', desc:'Real-time token calling systems and appointment scheduling platforms engineered for clinics, offices, and busy service desks.', cta:'Order Queue →', listTitle:'WHAT I BUILD', list:['Instant token generation & counter displays','Appointment time-slot booking flows','Real-time status sync across devices','Clean printable receipts & queue logs'] },
-  software: { title:'Custom Software', sub:'APIS & AUTOMATION', desc:'Tailored web software, private admin consoles, and REST/Edge APIs designed from scratch to fit how your business actually runs.', cta:'Start a Project →', listTitle:'WHAT I BUILD', list:['Custom dashboards & analytics views','Secure API integrations & automation','Backup/restore JSON & SQL tooling','GitHub & Cloudflare Pages ready code'] },
-  contact: { title:'Order Live', sub:'DIRECT CONTACT', desc:'Send your project details directly — I respond fast with a clear timeline and quote.', cta:'Place Order →', listTitle:'HOW IT WORKS', list:['Submit project details','Fast quote & timeline','Build & live preview','Launch & full handover'] }
+  intro:    { title:'Web Developer & Software Developer.', sub:'AVAILABLE WORLDWIDE', desc:'I build fast custom websites, e-commerce stores, management software, and live queue systems — designed cleanly for real businesses.', cta:'Start a Project →', listTitle:'CORE FOCUS', list:['Custom websites & portfolios','E-commerce stores & order flows','Attendance & client CRM software','Token queue & booking systems'] },
+  services: { title:'All Services, One Developer.', sub:'WEB & SOFTWARE SERVICES', desc:'Everything your business needs under one roof — from responsive websites and online stores to custom CRM, attendance, and token queue software.', cta:'Order a Service →', listTitle:'SERVICES OFFERED', list:['Websites & E-Commerce Stores','Attendance & Client CRM Systems','Token Queues & Appointment Booking','Custom Software, APIs & Dashboards'] },
+  why:      { title:'Why Work With Me.', sub:'QUALITY & RELIABILITY', desc:'No bloated templates or confusing agency delays. You work directly with the developer building your product — clean code, sharp design, and fast delivery.', cta:'Discuss Your Project →', listTitle:'WHAT SETS ME APART', list:['Fast loading on mobile & desktop','Clean, maintainable production code','Direct communication & clear milestones','SEO, security & responsive polish'] },
+  hosting:  { title:'Domain & Free Hosting Setup.', sub:'COMPLETE END-TO-END LAUNCH', desc:'I handle the entire technical launch — domain connection, SSL security, GitHub auto-deploy, free Cloudflare Pages hosting, and D1 database setup.', cta:'Book Full Setup →', listTitle:'INCLUDED IN LAUNCH', list:['Custom domain & HTTPS SSL setup','Free Cloudflare Pages + GitHub deploy','D1 SQL database & admin panel wiring','Full handover & post-launch guidance'] },
+  contact:  { title:'Order Live.', sub:'DIRECT CONTACT', desc:'Pick what you need from the order form — share your goals and budget, and I will get back to you quickly with a clear plan and timeline.', cta:'Place Order →', listTitle:'HOW WE START', list:['Select service & submit brief','Fast quote & delivery schedule','Live preview & revisions','Domain launch & full handover'] }
 };
 
 let state = {
@@ -238,7 +237,7 @@ function renderTab(){
       <div class="card grid">
         <h2>Add Project to My Work</h2>
         <div class="row2">
-          <input class="inp" id="wk-title" placeholder="Project Title (e.g. Clinic Token App)" />
+          <input class="inp" id="wk-title" placeholder="Business / Project Name (e.g. Al-Noor Clinic App)" />
           <input class="inp" id="wk-cat" placeholder="Category (Website / CRM / Store)" value="Website" />
         </div>
         <div class="row2">
@@ -246,7 +245,7 @@ function renderTab(){
           <input class="inp" id="wk-url" placeholder="Live URL (https://...)" />
         </div>
         <input class="inp" id="wk-img" placeholder="Screenshot Image URL (optional)" />
-        <textarea class="inp" id="wk-desc" rows="2" placeholder="Short project description"></textarea>
+        <textarea class="inp" id="wk-desc" rows="2" placeholder="Business details & what you built for them..."></textarea>
         <button class="btn" onclick="addProject()">+ Add Project Card</button>
       </div>
       ${state.projects.map((p,i) => `
