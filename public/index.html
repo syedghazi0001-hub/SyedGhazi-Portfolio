@@ -1433,43 +1433,50 @@ function buildInteractive360Bust(){
     pushPt(wx*s, wy*s+YOFF + (((i%7)-3)*0.010), wz*(SC*1.14)-0.08, Math.min(1, br*0.94));
   }
 
-  // Extra micro-interpolated crisp likeness pass for razor-sharp photographic density
+  // Extra micro-interpolated crisp likeness pass — WIRED DIRECTLY into activeBustPhysics!
   const extraN = baseN * 2;
-  const posAll = new Float32Array((n + extraN) * 3);
-  const colAll = new Float32Array((n + extraN) * 3);
-  posAll.set(pos); colAll.set(col);
+  const totalN = n + extraN;
+  const posAll = new Float32Array(totalN * 3);
+  const homeAll = new Float32Array(totalN * 3);
+  const velAll = new Float32Array(totalN * 3);
+  const colAll = new Float32Array(totalN * 3);
+  posAll.set(pos); homeAll.set(home);
+  // Boost crisp monochrome tonal contrast on existing dots
+  for(let ci=0; ci<col.length; ci++){ colAll[ci] = Math.min(1, Math.pow(Math.max(0.05, col[ci]), 0.82) * 1.24); }
   let ek = n;
   for(let i=0;i<baseN;i++){
     const [ax,ay,az,ab] = BUST_360_PTS[i];
     const [bx,by,bz,bb] = BUST_360_PTS[(i+1)%baseN];
-    const mx = Math.abs(ax-bx) < 0.14 && Math.abs(ay-by) < 0.14 ? (ax+bx)*0.5 : ax + 0.006;
-    const my = Math.abs(ax-bx) < 0.14 && Math.abs(ay-by) < 0.14 ? (ay+by)*0.5 : ay + 0.006;
-    const mz = (az+bz)*0.5, mb = Math.min(1, ((ab+bb)*0.5)*1.14);
-    posAll[ek*3]=mx*SC; posAll[ek*3+1]=my*SC+YOFF; posAll[ek*3+2]=mz*(SC*1.08)-0.10;
+    const mx = Math.abs(ax-bx) < 0.14 && Math.abs(ay-by) < 0.14 ? (ax+bx)*0.5 : ax + 0.005;
+    const my = Math.abs(ax-bx) < 0.14 && Math.abs(ay-by) < 0.14 ? (ay+by)*0.5 : ay + 0.005;
+    const mz = (az+bz)*0.5, mb = Math.min(1, Math.pow(Math.max(0.05, (ab+bb)*0.5), 0.82) * 1.28);
+    homeAll[ek*3]=posAll[ek*3]=mx*SC; homeAll[ek*3+1]=posAll[ek*3+1]=my*SC+YOFF; homeAll[ek*3+2]=posAll[ek*3+2]=mz*(SC*1.08)-0.10;
     colAll[ek*3]=colAll[ek*3+1]=colAll[ek*3+2]=mb; ek++;
-    posAll[ek*3]=(ax+0.004)*SC; posAll[ek*3+1]=(ay-0.004)*SC+YOFF; posAll[ek*3+2]=az*(SC*1.08)-0.10;
-    colAll[ek*3]=colAll[ek*3+1]=colAll[ek*3+2]=Math.min(1, ab*1.10); ek++;
+    const mb2 = Math.min(1, Math.pow(Math.max(0.05, ab), 0.82) * 1.22);
+    homeAll[ek*3]=posAll[ek*3]=(ax+0.004)*SC; homeAll[ek*3+1]=posAll[ek*3+1]=(ay-0.004)*SC+YOFF; homeAll[ek*3+2]=posAll[ek*3+2]=az*(SC*1.08)-0.10;
+    colAll[ek*3]=colAll[ek*3+1]=colAll[ek*3+2]=mb2; ek++;
   }
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.BufferAttribute(posAll,3));
   geo.setAttribute('color',new THREE.BufferAttribute(colAll,3));
-  g.add(new THREE.Points(geo, new THREE.PointsMaterial({ size:0.036, map:getDotSprite(), alphaTest:0.18, vertexColors:true, transparent:true, opacity:0.99 })));
+  g.add(new THREE.Points(geo, new THREE.PointsMaterial({ size:0.045, map:getDotSprite(), alphaTest:0.16, vertexColors:true, transparent:false, opacity:1.0 })));
 
-  // Solid sculpted matte dark core (larger, thicker head + neck + shoulders — zero transparency gaps!)
-  const headCore=new THREE.Mesh(new THREE.SphereGeometry(0.76,32,32), new THREE.MeshBasicMaterial({ color:0x050506 }));
-  headCore.scale.set(0.96,1.12,0.88); headCore.position.set(0,1.76,-0.22); g.add(headCore);
-  const neckCore=new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.44,0.68,24), new THREE.MeshBasicMaterial({ color:0x050506 }));
-  neckCore.position.set(0,1.22,-0.22); g.add(neckCore);
-  const torsoCore=new THREE.Mesh(new THREE.SphereGeometry(1.00,32,32), new THREE.MeshBasicMaterial({ color:0x050506 }));
-  torsoCore.scale.set(1.26,0.92,0.76); torsoCore.position.set(0,0.82,-0.22); g.add(torsoCore);
+  // Solid sculpted matte dark core (larger head + neck + shoulders — smoothly recessed behind front dots!)
+  const headCore=new THREE.Mesh(new THREE.SphereGeometry(0.74,32,32), new THREE.MeshBasicMaterial({ color:0x050506 }));
+  headCore.scale.set(0.95,1.10,0.84); headCore.position.set(0,1.76,-0.28); g.add(headCore);
+  const neckCore=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.40,0.58,24), new THREE.MeshBasicMaterial({ color:0x050506 }));
+  neckCore.position.set(0,1.18,-0.28); g.add(neckCore);
+  const torsoCore=new THREE.Mesh(new THREE.SphereGeometry(0.96,32,32), new THREE.MeshBasicMaterial({ color:0x050506 }));
+  torsoCore.scale.set(1.24,0.88,0.70); torsoCore.position.set(0,0.80,-0.28); g.add(torsoCore);
 
-  activeBustPhysics={ group:g, geo, home, pos, vel, n:k };
+  // NOW activeBustPhysics drives the EXACT rendered posAll buffer -> smooth sand scatter restored!
+  activeBustPhysics={ group:g, geo, home:homeAll, pos:posAll, vel:velAll, n:ek };
   return g;
 }
 function makeGlyphTex(ch,hex,outlineHex){ const c=document.createElement('canvas'); c.width=160; c.height=180; const ctx=c.getContext('2d'); ctx.clearRect(0,0,160,180); ctx.font='700 142px "Space Grotesk", sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; if(outlineHex){ ctx.lineJoin='round'; ctx.lineWidth=11; ctx.strokeStyle=outlineHex; ctx.strokeText(ch,80,96); } ctx.fillStyle=hex; ctx.fillText(ch,80,96); const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t; }
 function buildCurved3DLetters(text,isLight){
   while(lettersGroup.children.length) lettersGroup.remove(lettersGroup.children[0]);
-  const clean=(text||'SYED GHAZI').trim(), len=clean.length, radius=len>13?4.02:3.84, lh=len>13?0.62:(len>10?0.90:1.08), lw=lh*0.88, depth=len>13?0.24:0.36, slices=14;
+  const clean=(text||'SYED GHAZI').trim(), len=clean.length, radius=len>14?4.12:(len>13?4.02:3.84), lh=len>16?0.48:(len>13?0.62:(len>10?0.90:1.08)), lw=lh*0.86, depth=len>13?0.22:0.36, slices=14;
   const maxSpan=Math.min(Math.PI*0.92,Math.max(Math.PI*0.48,len*(len>13?0.145:0.195))), stepAng=len>1?maxSpan/(len-1):0;
   const fHex='#ffffff', sHex=isLight?'#18181b':'#3f3f46', outHex='#09090b', fC={}, sC={}, pg=new THREE.PlaneGeometry(lw,lh);
   for(let i=0;i<len;i++){ const ch=clean[i]; if(ch===' ') continue; const ang=-maxSpan/2+i*stepAng, lg=new THREE.Group(); lg.position.set(Math.sin(ang)*radius,lh/2+0.08,Math.cos(ang)*radius); lg.rotation.y=ang; if(!fC[ch]) fC[ch]=makeGlyphTex(ch,fHex,outHex); if(!sC[ch]) sC[ch]=makeGlyphTex(ch,sHex,null); for(let s=0;s<slices;s++){ const m=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({map:s===0?fC[ch]:sC[ch],alphaTest:0.30,side:THREE.DoubleSide})); m.position.z=depth/2-(s/(slices-1))*depth; lg.add(m); } lettersGroup.add(lg); registerDraggable(lg,{float:true,amp:0.06,speed:1.35,phase:i*0.42}); }
@@ -2029,6 +2036,14 @@ window.addEventListener('pointerup',(e)=>{
       lastTapTime=now;
     }
   }
+  if(dragTarget && pointerMoved){
+    // Release with realistic gravity fall & bounce!
+    dragTarget.userData._falling = true;
+    dragTarget.userData._dropped = false;
+    dragTarget.userData._vy = 0.02;
+    dragTarget.userData._vRotZ = (Math.random() - 0.5) * 0.04;
+    basePositions.set(dragTarget.uuid, dragTarget.position.clone());
+  }
   pointerDown=false; dragTarget=null; touchLockedOnChip=false; wrap.classList.remove('dragging');
 });
 
@@ -2075,27 +2090,46 @@ function animate(){
   ambDust.rotation.x=Math.sin(t*0.25)*0.06;
   ambDust.position.y=Math.sin(t*0.42)*0.18;
   if(!pointerDown&&!dragTarget){ velY*=0.93; velX*=0.90; turntable.rotation.y+=velY+Math.sin(t*0.32)*0.00038; turntable.rotation.x=Math.max(-0.42,Math.min(0.58,turntable.rotation.x+velX)); }
-  floaters.forEach(f=>{ if(dragTarget===f.obj) return; const bp=basePositions.get(f.obj.uuid); if(bp) f.obj.position.y=bp.y+Math.sin(t*f.speed+f.phase)*f.amp; });
-  // Smoothly revolve floating IC chips (Fast, Clean Code, Next.js, etc.) around the 3D model!
+  floaters.forEach(f=>{ if(dragTarget===f.obj || f.obj.userData._falling || f.obj.userData._dropped) return; const bp=basePositions.get(f.obj.uuid); if(bp) f.obj.position.y=bp.y+Math.sin(t*f.speed+f.phase)*f.amp; });
+  // Keep IC chips cleanly spaced on OPPOSITE sides around the model (never crossing over the face!)
+  const chipCount = chipsGroup.children.length || 1;
   chipsGroup.children.forEach((chip, ci)=>{
-    if (dragTarget === chip) return;
+    if (dragTarget === chip || chip.userData._falling || chip.userData._dropped) return;
     if (!chip.userData._orbitInit) {
-      const len = chipsGroup.children.length || 1;
       chip.userData._orbitInit = true;
-      chip.userData._orbitAng = (ci / len) * Math.PI * 2 + 0.45;
-      chip.userData._orbitRad = 3.15 + (ci % 2) * 0.45;
-      chip.userData._orbitY = chip.position.y;
-      chip.userData._orbitSpeed = 0.42 + (ci % 2) * 0.08;
-      chip.userData._orbitDir = (ci % 2 === 0) ? 1 : 1;
+      chip.userData._baseSide = (ci % 2 === 0 ? -1 : 1);
+      chip.userData._orbitY = Math.max(1.85, chip.position.y);
+      chip.userData._phase = (ci / chipCount) * Math.PI * 2;
     }
-    const ang = chip.userData._orbitAng + t * chip.userData._orbitSpeed * chip.userData._orbitDir;
-    const rad = chip.userData._orbitRad;
-    chip.position.x = Math.cos(ang) * rad;
-    chip.position.z = Math.sin(ang) * (rad * 0.62);
-    chip.position.y = chip.userData._orbitY + Math.sin(t * 1.4 + ci * 1.8) * 0.24;
-    // Gently keep chip facing outward toward the viewer
-    chip.rotation.y = Math.sin(ang) * 0.28;
-    chip.rotation.z = Math.cos(t * 1.1 + ci) * 0.05;
+    // Smooth opposite-side balanced arc: stays cleanly on LEFT vs RIGHT edges with generous gap!
+    const spread = chipCount <= 2 ? 0 : (Math.floor(ci / 2) * 0.65);
+    const sway = Math.sin(t * 0.55 + chip.userData._phase) * 0.42;
+    chip.position.x = chip.userData._baseSide * (3.15 + sway * 0.35);
+    chip.position.z = Math.cos(t * 0.48 + chip.userData._phase) * 0.65 - spread * 0.4;
+    chip.position.y = chip.userData._orbitY + Math.sin(t * 1.25 + chip.userData._phase) * 0.24 - spread * 0.55;
+    chip.rotation.y = -chip.userData._baseSide * 0.14 + Math.sin(t * 0.6 + ci) * 0.06;
+    chip.rotation.z = Math.cos(t * 1.0 + ci) * 0.05;
+  });
+
+  // Real Gravity + Bounce Physics on ANY dropped 3D letter or IC chip!
+  const allGrav = [...chipsGroup.children, ...lettersGroup.children];
+  allGrav.forEach((obj)=>{
+    if (dragTarget === obj || !obj.userData._falling) return;
+    const floorY = lettersGroup.children.includes(obj) ? 0.52 : 0.26;
+    obj.userData._vy = (obj.userData._vy || 0) - 0.014;
+    obj.position.y += obj.userData._vy;
+    obj.rotation.z += (obj.userData._vRotZ || 0);
+    if (obj.position.y <= floorY) {
+      obj.position.y = floorY;
+      obj.userData._vy = -obj.userData._vy * 0.46;
+      obj.userData._vRotZ = (obj.userData._vRotZ || 0) * 0.65;
+      if (Math.abs(obj.userData._vy) < 0.018) {
+        obj.userData._vy = 0;
+        obj.userData._falling = false;
+        obj.userData._dropped = true;
+        basePositions.set(obj.uuid, obj.position.clone());
+      }
+    }
   });
   if(activeBustPhysics){
     const bp=activeBustPhysics; raycaster.setFromCamera(pointerNDC,camera);
