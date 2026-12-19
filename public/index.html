@@ -115,7 +115,7 @@
   .r-heading { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; opacity: 0.92; }
   .r-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 22px; }
   .r-list li { font-size: 12.8px; line-height: 1.46; color: var(--muted); padding-left: 14px; position: relative; }
-  .r-list li::before { content: '—'; position: absolute; left: 0; color: var(--fg); opacity: 0.45; }
+  .r-list > li::before { content: '—'; position: absolute; left: 0; color: var(--fg); opacity: 0.45; }
   .proj-list { display: flex; flex-direction: column; gap: 7px; }
   .proj-item { display: flex; align-items: center; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--fg); text-decoration: none; padding: 5px 0; border-bottom: 1px solid var(--line); cursor: pointer; background: none; border-top: none; border-left: none; border-right: none; text-align: left; }
   .proj-item:hover { color: var(--orange); }
@@ -314,6 +314,62 @@
     color: #10b981;
   }
 
+
+  /* Thin, crisp, realistic monochrome boxes for Services, Why Me, Setup & Process */
+  .r-boxes { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .r-box {
+    width: 100%; text-align: left;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.13);
+    color: var(--fg);
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-size: 11.5px;
+    line-height: 1.32;
+    cursor: default;
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+    backdrop-filter: blur(6px);
+  }
+  body.light .r-box {
+    background: rgba(10,10,12,0.03);
+    border-color: rgba(10,10,12,0.14);
+  }
+  button.r-box { cursor: pointer; font-family: inherit; }
+  button.r-box:hover {
+    border-color: var(--orange);
+    background: rgba(255,85,26,0.07);
+    transform: translateX(-2px);
+  }
+  button.r-box.active {
+    border-color: var(--orange);
+    background: rgba(255,85,26,0.12);
+  }
+  .r-box-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-weight: 600; font-size: 11.5px;
+  }
+  .r-box-tag {
+    font-size: 9px; font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    opacity: 0.65; flex-shrink: 0;
+  }
+  button.r-box.active .r-box-tag { color: var(--orange); opacity: 1; }
+  .r-box-sub {
+    font-size: 10.5px; opacity: 0.68; margin-top: 2px; font-weight: 400;
+  }
+  .r-more {
+    font-size: 10.5px; opacity: 0.58; margin-top: 6px; padding-left: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .wa-inline-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 10px; padding: 8px 13px; border-radius: 999px;
+    border: 1px solid rgba(16,185,129,0.55); background: rgba(16,185,129,0.1);
+    color: #10b981; font-size: 11.5px; font-weight: 600; text-decoration: none;
+    cursor: pointer; transition: all 0.18s ease;
+  }
+  .wa-inline-btn:hover { background: #10b981; color: #052e16; }
+
 </style>
 </head>
 <body>
@@ -400,14 +456,14 @@
     <div class="field">
       <label>What do you need?</label>
       <select id="ord-type" required>
-        <option value="Website / Portfolio">Website / Portfolio</option>
-        <option value="E-Commerce Store">E-Commerce Store</option>
-        <option value="Attendance Management System">Attendance Management System</option>
-        <option value="Client Management System">Client Management System (CRM)</option>
-        <option value="Token / Queue System">Token / Queue System</option>
-        <option value="Appointment Management System">Appointment Management System</option>
-        <option value="Custom Software">Custom Software &amp; API</option>
-        <option value="Domain & Free Hosting Setup">Domain &amp; Free Hosting Setup</option>
+        <option value="Websites & Portfolios">Websites &amp; Portfolios</option>
+        <option value="Custom E-Commerce & Admin Panel">Custom E-Commerce &amp; Admin Panel</option>
+        <option value="Management & Tracking Systems">Management &amp; Tracking Systems (CRM / Attendance / Inventory)</option>
+        <option value="Booking, Queues & Live Portals">Booking, Queues &amp; Live Portals</option>
+        <option value="Custom Software & APIs">Custom Software &amp; APIs</option>
+        <option value="Android App (APK / AAB Build)">Android App (APK / AAB Build)</option>
+        <option value="Complete Launch & Free SEO Setup">Complete Launch &amp; Free SEO Setup</option>
+        <option value="Other Custom Build">Other Custom Build</option>
       </select>
     </div>
     <div class="field">
@@ -494,14 +550,14 @@ function createGrainMatTexture(baseHex, grainAmp=22){
   ctx.putImageData(img,0,0); const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(2,2); return t;
 }
 
-const PROJECT_TYPES = ['Website / Portfolio','E-Commerce Store','Attendance Management System','Client Management System','Token / Queue System','Appointment Management System','Custom Software','Domain & Free Hosting Setup'];
+const PROJECT_TYPES = ['Websites & Portfolios','Custom E-Commerce & Admin Panel','Management & Tracking Systems','Booking, Queues & Live Portals','Custom Software & APIs','Android App (APK / AAB Build)','Complete Launch & Free SEO Setup','Other Custom Build'];
 
 const DEFAULT_CHAPTER_CONTENT = {
-  intro:    { title:'Web Developer & Software Developer.', sub:'AVAILABLE WORLDWIDE', desc:'I build fast custom websites, e-commerce stores, management software, and live queue systems — designed cleanly for real businesses.', cta:'Start a Project →', listTitle:'CORE FOCUS', list:['Custom websites & portfolios','E-commerce stores & order flows','Attendance & client CRM software','Token queue & booking systems'] },
-  services: { title:'All Services, One Developer.', sub:'WEB & SOFTWARE SERVICES', desc:'Everything your business needs under one roof — from responsive websites and online stores to custom CRM, attendance, and token queue software.', cta:'Order a Service →', listTitle:'SERVICES OFFERED', list:['Websites & E-Commerce Stores','Attendance & Client CRM Systems','Token Queues & Appointment Booking','Custom Software, APIs & Dashboards'] },
-  why:      { title:'Why Work With Me.', sub:'QUALITY & RELIABILITY', desc:'No bloated templates or confusing agency delays. You work directly with the developer building your product — clean code, sharp design, and fast delivery.', cta:'Discuss Your Project →', listTitle:'WHAT SETS ME APART', list:['Fast loading on mobile & desktop','Clean, maintainable production code','Direct communication & clear milestones','SEO, security & responsive polish'] },
-  hosting:  { title:'Domain & Free Hosting Setup.', sub:'COMPLETE END-TO-END LAUNCH', desc:'I handle the entire technical launch — domain connection, SSL security, GitHub auto-deploy, free Cloudflare Pages hosting, and D1 database setup.', cta:'Book Full Setup →', listTitle:'INCLUDED IN LAUNCH', list:['Custom domain & HTTPS SSL setup','Free Cloudflare Pages + GitHub deploy','D1 SQL database & admin panel wiring','Full handover & post-launch guidance'] },
-  contact:  { title:'Order Live.', sub:'DIRECT CONTACT', desc:'Pick what you need from the order form — share your goals and budget, and I will get back to you quickly with a clear plan and timeline.', cta:'Place Order →', listTitle:'HOW WE START', list:['Select service & submit brief','Fast quote & delivery schedule','Live preview & revisions','Domain launch & full handover'] }
+  intro:    { title:'Web Developer & Software Developer.', sub:'AVAILABLE WORLDWIDE', desc:'I build custom websites, e-commerce platforms, management & tracking software, APIs, and Android app builds — engineered for speed and real business use.', cta:'Start a Project →', listTitle:'CORE FOCUS', list:['Websites, Portfolios & E-Commerce','Management & Tracking Software','Booking, Queues & Custom APIs','Android Builds (APK / AAB)'] },
+  services: { title:'Services & Solutions.', sub:'CLICK ANY BOX TO PREVIEW 3D', desc:'Full-scope web and software development under one roof. Click any service box on the right to preview its 3D model and order directly.', cta:'Order This Service →', listTitle:'WHAT I BUILD', list:[] },
+  why:      { title:'Why Choose Me.', sub:'CRAFT, SPEED & RELIABILITY', desc:'No bloated templates or agency middlemen. You work directly with a focused developer who cares about clean architecture, sharp UI, and reliable delivery.', cta:'Discuss Your Project →', listTitle:'WHAT SETS ME APART', list:[] },
+  hosting:  { title:'Complete Launch & Free SEO Setup.', sub:'FREE SETUP · PRODUCTION READY', desc:'I handle the full production launch for free — domain connection, SSL security, database management, on-page SEO, and admin panel handover so your site is ready for real users.', cta:'Book Complete Setup →', listTitle:'INCLUDED IN LAUNCH', list:[] },
+  contact:  { title:'Order Live.', sub:'DIRECT ACCESS & PROCESS', desc:'Pick what you need from the order form or chat on WhatsApp. Clear scope, fast timeline, and honest pricing before any work starts.', cta:'Place Order →', listTitle:'HOW IT WORKS', list:[] }
 };
 
 const STORE_KEY = 'syed_ghazi_portfolio_v9';
@@ -579,12 +635,55 @@ async function fetchOrdersFromD1(){
 }
 
 const CHAPTERS = [
-  { id:'intro',    num:'01', short:'Intro',    theme:'dark',  ringText:'SYED GHAZI',  ctaAction:'next',                       next:'Services' },
-  { id:'services', num:'02', short:'Services', theme:'light', ringText:'SERVICES',    ctaAction:'order:Website / Portfolio',  next:'Why Me' },
-  { id:'why',      num:'03', short:'Why Me',   theme:'dark',  ringText:'QUALITY',     ctaAction:'order:Custom Software',      next:'Hosting' },
-  { id:'hosting',  num:'04', short:'Hosting',  theme:'light', ringText:'FREE SETUP',  ctaAction:'order:Domain & Free Hosting Setup', next:'Contact' },
-  { id:'contact',  num:'05', short:'Contact',  theme:'dark',  ringText:()=>state.contacts.email?state.contacts.email.toUpperCase():'SYED GHAZI', ctaAction:'order', next:null }
+  { id:'intro',    num:'01', short:'Intro',    theme:'dark',  ringText:'SYED GHAZI', ctaAction:'next', next:'Services' },
+  { id:'services', num:'02', short:'Services', theme:'light', ringText:'SERVICES',   ctaAction:'order:Websites & Portfolios', next:'Why Me' },
+  { id:'why',      num:'03', short:'Why Me',   theme:'dark',  ringText:'QUALITY',    ctaAction:'order:Custom Software & APIs', next:'Setup' },
+  { id:'hosting',  num:'04', short:'Setup',    theme:'light', ringText:'FREE SETUP', ctaAction:'order:Complete Launch & Free SEO Setup', next:'Contact' },
+  { id:'contact',  num:'05', short:'Contact',  theme:'dark',  ringText:()=>state.contacts.email?state.contacts.email.toUpperCase():'ORDER LIVE', ctaAction:'order', next:null }
 ];
+
+
+let activeServiceKey = 'web';
+const SERVICES_CATALOG = [
+  { key:'web', model:'ws',  tag:'WEB',  title:'Websites & Portfolios',          sub:'Business sites, landing pages & personal brands', order:'Websites & Portfolios',          ring:'WEBSITES' },
+  { key:'eco', model:'ws',  tag:'SHOP', title:'Custom E-Commerce & Admin',      sub:'Stores, catalogs, carts & order dashboards',      order:'Custom E-Commerce & Admin Panel', ring:'ECOMMERCE' },
+  { key:'crm', model:'sys', tag:'SYS',  title:'Management & Tracking Systems',  sub:'CRM, attendance, inventory & workflow tools',     order:'Management & Tracking Systems',  ring:'SYSTEMS' },
+  { key:'tok', model:'tok', tag:'LIVE', title:'Booking, Queues & Portals',      sub:'Appointments, token desks & live displays',       order:'Booking, Queues & Live Portals', ring:'QUEUES' },
+  { key:'api', model:'sw',  tag:'API',  title:'Custom Software & Edge APIs',    sub:'Tailored web apps, SQL backends & automation',    order:'Custom Software & APIs',         ring:'SOFTWARE' },
+  { key:'apk', model:'sw',  tag:'APP',  title:'Android Apps (APK / AAB)',       sub:'Automated GitHub CI/CD app builds & packaging',   order:'Android App (APK / AAB Build)',  ring:'ANDROID' }
+];
+const WHY_BOXES = [
+  { tag:'01', title:'Direct Developer Access',  sub:'Work straight with me — zero middlemen or delays.' },
+  { tag:'02', title:'Fast & Mobile-First',      sub:'Clean, responsive builds tuned for phones & laptops.' },
+  { tag:'03', title:'Clean Scalable Code',      sub:'Production-ready structure built to grow with you.' },
+  { tag:'04', title:'Clear Scope & Milestones', sub:'Agreed deliverables upfront — no surprise changes.' },
+  { tag:'05', title:'SEO & Security Built-In',  sub:'Metadata, SSL, clean URLs & safe data handling.' },
+  { tag:'06', title:'Long-Term Reliability',    sub:'Easy admin panels, backups & post-launch support.' }
+];
+const SETUP_BOXES = [
+  { tag:'FREE', title:'Complete Setup Included', sub:'Full configuration & deployment done for you.' },
+  { tag:'SEO',  title:'Free On-Page SEO',        sub:'Meta tags, favicon, OG preview, robots & sitemap.' },
+  { tag:'SQL',  title:'Database Management',     sub:'Schema setup, live bindings & safe data backups.' },
+  { tag:'SSL',  title:'Domain & SSL Security',   sub:'Custom domain routing with HTTPS encryption.' },
+  { tag:'LIVE', title:'Production Deployment',   sub:'Zero-downtime auto-deploy pipeline ready to scale.' },
+  { tag:'DOCS', title:'Admin Panel Handover',    sub:'Full walkthrough so you can edit content anytime.' }
+];
+const PROCESS_BOXES = [
+  { tag:'01', title:'Submit Project Details', sub:'Pick a service & share your goals in 2 minutes.' },
+  { tag:'02', title:'Fast Quote & Timeline',  sub:'Clear cost, deliverables & schedule agreed upfront.' },
+  { tag:'03', title:'Build & Live Preview',   sub:'Track progress with real interactive preview links.' },
+  { tag:'04', title:'Launch & Full Handover', sub:'SEO, domain, database & admin control delivered.' }
+];
+function selectServiceModel(key){
+  activeServiceKey = key;
+  const svc = SERVICES_CATALOG.find(s => s.key === key) || SERVICES_CATALOG[0];
+  if (CHAPTERS[currentIdx]?.id === 'services') {
+    buildChapterScene(currentIdx);
+    const cta = document.getElementById('hud-cta');
+    if (cta) cta.textContent = 'Order ' + svc.tag + ' →';
+  }
+  syncHud();
+}
 
 let currentIdx=0, isWiping=false;
 function showToast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2300); }
@@ -689,7 +788,35 @@ function syncHud(){
   document.getElementById('hud-scroll-hint').style.display=currentIdx===0?'inline':'none';
   const nb=document.getElementById('next-btn'); if(ch.next){nb.style.display='inline-block'; nb.textContent=`Next: ${ch.next} ↓`;} else nb.style.display='none';
   document.getElementById('r-heading').textContent=cd.listTitle || 'DELIVERABLES';
-  document.getElementById('r-list').innerHTML=(cd.list||[]).map(t=>`<li>${esc(t)}</li>`).join('');
+  const rListEl = document.getElementById('r-list');
+  if (ch.id === 'services') {
+    const activeSvc = SERVICES_CATALOG.find(s => s.key === activeServiceKey) || SERVICES_CATALOG[0];
+    document.getElementById('hud-cta').textContent = 'Order ' + activeSvc.tag + ' →';
+    rListEl.innerHTML = `<div class="r-boxes">` + SERVICES_CATALOG.map(s =>
+      `<button type="button" class="r-box${s.key===activeServiceKey?' active':''}" onclick="selectServiceModel('${s.key}')">
+        <div class="r-box-top"><span>${esc(s.title)}</span><span class="r-box-tag">${esc(s.tag)}</span></div>
+        <div class="r-box-sub">${esc(s.sub)}</div>
+      </button>`
+    ).join('') + `</div><div class="r-more">+ many more custom builds on request</div>`;
+  } else if (ch.id === 'why') {
+    rListEl.innerHTML = `<div class="r-boxes">` + WHY_BOXES.map(b =>
+      `<div class="r-box"><div class="r-box-top"><span>${esc(b.title)}</span><span class="r-box-tag">${esc(b.tag)}</span></div><div class="r-box-sub">${esc(b.sub)}</div></div>`
+    ).join('') + `</div>`;
+  } else if (ch.id === 'hosting') {
+    rListEl.innerHTML = `<div class="r-boxes">` + SETUP_BOXES.map(b =>
+      `<div class="r-box"><div class="r-box-top"><span>${esc(b.title)}</span><span class="r-box-tag">${esc(b.tag)}</span></div><div class="r-box-sub">${esc(b.sub)}</div></div>`
+    ).join('') + `</div>`;
+  } else if (ch.id === 'contact') {
+    const waRaw = (state.contacts.whatsapp || '').replace(/\D/g, '');
+    const waBtn = waRaw
+      ? `<a class="wa-inline-btn" href="https://wa.me/${waRaw}" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>`
+      : `<button type="button" class="wa-inline-btn" onclick="openOrderDrawer()">Open Order Form ↗</button>`;
+    rListEl.innerHTML = `<div class="r-boxes">` + PROCESS_BOXES.map(b =>
+      `<div class="r-box"><div class="r-box-top"><span>${esc(b.title)}</span><span class="r-box-tag">${esc(b.tag)}</span></div><div class="r-box-sub">${esc(b.sub)}</div></div>`
+    ).join('') + `</div>${waBtn}`;
+  } else {
+    rListEl.innerHTML=(cd.list||[]).map(t=>`<li>${esc(t)}</li>`).join('');
+  }
 
   // My Work — strictly hidden while empty; shows cards + top-nav link as soon as >=1 added!
   const pb=document.getElementById('proj-block');
@@ -900,14 +1027,15 @@ function buildChapterScene(idx){
   clearGroup(heroGroup); clearGroup(chipsGroup);
   draggables=[]; updaters=[]; floaters=[]; basePositions.clear(); activeBustPhysics=null;
   const ch=CHAPTERS[idx], isLight=ch.theme==='light';
-  buildCurved3DLetters(typeof ch.ringText==='function'?ch.ringText():ch.ringText, isLight);
+  const activeSvcObj = (ch.id==='services') ? (SERVICES_CATALOG.find(s=>s.key===activeServiceKey)||SERVICES_CATALOG[0]) : null;
+  buildCurved3DLetters(activeSvcObj ? activeSvcObj.ring : (typeof ch.ringText==='function'?ch.ringText():ch.ringText), isLight);
   if(ch.id==='intro'||ch.id==='contact'){
     const bust=buildInteractive360Bust(); heroGroup.add(bust); registerDraggable(bust,{float:true,amp:0.08,speed:1.0});
     const chips=ch.id==='intro'
       ? [{t:'Web Dev',x:-2.7,y:2.85,rz:0.07,acc:false},{t:'Software',x:2.7,y:2.95,rz:-0.06,acc:false},{t:'Next.js',x:-2.8,y:1.55,rz:-0.05,acc:false},{t:'Order Live',x:2.7,y:1.65,rz:0.05,acc:true,act:'order'}]
       : [{t:'Order Live',x:-2.7,y:2.55,rz:0.06,acc:true,act:'order'},{t:'Worldwide',x:2.7,y:2.45,rz:-0.06,acc:false}];
     chips.forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12,speed:1.25}); });
-  } else if(ch.id==='services'){
+  } else if(ch.id==='services' && (!activeSvcObj || activeSvcObj.model==='ws')){
     const ws=new THREE.Group(); ws.position.set(0,0.04,-0.35);
     ws.add(thickSlab(2.35,0.16,1.42,0.14,mDark).translateY(0.08)); ws.add(new THREE.Mesh(new THREE.BoxGeometry(0.52,1.12,0.26),mMid).translateY(0.62).translateZ(-0.2));
     ws.add(thickSlab(4.15,2.65,0.38,0.16,mDark).translateY(2.05)); ws.add(new THREE.Mesh(new THREE.PlaneGeometry(3.82,2.34),new THREE.MeshBasicMaterial({map:makeWebTex()})).translateY(2.05).translateZ(0.232));
@@ -917,7 +1045,7 @@ function buildChapterScene(idx){
     const arrow=new THREE.Mesh(new THREE.ExtrudeGeometry(as,{depth:0.18,bevelEnabled:true,bevelThickness:0.03,bevelSize:0.02,bevelSegments:2}),mOrange); arrow.position.set(1.25,2.55,0.48); arrow.rotation.z=-0.3; arrow.scale.setScalar(0.75); ws.add(arrow);
     heroGroup.add(ws); registerDraggable(ws,{float:true,amp:0.07,speed:0.9});
     [{t:'Next.js',x:-2.75,y:2.95,rz:0.06,acc:false},{t:'Order Live',x:2.72,y:2.95,rz:-0.05,acc:true,act:'order:Website / Portfolio'}].forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.1); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12}); });
-  } else if(ch.id==='why'){
+  } else if(ch.id==='why' || (ch.id==='services' && activeSvcObj && activeSvcObj.model==='sys')){
     const sys=new THREE.Group(); sys.position.set(0,0.04,-0.35);
     sys.add(thickSlab(3.65,0.16,2.15,0.16,mMid).translateY(0.08).translateZ(0.15)); sys.add(new THREE.Mesh(new THREE.BoxGeometry(0.58,1.02,0.28),mMid).translateY(0.56).translateZ(-0.25));
     sys.add(thickSlab(4.2,2.6,0.42,0.16,mDark).translateY(2.08).translateZ(-0.18)); sys.add(new THREE.Mesh(new THREE.PlaneGeometry(3.86,2.3),new THREE.MeshBasicMaterial({map:makeDashTex()})).translateY(2.08).translateZ(0.076));
@@ -927,7 +1055,7 @@ function buildChapterScene(idx){
     for(let r=0;r<3;r++) for(let c=0;c<8;c++){ const k=thickSlab(0.23,0.10,0.23,0.04,(r===1&&c===6)?mOrange:mLight); k.position.set(-1.05+c*0.30,0.14,-0.30+r*0.30); kb.add(k); }
     sys.add(kb); heroGroup.add(sys); registerDraggable(sys,{float:true,amp:0.07,speed:0.95});
     [{t:'Attendance',x:-2.75,y:2.85,rz:0.05,acc:false},{t:'Client CRM',x:2.75,y:2.85,rz:-0.05,acc:false},{t:'Order Live',x:2.65,y:1.65,rz:0.04,acc:true,act:'order:Attendance Management System'}].forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.15); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12}); });
-  } else if(ch.id==='hosting'){
+  } else if(ch.id==='hosting' || (ch.id==='services' && activeSvcObj && activeSvcObj.model==='tok')){
     let qNum=42; const kMat=new THREE.MeshBasicMaterial({map:makeKioskTex(qNum)});
     const k=new THREE.Group(); k.position.set(0,0.04,-0.3);
     k.add(thickSlab(2.85,0.22,1.58,0.16,mMid).translateY(0.11)); k.add(thickSlab(2.55,3.25,0.78,0.20,mDark).translateY(1.82));
