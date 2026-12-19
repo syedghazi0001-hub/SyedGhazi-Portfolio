@@ -1407,9 +1407,9 @@ function makeSandGrainTex(){
 }
 function buildInteractive360Bust(){
   const g = new THREE.Group();
-  // Soft studio contact shadow beneath portrait on turntable plate
+  // Soft studio contact shadow beneath sculpture on turntable plate
   const shMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.30, depthWrite: false });
-  const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.38, 48), shMat);
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.42, 48), shMat);
   shadow.rotation.x = -Math.PI / 2; shadow.position.set(0, 0.012, 0);
   g.add(shadow);
 
@@ -1417,102 +1417,29 @@ function buildInteractive360Bust(){
   img.onload = () => {
     const pH = 4.42;
     const pW = pH * (img.width / img.height);
-    const tex = new THREE.CanvasTexture(img);
-    tex.anisotropy = 16;
-    tex.minFilter = THREE.LinearMipmapLinearFilter;
-    tex.magFilter = THREE.LinearFilter;
-    tex.generateMipmaps = true;
-    tex.needsUpdate = true;
-
-    // Shared hover uniforms for crystal-clear photo <-> organic sand-scatter dissolve
-    const uHoverLocal = { value: new THREE.Vector3(99, 99, 0) };
-    const uHoverStrength = { value: 0.0 };
-    const uRadius = { value: 0.86 };
-
-    const photoVert = `
-      varying vec2 vUv;
-      varying vec3 vLocalPos;
-      void main() {
-        vUv = uv;
-        vLocalPos = position;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `;
-    const photoFrag = `
-      uniform sampler2D uMap;
-      uniform vec3 uHoverLocal;
-      uniform float uHoverStrength;
-      uniform float uRadius;
-      varying vec2 vUv;
-      varying vec3 vLocalPos;
-      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-      void main() {
-        vec4 col = texture2D(uMap, vUv);
-        if (col.a < 0.05) discard;
-        // At rest (uHoverStrength == 0), 100% UNTOUCHED razor-sharp DSLR full-color photo!
-        if (uHoverStrength > 0.01) {
-          float dist = length(vLocalPos.xy - uHoverLocal.xy);
-          float grainNoise = (hash(floor(vUv * 260.0)) - 0.5) * 0.34;
-          float edge = uRadius * uHoverStrength;
-          float hole = smoothstep(edge - 0.28, edge + 0.16, dist + grainNoise);
-          col.a *= hole;
-          if (col.a < 0.05) discard;
-        }
-        gl_FragColor = col;
-      }
-    `;
-
-    const planeGeo = new THREE.PlaneGeometry(pW, pH);
-    const frontMat = new THREE.ShaderMaterial({
-      uniforms: { uMap: { value: tex }, uHoverLocal, uHoverStrength, uRadius },
-      vertexShader: photoVert,
-      fragmentShader: photoFrag,
-      transparent: true,
-      side: THREE.FrontSide
-    });
-    const front = new THREE.Mesh(planeGeo, frontMat);
-    front.position.set(0, pH / 2 + 0.01, 0.045);
-    g.add(front);
-
-    // Identical full-color razor-sharp portrait on BACK side for seamless 360° orbit
-    const backMat = new THREE.ShaderMaterial({
-      uniforms: { uMap: { value: tex }, uHoverLocal, uHoverStrength, uRadius },
-      vertexShader: photoVert,
-      fragmentShader: photoFrag,
-      transparent: true,
-      side: THREE.FrontSide
-    });
-    const back = new THREE.Mesh(planeGeo, backMat);
-    back.position.set(0, pH / 2 + 0.01, -0.045);
-    back.rotation.y = Math.PI;
-    g.add(back);
-
-    // Subtle solid dark core thickness layer between front & back
-    const coreMat = new THREE.MeshBasicMaterial({ map: tex, color: 0x101014, transparent: true, alphaTest: 0.18, side: THREE.DoubleSide });
-    const core = new THREE.Mesh(planeGeo, coreMat);
-    core.position.set(0, pH / 2 + 0.01, 0.0);
-    g.add(core);
-
-    // Full-Color Live Sand Particles (hidden at rest, erupt seamlessly in EXACT hovered color!)
-    const sW = 128;
+    // Ultra-dense 200 x 304 sampling (~40,332 solid full-color grains FRONT + ~40,332 BACK = ~80,664 LIVE 3D grains!)
+    // ZERO flat image plane — 100% pure live 3D particles!
+    const sW = 200;
     const sH = Math.round(sW * (img.height / img.width));
     const stepX = pW / (sW - 1);
     const stepY = pH / (sH - 1);
+
     const off = document.createElement('canvas'); off.width = sW; off.height = sH;
     const octx = off.getContext('2d');
     octx.drawImage(img, 0, 0, sW, sH);
     const data = octx.getImageData(0, 0, sW, sH).data;
 
-    let count = 0;
-    for (let i = 3; i < data.length; i += 4) if (data[i] > 48) count++;
+    let fgCount = 0;
+    for (let i = 3; i < data.length; i += 4) if (data[i] > 42) fgCount++;
 
-    const home = new Float32Array(count * 3);
-    const pos  = new Float32Array(count * 3);
-    const vel  = new Float32Array(count * 3);
-    const col  = new Float32Array(count * 3);
-    const disp = new Float32Array(count);
+    const total = fgCount * 2;
+    const home = new Float32Array(total * 3);
+    const pos  = new Float32Array(total * 3);
+    const vel  = new Float32Array(total * 3);
+    const col  = new Float32Array(total * 3);
+    const disp = new Float32Array(total);
 
-    const hRand = (a, b) => {
+    const hash = (a, b) => {
       const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453123;
       return s - Math.floor(s);
     };
@@ -1521,19 +1448,42 @@ function buildInteractive360Bust(){
     for (let y = 0; y < sH; y++) {
       for (let x = 0; x < sW; x++) {
         const idx = (y * sW + x) * 4;
-        if (data[idx + 3] <= 48) continue;
+        if (data[idx + 3] <= 42) continue;
+
+        const r = data[idx] / 255;
+        const gr = data[idx + 1] / 255;
+        const b = data[idx + 2] / 255;
+        const lum = 0.299 * r + 0.587 * gr + 0.114 * b;
+
         const nx = (x / (sW - 1)) - 0.5;
         const ny = 0.5 - (y / (sH - 1));
-        const px = nx * pW + (hRand(x, y) - 0.5) * stepX * 0.9;
-        const py = (ny + 0.5) * pH + 0.01 + (hRand(y, x) - 0.5) * stepY * 0.9;
-        const pz = (hRand(x + 9, y + 3) > 0.5 ? 0.055 : -0.055);
-        home[k*3] = pos[k*3] = px;
+
+        // Gentle sub-pixel jitter (0.24) breaks grid rows WITHOUT opening black gaps!
+        const jx = (hash(x, y) - 0.5) * stepX * 0.24;
+        const jy = (hash(y + 17, x + 11) - 0.5) * stepY * 0.24;
+        const px = nx * pW + jx;
+        const py = (ny + 0.5) * pH + 0.015 + jy;
+
+        // Subtle sculpted 3D depth relief (center face & chest forward on front, mirrored back)
+        const relief = (1.0 - Math.min(1.0, nx * nx * 3.4)) * 0.24 + lum * 0.07;
+
+        // Front particle (true full RGB color!)
+        home[k*3]   = pos[k*3]   = px;
         home[k*3+1] = pos[k*3+1] = py;
-        home[k*3+2] = pos[k*3+2] = pz;
-        // True full RGB color of every grain (skin, white tee, black coat!)
-        col[k*3]   = data[idx] / 255;
-        col[k*3+1] = data[idx + 1] / 255;
-        col[k*3+2] = data[idx + 2] / 255;
+        home[k*3+2] = pos[k*3+2] = relief;
+        col[k*3]   = r;
+        col[k*3+1] = gr;
+        col[k*3+2] = b;
+        disp[k] = 0;
+        k++;
+
+        // Back particle (exact same sharp full-color portrait when spinning 360°!)
+        home[k*3]   = pos[k*3]   = px;
+        home[k*3+1] = pos[k*3+1] = py;
+        home[k*3+2] = pos[k*3+2] = -relief - 0.04;
+        col[k*3]   = r;
+        col[k*3+1] = gr;
+        col[k*3+2] = b;
         disp[k] = 0;
         k++;
       }
@@ -1544,37 +1494,51 @@ function buildInteractive360Bust(){
     pGeo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
     pGeo.setAttribute('aDisp', new THREE.BufferAttribute(disp, 1));
 
+    const getProjScale = () => {
+      const h = renderer.domElement.height || window.innerHeight;
+      return (h * 0.5) / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+    };
+
+    const uProjScale = { value: getProjScale() };
+    const uStepWorld = { value: Math.max(stepX, stepY) };
+
     const pMat = new THREE.ShaderMaterial({
-      uniforms: { uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) } },
+      uniforms: { uProjScale, uStepWorld },
       vertexShader: `
         attribute vec3 aColor;
         attribute float aDisp;
-        uniform float uPixelRatio;
+        uniform float uProjScale;
+        uniform float uStepWorld;
         varying vec3 vColor;
-        varying float vAlpha;
+        varying float vScatter;
         void main() {
           vColor = aColor;
-          vAlpha = smoothstep(0.012, 0.085, aDisp);
+          vScatter = smoothstep(0.015, 0.14, aDisp);
           vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          float sz = mix(0.0, 26.0, smoothstep(0.01, 0.25, aDisp));
-          gl_PointSize = clamp(sz * uPixelRatio / max(1.0, -mv.z), 0.0, 9.0);
+          float pxStep = (uStepWorld * uProjScale) / max(1.0, -mv.z);
+          // At rest: tight seamless edge-to-edge coverage (ZERO gaps, ZERO blur, 1080p/4K crisp!)
+          // On hover scatter: transitions into distinct individual round colored sand grains!
+          float sizeFactor = mix(1.48, 1.08, vScatter);
+          gl_PointSize = max(1.5, pxStep * sizeFactor);
           gl_Position = projectionMatrix * mv;
         }
       `,
       fragmentShader: `
         varying vec3 vColor;
-        varying float vAlpha;
+        varying float vScatter;
         void main() {
-          if (vAlpha < 0.04) discard;
           vec2 uv = gl_PointCoord - 0.5;
           float d = length(uv);
-          if (d > 0.5) discard;
-          float edge = 1.0 - smoothstep(0.32, 0.5, d);
-          gl_FragColor = vec4(vColor, vAlpha * edge);
+          // Rest: seamless filled solid tile (no checkerboard/holes!)
+          // Scatter: crisp round flying sand grain!
+          float maxR = mix(0.72, 0.48, vScatter);
+          if (d > maxR) discard;
+          gl_FragColor = vec4(vColor, 1.0);
         }
       `,
-      transparent: true,
-      depthWrite: false
+      transparent: false,
+      depthWrite: true,
+      depthTest: true
     });
 
     const pts = new THREE.Points(pGeo, pMat);
@@ -1582,8 +1546,7 @@ function buildInteractive360Bust(){
 
     activeBustPhysics = {
       group: g, geo: pGeo, home, pos, vel, disp, n: k,
-      uHoverLocal, uHoverStrength, uRadius,
-      pH, pW
+      uProjScale, getProjScale, pH, pW
     };
   };
   img.src = BUST_HD_SRC;
@@ -2382,35 +2345,28 @@ function animate(){
     }
   }
   if(activeBustPhysics){
-    const bp=activeBustPhysics; raycaster.setFromCamera(pointerNDC,camera);
+    const bp=activeBustPhysics;
+    bp.uProjScale.value = bp.getProjScale();
+    raycaster.setFromCamera(pointerNDC,camera);
     const cd=new THREE.Vector3(); camera.getWorldDirection(cd); const bw=new THREE.Vector3(); bp.group.getWorldPosition(bw);
     bustPlane.setFromNormalAndCoplanarPoint(cd,bw); let hasHit=false;
     if(raycaster.ray.intersectPlane(bustPlane,hitPt)){
       bustHitLocal.copy(hitPt); bp.group.worldToLocal(bustHitLocal);
-      const inBounds = Math.abs(bustHitLocal.x) < (bp.pW * 0.62) && bustHitLocal.y > 0.0 && bustHitLocal.y < (bp.pH + 0.35);
-      hasHit = inBounds;
+      hasHit = Math.abs(bustHitLocal.x) < (bp.pW * 0.62) && bustHitLocal.y > 0.0 && bustHitLocal.y < (bp.pH + 0.35);
     }
-    // Smoothly ramp shader dissolve pocket on hover; 0.0 at rest = 100% razor-sharp photo!
-    if(hasHit){
-      // Shift hover origin to match centered front/back mesh local coordinates
-      bp.uHoverLocal.value.set(bustHitLocal.x, bustHitLocal.y - (bp.pH / 2 + 0.01), 0);
-      bp.uHoverStrength.value += (1.0 - bp.uHoverStrength.value) * 0.16;
-    } else {
-      bp.uHoverStrength.value += (0.0 - bp.uHoverStrength.value) * 0.10;
-    }
-    const {home,pos,vel,disp,n,geo}=bp, rad=0.88, rad2=rad*rad;
+    const {home,pos,vel,disp,n,geo}=bp, rad=0.92, rad2=rad*rad;
     for(let i=0;i<n;i++){
       const ix=i*3,iy=ix+1,iz=ix+2;
       let px=pos[ix],py=pos[iy],pz=pos[iz],vx=vel[ix],vy=vel[iy],vz=vel[iz];
       if(hasHit){
         const dx=px-bustHitLocal.x, dy=py-bustHitLocal.y, d2=dx*dx+dy*dy;
         if(d2<rad2 && d2>0.0001){
-          const d=Math.sqrt(d2), f=(1-d/rad)*0.072;
+          const d=Math.sqrt(d2), f=(1-d/rad)*0.068;
           vx+=(dx/d)*f; vy+=(dy/d)*f; vz+=Math.sin(i*1.9)*0.65*f;
         }
       }
       const hx=home[ix], hy=home[iy], hz=home[iz];
-      vx+=(hx-px)*0.075; vy+=(hy-py)*0.075; vz+=(hz-pz)*0.075;
+      vx+=(hx-px)*0.072; vy+=(hy-py)*0.072; vz+=(hz-pz)*0.072;
       vx*=0.80; vy*=0.80; vz*=0.80;
       px+=vx; py+=vy; pz+=vz;
       pos[ix]=px; pos[iy]=py; pos[iz]=pz;
