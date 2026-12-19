@@ -699,7 +699,7 @@
   </div>
 </aside>
 
-<div class="stage-hint">drag to orbit 360° · drag chips &amp; letters · dbl-click reset</div>
+<div class="stage-hint">hover bust to scatter · drag to orbit 360° · dbl-click reset</div>
 <footer class="timeline" id="timeline"><div class="tl-dot" id="tl-dot"></div></footer>
 
 <!-- Full-Screen 404 Error Screen (for any unknown /path!) -->
@@ -1392,9 +1392,22 @@ function getBustHDTex(){
   return bustHDTex;
 }
 
+function makeSandGrainTex(){
+  const c = document.createElement('canvas'); c.width = 32; c.height = 32;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(16, 16, 2, 16, 16, 15);
+  g.addColorStop(0.0, 'rgba(255,255,255,1.0)');
+  g.addColorStop(0.68, 'rgba(255,255,255,0.96)');
+  g.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 32, 32);
+  const t = new THREE.CanvasTexture(c);
+  t.needsUpdate = true;
+  return t;
+}
 function buildInteractive360Bust(){
   const g = new THREE.Group();
-  // Soft studio contact shadow beneath portrait on turntable plate
+  // Soft contact shadow on turntable plate
   const shMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.30, depthWrite: false });
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.38, 48), shMat);
   shadow.rotation.x = -Math.PI / 2; shadow.position.set(0, 0.012, 0);
@@ -1402,44 +1415,91 @@ function buildInteractive360Bust(){
 
   const img = new Image();
   img.onload = () => {
-    const tex = new THREE.CanvasTexture(img);
-    tex.anisotropy = 16;
-    tex.minFilter = THREE.LinearMipmapLinearFilter;
-    tex.magFilter = THREE.LinearFilter;
-    tex.generateMipmaps = true;
-    tex.needsUpdate = true;
-
-    // Larger, bolder, front-facing crystal-clear portrait (zero grid/boxes, zero dust!)
     const pH = 4.42;
     const pW = pH * (img.width / img.height);
-    const planeGeo = new THREE.PlaneGeometry(pW, pH);
+    // Dense sampling grid + organic sub-pixel jitter = ZERO checkerboard grid boxes!
+    const sW = 148;
+    const sH = Math.round(sW * (img.height / img.width));
+    const stepX = pW / (sW - 1);
+    const stepY = pH / (sH - 1);
 
-    // Front ultra-sharp crystal-clear portrait
-    const frontMat = new THREE.MeshBasicMaterial({
-      map: tex,
-      transparent: true,
-      alphaTest: 0.04,
-      side: THREE.FrontSide
+    const off = document.createElement('canvas'); off.width = sW; off.height = sH;
+    const octx = off.getContext('2d');
+    octx.drawImage(img, 0, 0, sW, sH);
+    const data = octx.getImageData(0, 0, sW, sH).data;
+
+    // Count solid foreground pixels
+    let fgCount = 0;
+    for (let i = 3; i < data.length; i += 4) if (data[i] > 48) fgCount++;
+
+    // Double-sided 3D sculpture: FRONT full-detail + BACK full-detail mirror relief!
+    const totalCount = fgCount * 2;
+    const home = new Float32Array(totalCount * 3);
+    const pos  = new Float32Array(totalCount * 3);
+    const vel  = new Float32Array(totalCount * 3);
+    const col  = new Float32Array(totalCount * 3);
+
+    const hash = (a, b) => {
+      const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453123;
+      return s - Math.floor(s);
+    };
+
+    let k = 0;
+    for (let y = 0; y < sH; y++) {
+      for (let x = 0; x < sW; x++) {
+        const idx = (y * sW + x) * 4;
+        const a = data[idx + 3];
+        if (a <= 48) continue;
+
+        const l = data[idx] / 255;
+        const nx = (x / (sW - 1)) - 0.5;
+        const ny = 0.5 - (y / (sH - 1));
+
+        // Organic jitter breaks every straight grid row/column (eliminates checkboxes completely!)
+        const jx = (hash(x, y) - 0.5) * stepX * 0.96;
+        const jy = (hash(y + 13, x + 7) - 0.5) * stepY * 0.96;
+        const px = nx * pW + jx;
+        const py = (ny + 0.5) * pH + 0.015 + jy;
+
+        // 3D volumetric depth relief (center face/chest slightly forward)
+        const depth = (1.0 - Math.min(1.0, nx * nx * 3.5)) * 0.22 + l * 0.08;
+        const fz = depth + (hash(x + 3, y + 19) - 0.5) * 0.015;
+        const bz = -depth - 0.06 + (hash(y + 29, x + 5) - 0.5) * 0.015;
+
+        // Front grain
+        home[k*3] = pos[k*3] = px;
+        home[k*3+1] = pos[k*3+1] = py;
+        home[k*3+2] = pos[k*3+2] = fz;
+        col[k*3] = col[k*3+1] = col[k*3+2] = l;
+        k++;
+
+        // Back grain (exact same crisp portrait visible when spinning 360°!)
+        home[k*3] = pos[k*3] = px;
+        home[k*3+1] = pos[k*3+1] = py;
+        home[k*3+2] = pos[k*3+2] = bz;
+        col[k*3] = col[k*3+1] = col[k*3+2] = l;
+        k++;
+      }
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+
+    // Overlapping soft round sand grains fuse into crystal-clear photography at rest!
+    const mat = new THREE.PointsMaterial({
+      size: 0.045,
+      map: makeSandGrainTex(),
+      alphaTest: 0.08,
+      vertexColors: true,
+      transparent: false,
+      depthWrite: true,
+      sizeAttenuation: true
     });
-    const front = new THREE.Mesh(planeGeo, frontMat);
-    front.position.set(0, pH / 2 + 0.01, 0.04);
-    g.add(front);
+    const ptsMesh = new THREE.Points(geo, mat);
+    g.add(ptsMesh);
 
-    // Sculpted monochrome silhouette backing layers for clean 360° solid thickness
-    [-0.01, -0.055, -0.10].forEach((bz, bi) => {
-      const bm = new THREE.MeshBasicMaterial({
-        map: tex,
-        color: bi === 2 ? 0x18181c : 0x0e0e12,
-        transparent: true,
-        alphaTest: 0.14,
-        side: THREE.DoubleSide
-      });
-      const layer = new THREE.Mesh(planeGeo, bm);
-      layer.position.set(0, pH / 2 + 0.01, bz);
-      g.add(layer);
-    });
-
-    activeBustPhysics = null;
+    activeBustPhysics = { group: g, geo, home, pos, vel, n: k };
   };
   img.src = BUST_HD_SRC;
   return g;
@@ -1447,10 +1507,31 @@ function buildInteractive360Bust(){
 function makeGlyphTex(ch,hex,outlineHex){ const c=document.createElement('canvas'); c.width=160; c.height=180; const ctx=c.getContext('2d'); ctx.clearRect(0,0,160,180); ctx.font='700 142px "Space Grotesk", sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; if(outlineHex){ ctx.lineJoin='round'; ctx.lineWidth=11; ctx.strokeStyle=outlineHex; ctx.strokeText(ch,80,96); } ctx.fillStyle=hex; ctx.fillText(ch,80,96); const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t; }
 function buildCurved3DLetters(text,isLight){
   while(lettersGroup.children.length) lettersGroup.remove(lettersGroup.children[0]);
-  const clean=(text||'SYED GHAZI').trim(), len=clean.length, radius=len>14?4.12:(len>13?4.02:3.84), lh=len>16?0.48:(len>13?0.62:(len>10?0.90:1.08)), lw=lh*0.86, depth=len>13?0.22:0.36, slices=14;
-  const maxSpan=Math.min(Math.PI*0.92,Math.max(Math.PI*0.48,len*(len>13?0.145:0.195))), stepAng=len>1?maxSpan/(len-1):0;
+  const clean=(text||'SYED GHAZI').trim(), len=clean.length;
+  const radius = len>16 ? 4.24 : (len>13 ? 4.08 : 3.84);
+  const lh = len>16 ? 0.72 : (len>13 ? 0.76 : (len>10 ? 0.94 : 1.08));
+  const lw = lh * (len>16 ? 0.76 : 0.86);
+  const depth = len>16 ? 0.28 : (len>13 ? 0.30 : 0.36);
+  const slices = 14;
+  const maxSpan = len>16 ? Math.PI*1.18 : Math.min(Math.PI*0.92, Math.max(Math.PI*0.48, len*(len>13?0.155:0.195)));
+  const stepAng = len>1 ? maxSpan/(len-1) : 0;
   const fHex='#ffffff', sHex=isLight?'#18181b':'#3f3f46', outHex='#09090b', fC={}, sC={}, pg=new THREE.PlaneGeometry(lw,lh);
-  for(let i=0;i<len;i++){ const ch=clean[i]; if(ch===' ') continue; const ang=-maxSpan/2+i*stepAng, lg=new THREE.Group(); lg.position.set(Math.sin(ang)*radius,lh/2+0.08,Math.cos(ang)*radius); lg.rotation.y=ang; if(!fC[ch]) fC[ch]=makeGlyphTex(ch,fHex,outHex); if(!sC[ch]) sC[ch]=makeGlyphTex(ch,sHex,null); for(let s=0;s<slices;s++){ const m=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({map:s===0?fC[ch]:sC[ch],alphaTest:0.30,side:THREE.DoubleSide})); m.position.z=depth/2-(s/(slices-1))*depth; lg.add(m); } lettersGroup.add(lg); registerDraggable(lg,{float:true,amp:0.06,speed:1.35,phase:i*0.42}); }
+  for(let i=0;i<len;i++){
+    const ch=clean[i]; if(ch===' ') continue;
+    const ang=-maxSpan/2+i*stepAng, lg=new THREE.Group();
+    lg.position.set(Math.sin(ang)*radius, lh/2+0.08, Math.cos(ang)*radius);
+    lg.rotation.y=ang;
+    lg.userData._lh = lh;
+    if(!fC[ch]) fC[ch]=makeGlyphTex(ch,fHex,outHex);
+    if(!sC[ch]) sC[ch]=makeGlyphTex(ch,sHex,null);
+    for(let s=0;s<slices;s++){
+      const m=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({map:s===0?fC[ch]:sC[ch],alphaTest:0.30,side:THREE.DoubleSide}));
+      m.position.z=depth/2-(s/(slices-1))*depth;
+      lg.add(m);
+    }
+    lettersGroup.add(lg);
+    registerDraggable(lg,{float:true,amp:0.06,speed:1.35,phase:i*0.42});
+  }
 }
 function createICChip(label,accent,isLight){
   const g=new THREE.Group(), w=Math.max(1.26,label.length*0.14+0.58), h=0.44, c=document.createElement('canvas'); c.width=320; c.height=104; const ctx=c.getContext('2d');
@@ -2140,7 +2221,7 @@ function animate(){
     if (dragTarget === obj) return;
     if (!obj.userData._falling && !obj.userData._dropped) return;
 
-    const selfH = 0.52;
+    const selfH = (obj.userData._lh || 1.04) * 0.50;
     // Dynamic solid floor: start on turntable plate; ONLY stack if directly centered above another LETTER!
     let floorY = selfH;
     for (let j = 0; j < allLetters.length; j++) {
@@ -2151,7 +2232,7 @@ function animate(){
       const dx = Math.abs(obj.position.x - other.position.x);
       const dz = Math.abs(obj.position.z - other.position.z);
       if (dx < 0.34 && dz < 0.34 && obj.position.y >= other.position.y + 0.38) {
-        const topOfOther = other.position.y + 0.96;
+        const topOfOther = other.position.y + (other.userData._lh || 1.04) * 0.96;
         if (topOfOther > floorY) floorY = topOfOther;
       }
     }
@@ -2220,7 +2301,7 @@ function animate(){
     const cd=new THREE.Vector3(); camera.getWorldDirection(cd); const bw=new THREE.Vector3(); bp.group.getWorldPosition(bw);
     bustPlane.setFromNormalAndCoplanarPoint(cd,bw); let hasHit=false;
     if(raycaster.ray.intersectPlane(bustPlane,hitPt)){ bustHitLocal.copy(hitPt); bp.group.worldToLocal(bustHitLocal); hasHit=true; }
-    const {home,pos,vel,n,geo}=bp, rad=1.05, rad2=rad*rad;
+    const {home,pos,vel,n,geo}=bp, rad=0.92, rad2=rad*rad;
     for(let i=0;i<n;i++){ const ix=i*3,iy=ix+1,iz=ix+2; let px=pos[ix],py=pos[iy],pz=pos[iz],vx=vel[ix],vy=vel[iy],vz=vel[iz]; if(hasHit){ const dx=px-bustHitLocal.x,dy=py-bustHitLocal.y,d2=dx*dx+dy*dy; if(d2<rad2&&d2>0.0001){ const d=Math.sqrt(d2),f=(1-d/rad)*0.055; vx+=(dx/d)*f; vy+=(dy/d)*f; vz+=Math.sin(i*1.7)*0.5*f*0.8; } } vx+=(home[ix]-px)*0.065; vy+=(home[iy]-py)*0.065; vz+=(home[iz]-pz)*0.065; vx*=0.80; vy*=0.80; vz*=0.80; pos[ix]=px+vx; pos[iy]=py+vy; pos[iz]=pz+vz; vel[ix]=vx; vel[iy]=vy; vel[iz]=vz; }
     geo.attributes.position.needsUpdate=true;
   }
