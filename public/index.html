@@ -3,7 +3,47 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Syed Muhammad Ghazi — Web &amp; Software Developer</title>
+<title>Syed Muhammad Ghazi — Web Developer &amp; Software Developer</title>
+<meta name="description" content="Official 3D portfolio of Syed Muhammad Ghazi — Web Developer &amp; Software Developer building custom websites, e-commerce platforms, CRM &amp; attendance systems, token queues, and edge APIs." />
+<meta name="keywords" content="Syed Muhammad Ghazi, Web Developer, Software Developer, E-Commerce, CRM, Attendance System, Token Queue Software, Next.js, Cloudflare Pages, Portfolio" />
+<meta name="author" content="Syed Muhammad Ghazi" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#050506" />
+<link rel="canonical" href="https://syedghazideveloper.pages.dev/" />
+
+<!-- Favicons -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+<!-- Open Graph / WhatsApp / LinkedIn / Facebook -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://syedghazideveloper.pages.dev/" />
+<meta property="og:title" content="Syed Muhammad Ghazi — Web Developer &amp; Software Developer" />
+<meta property="og:description" content="Custom websites, e-commerce platforms, attendance &amp; client CRM systems, token queues, and edge software." />
+<meta property="og:image" content="https://syedghazideveloper.pages.dev/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Syed Muhammad Ghazi — Web Developer &amp; Software Developer" />
+<meta name="twitter:description" content="Custom websites, e-commerce platforms, CRM systems, token queues, and software built for speed." />
+<meta name="twitter:image" content="https://syedghazideveloper.pages.dev/og-image.png" />
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Syed Muhammad Ghazi",
+  "url": "https://syedghazideveloper.pages.dev/",
+  "image": "https://syedghazideveloper.pages.dev/og-image.png",
+  "jobTitle": "Web Developer & Software Developer",
+  "description": "Web Developer and Software Developer building custom websites, e-commerce platforms, CRM & attendance systems, token queues, and APIs."
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -396,6 +436,7 @@ async function sha256Hex(str){
 // STRICT PATH ROUTING: "/" -> Portfolio | "/control" -> Gate/Admin | else -> 404
 // =========================================================================
 function isControlRoute(){
+  if (window.__FORCE_CONTROL__ === true) return true;
   const p = window.location.pathname.replace(/\/+$/, '') || '/';
   const h = window.location.hash.replace(/^#/, '').replace(/\/+$/, '');
   return p === '/control' || h === '/control';
@@ -424,6 +465,10 @@ function applyRoute(){
   }
 }
 function goHome(){
+  if (window.__FORCE_CONTROL__ === true) {
+    window.location.href = '/';
+    return;
+  }
   try { window.history.pushState({}, '', '/'); } catch { window.location.hash = ''; }
   applyRoute();
 }

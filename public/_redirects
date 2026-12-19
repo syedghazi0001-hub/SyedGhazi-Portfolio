@@ -1,2 +1,2 @@
-/control /index.html 200
-/control/ /index.html 200
+# /control is served directly from /control/index.html
+# Unknown paths automatically serve /404.html
