@@ -3,76 +3,264 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Control Panel — Syed Muhammad Ghazi</title>
+<title>Admin Dashboard — Syed Muhammad Ghazi</title>
 <meta name="robots" content="noindex, nofollow" />
-<meta name="theme-color" content="#050506" />
+<meta name="theme-color" content="#0d0e12" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <style>
-  :root { --bg:#050506; --card:#0d0d11; --fg:#f3f3ef; --muted:#9a9aa0; --line:rgba(255,255,255,0.14); --orange:#ff551a; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html, body { min-height:100%; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
-  body { padding:24px 16px 60px; }
-  .wrap { max-width:960px; margin:0 auto; }
-  .gate-wrap { min-height:86vh; display:flex; align-items:center; justify-content:center; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
-  .gate { width:min(400px,100%); text-align:center; }
-  .eyebrow { font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange); margin-bottom:8px; }
-  h1 { font-size:26px; font-weight:800; letter-spacing:-0.02em; }
-  h2 { font-size:16px; font-weight:700; margin-bottom:6px; }
-  p.sub { font-size:12.5px; color:var(--muted); margin:6px 0 18px; line-height:1.5; }
-  .inp, select, textarea { width:100%; background:rgba(255,255,255,0.05); border:1px solid var(--line); color:var(--fg); border-radius:10px; padding:10px 12px; font-size:13px; outline:none; font-family:inherit; }
-  .inp:focus, select:focus, textarea:focus { border-color:var(--orange); }
-  label.lbl { display:block; font-size:10.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
-  .btn { background:var(--fg); color:var(--bg); border:none; border-radius:999px; padding:11px 20px; font-size:13px; font-weight:700; cursor:pointer; }
-  .btn:hover { background:var(--orange); color:#fff; }
-  .btn-ghost { background:rgba(255,255,255,0.06); color:var(--fg); border:1px solid var(--line); border-radius:999px; padding:8px 14px; font-size:12px; font-weight:600; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; }
-  .btn-ghost:hover { border-color:var(--orange); color:var(--orange); }
-  .btn-ghost.active { background:var(--fg); color:var(--bg); border-color:var(--fg); }
-  .err { color:var(--orange); font-size:12px; min-height:16px; margin:6px 0; }
-  .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
-  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
-  .grid { display:grid; gap:12px; }
-  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .status-pill { font-size:10.5px; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(255,85,26,0.16); color:var(--orange); border:1px solid rgba(255,85,26,0.4); }
-  .status-ok { background:rgba(255,255,255,0.1); color:#f3f3ef; border-color:var(--line); }
-  .toast { position:fixed; bottom:24px; right:24px; background:var(--fg); color:var(--bg); padding:10px 18px; border-radius:999px; font-size:12.5px; font-weight:700; box-shadow:0 10px 30px rgba(0,0,0,0.5); display:none; z-index:99; }
-  .toast.show { display:block; }
-  .hidden { display:none !important; }
-  @media (max-width:640px) { .row2 { grid-template-columns:1fr; } }
+  :root {
+    --bg: #0f1115;
+    --sidebar: #181a20;
+    --topbar: #14161b;
+    --card: #1b1d24;
+    --card-2: #22252e;
+    --fg: #f3f4f6;
+    --muted: #9ca3af;
+    --line: rgba(255,255,255,0.10);
+    --line-strong: rgba(255,255,255,0.18);
+    --accent: #ff551a;
+    --accent-soft: rgba(255,85,26,0.14);
+    --ok: #22c55e;
+    --ok-soft: rgba(34,197,94,0.14);
+    --sidebar-w: 244px;
+    --topbar-h: 54px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .hidden { display: none !important; }
+
+  /* Login Gate */
+  .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at 50% 0%, rgba(255,85,26,0.10), transparent 55%), var(--bg); }
+  .gate { width: min(410px, 100%); background: var(--card); border: 1px solid var(--line-strong); border-radius: 16px; padding: 30px 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); text-align: center; }
+  .gate-logo { width: 46px; height: 46px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 800; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; letter-spacing: -0.04em; }
+  .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .gate h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .gate p.sub { font-size: 13px; color: var(--muted); margin: 8px 0 20px; line-height: 1.5; }
+
+  /* Form controls */
+  .inp, select, textarea {
+    width: 100%; background: #12141a; border: 1px solid var(--line-strong); color: var(--fg);
+    border-radius: 8px; padding: 10px 12px; font-size: 13.5px; outline: none; font-family: inherit;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .inp:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(255,85,26,0.18); }
+  textarea { resize: vertical; line-height: 1.5; }
+  label.lbl { display: block; font-size: 12px; font-weight: 700; color: #e5e7eb; margin-bottom: 4px; }
+  .field-hint { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; line-height: 1.35; }
+  .field { display: flex; flex-direction: column; }
+
+  /* Buttons */
+  .btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 8px;
+    padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: opacity .15s, transform .1s;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn:active { transform: translateY(1px); }
+  .btn-light { background: var(--fg); color: #111; }
+  .btn-ghost {
+    background: rgba(255,255,255,0.04); color: var(--fg); border: 1px solid var(--line-strong);
+    border-radius: 8px; padding: 8px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all .15s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: #fff; background: rgba(255,85,26,0.08); }
+  .btn-ghost.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-danger { color: #fca5a5; border-color: rgba(239,68,68,0.35); }
+  .btn-danger:hover { background: rgba(239,68,68,0.16); border-color: #ef4444; color: #fff; }
+  .err { color: #ff7b52; font-size: 12px; min-height: 18px; margin: 6px 0; }
+
+  /* WordPress-style Shell */
+  .wp-shell { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .wp-sidebar {
+    width: var(--sidebar-w); background: var(--sidebar); border-right: 1px solid var(--line);
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 60;
+    display: flex; flex-direction: column; overflow-y: auto; transition: transform .22s ease;
+  }
+  .sb-brand {
+    height: var(--topbar-h); padding: 0 16px; display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid var(--line); flex-shrink: 0;
+  }
+  .sb-brand-badge {
+    width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: #fff;
+    font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .sb-brand-txt { line-height: 1.15; }
+  .sb-brand-txt strong { font-size: 13px; display: block; color: #fff; }
+  .sb-brand-txt span { font-size: 10.5px; color: var(--muted); }
+
+  .sb-nav { padding: 12px 10px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .sb-group-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6b7280; padding: 12px 10px 5px; }
+  .sb-item {
+    width: 100%; border: none; background: transparent; color: #d1d5db;
+    padding: 9px 11px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    cursor: pointer; text-align: left; transition: background .14s, color .14s;
+  }
+  .sb-item-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .sb-item svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.85; }
+  .sb-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+  .sb-item.active { background: var(--accent); color: #fff; }
+  .sb-item.active svg { opacity: 1; }
+  .sb-badge {
+    font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    background: rgba(255,255,255,0.12); color: #e5e7eb; flex-shrink: 0;
+  }
+  .sb-item.active .sb-badge { background: rgba(255,255,255,0.22); color: #fff; }
+  .sb-badge.on { background: var(--ok-soft); color: #86efac; }
+
+  .sb-sublist { margin: 2px 0 6px 14px; padding-left: 10px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+  .sb-subitem {
+    border: none; background: transparent; color: #9ca3af; font-size: 12px; font-weight: 500;
+    padding: 6px 9px; border-radius: 6px; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .sb-subitem:hover { color: #fff; background: rgba(255,255,255,0.05); }
+  .sb-subitem.active { color: #fff; background: rgba(255,85,26,0.22); font-weight: 700; }
+
+  .sb-foot { padding: 12px 10px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+
+  /* Main Area */
+  .wp-main-wrap { margin-left: var(--sidebar-w); flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .wp-topbar {
+    height: var(--topbar-h); background: var(--topbar); border-bottom: 1px solid var(--line);
+    padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    position: sticky; top: 0; z-index: 40;
+  }
+  .tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .tb-title { font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tb-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .menu-btn {
+    display: none; border: 1px solid var(--line-strong); background: transparent; color: #fff;
+    border-radius: 7px; padding: 6px 9px; font-size: 15px; cursor: pointer; line-height: 1;
+  }
+  .status-pill {
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: var(--accent-soft); color: #ff8c66; border: 1px solid rgba(255,85,26,0.35);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .status-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .status-ok { background: var(--ok-soft); color: #86efac; border-color: rgba(34,197,94,0.35); }
+
+  .wp-content { padding: 24px 26px 70px; max-width: 1080px; width: 100%; }
+  .page-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .page-head h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .page-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* Cards & Grids */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .card-head h2 { font-size: 16px; font-weight: 700; }
+  .card-head .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .grid { display: grid; gap: 16px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; cursor: pointer; transition: border-color .15s, transform .12s; }
+  .kpi:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .kpi-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .kpi-val { font-size: 28px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+  /* Sections Selector Bar (WordPress-style sub-tabs) */
+  .sec-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .sec-btn {
+    background: var(--card); color: #d1d5db; border: 1px solid var(--line-strong);
+    border-radius: 8px; padding: 8px 13px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all .15s;
+  }
+  .sec-btn .num { font-size: 10.5px; font-family: monospace; color: var(--muted); }
+  .sec-btn:hover { border-color: var(--accent); color: #fff; }
+  .sec-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .sec-btn.active .num { color: rgba(255,255,255,0.85); }
+  .sec-btn.add-btn { border-style: dashed; color: #ff9c7a; border-color: rgba(255,85,26,0.45); }
+  .sec-btn.add-btn:hover { background: var(--accent-soft); color: #fff; }
+
+  .where-pill {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700;
+    padding: 3px 9px; border-radius: 6px; background: rgba(255,255,255,0.07); color: #d1d5db;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .actions-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+  /* Orders & Projects list rows */
+  .item-row { background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .toast { position: fixed; bottom: 22px; right: 22px; background: #fff; color: #0b0b0c; padding: 11px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; box-shadow: 0 14px 36px rgba(0,0,0,0.5); display: none; z-index: 99; }
+  .toast.show { display: block; }
+
+  /* Mobile overlay backdrop */
+  .sb-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 55; }
+  .sb-backdrop.show { display: block; }
+
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 820px) {
+    .wp-sidebar { transform: translateX(-100%); }
+    .wp-sidebar.open { transform: translateX(0); }
+    .wp-main-wrap { margin-left: 0; }
+    .menu-btn { display: inline-flex; }
+    .wp-content { padding: 18px 14px 60px; }
+    .row2 { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
 
+<!-- Login Gate -->
 <div id="gate-view" class="gate-wrap">
-  <div class="card gate">
-    <div class="eyebrow">Protected Console</div>
+  <div class="gate">
+    <div class="gate-logo">SG</div>
+    <div class="eyebrow">WordPress-Style Admin</div>
     <h1>/control</h1>
-    <p class="sub">Enter your admin password to manage your live 3D portfolio, My Work cards, contacts &amp; orders.</p>
+    <p class="sub">Enter your admin password to manage sections, projects, live deals, contacts &amp; orders.</p>
     <form id="login-form" onsubmit="return doLogin(event)">
       <input class="inp" id="pw-input" type="password" placeholder="Admin password" autocomplete="current-password" autofocus required />
       <div class="err" id="pw-err"></div>
-      <button class="btn" type="submit" style="width:100%;">Unlock Control Panel →</button>
+      <button class="btn" type="submit" style="width:100%; padding:11px;">Log In to Dashboard →</button>
     </form>
     <div style="margin-top:16px;">
-      <a class="btn-ghost" href="/">← Back to Portfolio</a>
+      <a class="btn-ghost" href="/">← Back to Live Portfolio</a>
     </div>
   </div>
 </div>
 
-<div id="admin-view" class="wrap hidden">
-  <header class="top">
-    <div>
-      <div class="eyebrow">Live Admin Console</div>
-      <h1>Syed Muhammad Ghazi — /control</h1>
+<!-- WordPress-Style Dashboard Shell -->
+<div id="admin-view" class="wp-shell hidden">
+  <div id="sb-backdrop" class="sb-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+  <aside id="wp-sidebar" class="wp-sidebar">
+    <div class="sb-brand">
+      <div class="sb-brand-badge">SG</div>
+      <div class="sb-brand-txt">
+        <strong>Syed Ghazi</strong>
+        <span>Portfolio CMS</span>
+      </div>
     </div>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-      <span id="db-badge" class="status-pill">Checking D1...</span>
-      <a class="btn-ghost" href="/">View Live Site ↗</a>
-      <button class="btn-ghost" onclick="doLock()">Lock</button>
+    <nav class="sb-nav" id="sidebar-nav"></nav>
+    <div class="sb-foot">
+      <a class="btn-ghost" href="/" target="_blank" rel="noopener" style="justify-content:center;">View Live Site ↗</a>
+      <button class="btn-ghost" onclick="doLock()" style="justify-content:center;">Log Out</button>
     </div>
-  </header>
-  <nav class="tabs" id="tabs-nav"></nav>
-  <main id="tab-content"></main>
+  </aside>
+
+  <div class="wp-main-wrap">
+    <header class="wp-topbar">
+      <div class="tb-left">
+        <button class="menu-btn" type="button" onclick="toggleMobileSidebar()" aria-label="Menu">☰</button>
+        <div class="tb-title" id="topbar-title">Dashboard</div>
+      </div>
+      <div class="tb-right">
+        <span id="db-badge" class="status-pill">Checking D1...</span>
+        <a class="btn-ghost" href="/" target="_blank" rel="noopener" style="padding:6px 11px;font-size:12px;">Live Site ↗</a>
+      </div>
+    </header>
+
+    <main class="wp-content" id="tab-content"></main>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -82,6 +270,19 @@ const DEFAULT_PW_HASH = "ea48475829993c97acaec1f56357e6500ba3441b5c37411e338976e
 const STORE_KEY = "syed_ghazi_portfolio_v9";
 const SESSION_KEY = "sg_control_unlocked_v1";
 const D1_SQL = "CREATE TABLE IF NOT EXISTS profile ( id INTEGER PRIMARY KEY CHECK (id = 1), name TEXT NOT NULL, role TEXT NOT NULL, qualification TEXT DEFAULT '', status TEXT DEFAULT 'AVAILABLE WORLDWIDE', bio TEXT DEFAULT '', photo_url TEXT DEFAULT '', updated_at TEXT DEFAULT CURRENT_TIMESTAMP ); CREATE TABLE IF NOT EXISTS chapters ( id TEXT PRIMARY KEY, title TEXT NOT NULL, sub TEXT DEFAULT '', desc TEXT DEFAULT '', cta TEXT DEFAULT '', list_title TEXT DEFAULT '', list_json TEXT DEFAULT '[]' ); CREATE TABLE IF NOT EXISTS contacts ( key TEXT PRIMARY KEY, value TEXT DEFAULT '' ); CREATE TABLE IF NOT EXISTS projects ( id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT DEFAULT 'Website', location TEXT DEFAULT '', description TEXT DEFAULT '', url TEXT DEFAULT '', image_url TEXT DEFAULT '', created_at TEXT DEFAULT CURRENT_TIMESTAMP ); CREATE TABLE IF NOT EXISTS orders ( id TEXT PRIMARY KEY, client_name TEXT NOT NULL, client_contact TEXT NOT NULL, project_type TEXT NOT NULL, budget TEXT DEFAULT '', timeline TEXT DEFAULT '', ref_link TEXT DEFAULT '', details TEXT NOT NULL, file_name TEXT DEFAULT '', file_r2_key TEXT DEFAULT '', status TEXT DEFAULT 'New', created_at TEXT DEFAULT CURRENT_TIMESTAMP ); CREATE TABLE IF NOT EXISTS settings ( key TEXT PRIMARY KEY, value TEXT DEFAULT '' );";
+
+const CORE_SECTION_KEYS = ['intro','services','stack','why','trust','hosting','faq','contact'];
+
+const SECTION_META = {
+  intro:    { num:'01', label:'Intro',    where:'Hero Landing Screen — left headline, bio, CTA button & right Core Focus list.' },
+  services: { num:'02', label:'Services', where:'02 Services chapter — main heading, description & capability list.' },
+  stack:    { num:'03', label:'Stack',    where:'03 Tech Stack chapter — heading, overview & tools list on the right.' },
+  why:      { num:'04', label:'Why Me',   where:'04 Why Choose Me chapter — value proposition & advantages list.' },
+  trust:    { num:'05', label:'Trust',    where:'05 Trust & Standards chapter — agreement terms & work standards.' },
+  hosting:  { num:'06', label:'Setup',    where:'06 Complete Launch & Free On-Page SEO chapter — checklist items.' },
+  faq:      { num:'07', label:'FAQ',      where:'07 Quick Answers chapter — common client questions.' },
+  contact:  { num:'08', label:'Contact',  where:'08 Order Live chapter — direct contact heading & How It Works steps.' }
+};
 
 const DEFAULT_CHAPTERS = {
   intro:    { title:'Web Developer & Software Developer.', sub:'AVAILABLE WORLDWIDE', desc:'I build custom websites, e-commerce platforms, management & tracking software, APIs, and Android app builds — engineered for speed and real business use.', cta:'Start a Project →', listTitle:'CORE FOCUS', list:['Websites, Portfolios & E-Commerce','Management & Tracking Software','Booking, Queues & Custom APIs','Android Builds (APK / AAB)'] },
@@ -94,19 +295,66 @@ const DEFAULT_CHAPTERS = {
   contact:  { title:'Order Live.', sub:'DIRECT ACCESS & PROCESS', desc:'Pick what you need from the order form or chat on WhatsApp. Clear scope, fast timeline, and honest pricing before any work starts.', cta:'Place Order →', listTitle:'HOW IT WORKS', list:[] }
 };
 
+function defaultDeal(){
+  return {
+    enabled: false,
+    autoPopup: true,
+    badge: 'LIMITED DEAL',
+    title: '',
+    description: '',
+    ctaLabel: 'Claim This Deal →',
+    ctaUrl: '',
+    validUntil: '',
+    imageUrl: ''
+  };
+}
+
 let state = {
   auth: { pwHash: DEFAULT_PW_HASH },
   profile: { name:'Syed Muhammad Ghazi', role:'Web Developer & Software Developer', qualification:'', status:'AVAILABLE WORLDWIDE', bio:'I engineer high-speed websites, e-commerce platforms, CRM systems, and custom software.' },
   chapters: JSON.parse(JSON.stringify(DEFAULT_CHAPTERS)),
   contacts: { email:'', phone:'', whatsapp:'', github:'', linkedin:'', instagram:'' },
   projects: [],
-  orders: []
+  orders: [],
+  deal: defaultDeal()
 };
-let activeTab = 'profile';
+
+let activeTab = 'dashboard';
+let activeSectionKey = 'intro';
+let addingSection = false;
 let dbConnected = false;
 
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600); }
+function ensureDeal(){ if(!state.deal || typeof state.deal !== 'object') state.deal = defaultDeal(); return state.deal; }
+function sectionKeys(){ return Object.keys(state.chapters); }
+function getSecLabel(k){ return SECTION_META[k] ? SECTION_META[k].label : k.charAt(0).toUpperCase() + k.slice(1).replace(/[_-]/g,' '); }
+function getSecNum(k, idx){ return SECTION_META[k] ? SECTION_META[k].num : String(idx + 1).padStart(2,'0'); }
+function getSecWhere(k){ return SECTION_META[k] ? SECTION_META[k].where : `Custom section ("${k}") stored live in Cloudflare D1.`; }
+
+function toggleMobileSidebar(force){
+  const sb = document.getElementById('wp-sidebar');
+  const bd = document.getElementById('sb-backdrop');
+  const open = typeof force === 'boolean' ? force : !sb.classList.contains('open');
+  sb.classList.toggle('open', open);
+  bd.classList.toggle('show', open);
+}
+
+function goTab(tab, secKey){
+  activeTab = tab;
+  if (tab === 'sections') {
+    if (secKey === '__new__') { addingSection = true; }
+    else {
+      addingSection = false;
+      if (secKey && state.chapters[secKey]) activeSectionKey = secKey;
+      else if (!state.chapters[activeSectionKey]) activeSectionKey = sectionKeys()[0] || 'intro';
+    }
+  }
+  toggleMobileSidebar(false);
+  renderSidebar();
+  renderTab();
+}
+
 async function sha256Hex(str){
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
   return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -123,6 +371,7 @@ function loadLocal(){
     if (p.contacts) state.contacts = { ...state.contacts, ...p.contacts };
     if (Array.isArray(p.projects)) state.projects = p.projects;
     if (Array.isArray(p.orders)) state.orders = p.orders;
+    if (p.deal && typeof p.deal === 'object') state.deal = { ...defaultDeal(), ...p.deal };
   } catch {}
 }
 
@@ -154,7 +403,7 @@ async function syncFromD1(){
     badge.textContent = dbConnected ? 'D1 Live Connected' : 'Local Mode';
     badge.className = dbConnected ? 'status-pill status-ok' : 'status-pill';
     localStorage.setItem(STORE_KEY, JSON.stringify(state));
-    renderTabs(); renderTab();
+    renderSidebar(); renderTab();
   } catch {
     badge.textContent = 'Local Mode';
   }
@@ -195,163 +444,347 @@ function doLock(){
 function showAdmin(){
   document.getElementById('gate-view').classList.add('hidden');
   document.getElementById('admin-view').classList.remove('hidden');
-  renderTabs(); renderTab(); syncFromD1();
+  renderSidebar(); renderTab(); syncFromD1();
 }
 
-function defaultDeal(){
-  return {
-    enabled: false,
-    autoPopup: true,
-    badge: 'LIMITED DEAL',
-    title: '',
-    description: '',
-    ctaLabel: 'Claim This Deal →',
-    ctaUrl: '',
-    validUntil: '',
-    imageUrl: ''
+const ICONS = {
+  dashboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
+  profile:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
+  sections:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+  work:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+  deals:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41 11 3H4v7l9.59 9.59a2 2 0 0 0 2.82 0l4.18-4.18a2 2 0 0 0 0-2.82z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+  contact:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.1 5.18 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.72c.12.9.34 1.77.65 2.6a2 2 0 0 1-.45 2.11L9 10.7a16 16 0 0 0 4.3 4.3l1.27-1.3a2 2 0 0 1 2.11-.45c.83.31 1.7.53 2.6.65A2 2 0 0 1 22 16.92z"/></svg>',
+  orders:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>',
+  security:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+};
+
+function renderSidebar(){
+  const keys = sectionKeys();
+  const dealOn = !!ensureDeal().enabled;
+  const newOrders = state.orders.filter(o => (o.status||'New') === 'New').length;
+
+  const btn = (k, lbl, badge='', badgeCls='') =>
+    `<button class="sb-item${activeTab===k?' active':''}" onclick="goTab('${k}')">
+       <span class="sb-item-left">${ICONS[k]||''}<span>${lbl}</span></span>
+       ${badge ? `<span class="sb-badge${badgeCls?' '+badgeCls:''}">${badge}</span>` : ''}
+     </button>`;
+
+  const secSub = activeTab === 'sections' ? `
+    <div class="sb-sublist">
+      ${keys.map((k,i) => `<button class="sb-subitem${!addingSection && activeSectionKey===k?' active':''}" onclick="goTab('sections','${esc(k)}')">
+        <span>${getSecNum(k,i)} · ${esc(getSecLabel(k))}</span>
+      </button>`).join('')}
+      <button class="sb-subitem${addingSection?' active':''}" onclick="goTab('sections','__new__')" style="color:#ff9c7a;font-weight:700;">
+        <span>+ Add New Section</span>
+      </button>
+    </div>` : '';
+
+  document.getElementById('sidebar-nav').innerHTML = `
+    <div class="sb-group-lbl">Overview</div>
+    ${btn('dashboard','Dashboard')}
+    ${btn('orders','Orders', state.orders.length ? (newOrders || state.orders.length) : '')}
+    <div class="sb-group-lbl">Content (CMS)</div>
+    ${btn('profile','Profile')}
+    ${btn('sections','Sections', keys.length)}
+    ${secSub}
+    ${btn('work','My Work', state.projects.length || '')}
+    ${btn('deals','Live Deal', dealOn ? 'ON' : 'OFF', dealOn ? 'on' : '')}
+    <div class="sb-group-lbl">Settings</div>
+    ${btn('contact','Contact & Socials')}
+    ${btn('security','DB & Security')}
+  `;
+
+  const titles = {
+    dashboard:'Dashboard', profile:'Profile Details',
+    sections: addingSection ? 'Sections / Add New' : `Sections / ${getSecLabel(activeSectionKey)}`,
+    work:'My Work (Projects)', deals:'Live Deal & Popup Ad',
+    contact:'Contact & Socials', orders:'Client Orders', security:'Database & Security'
   };
-}
-function ensureDeal(){ if(!state.deal || typeof state.deal !== 'object') state.deal = defaultDeal(); return state.deal; }
-
-function renderTabs(){
-  const tabs = [
-    ['profile','Profile'],
-    ['sections','Sections'],
-    ['work', `My Work (${state.projects.length})`],
-    ['deals', 'Live Deal / Popup'],
-    ['contact','Contact'],
-    ['orders', `Orders (${state.orders.length})`],
-    ['security','DB & Security']
-  ];
-  document.getElementById('tabs-nav').innerHTML = tabs.map(([k,lbl]) =>
-    `<button class="btn-ghost${activeTab===k?' active':''}" onclick="activeTab='${k}';renderTabs();renderTab()">${lbl}</button>`
-  ).join('');
+  document.getElementById('topbar-title').textContent = titles[activeTab] || 'Dashboard';
 }
 
 function renderTab(){
   const el = document.getElementById('tab-content');
-  if (activeTab === 'profile') {
-    el.innerHTML = `<div class="card grid">
-      <h2>Profile Details</h2>
-      <div><label class="lbl">Full Name</label><input class="inp" id="pf-name" value="${esc(state.profile.name)}" /></div>
-      <div><label class="lbl">Role / Title</label><input class="inp" id="pf-role" value="${esc(state.profile.role)}" /></div>
-      <div><label class="lbl">Status Badge</label><input class="inp" id="pf-status" value="${esc(state.profile.status)}" /></div>
-      <div><label class="lbl">Short Bio</label><textarea class="inp" id="pf-bio" rows="3">${esc(state.profile.bio)}</textarea></div>
-      <button class="btn" onclick="saveProfile()">Save Profile →</button>
-    </div>`;
-  } else if (activeTab === 'sections') {
-    el.innerHTML = `<div class="grid">` + Object.entries(state.chapters).map(([k,c]) => `
-      <div class="card grid">
-        <div class="eyebrow">Section: ${k}</div>
-        <input class="inp" id="ch-t-${k}" value="${esc(c.title)}" placeholder="Title" />
-        <input class="inp" id="ch-s-${k}" value="${esc(c.sub)}" placeholder="Subtitle" />
-        <textarea class="inp" id="ch-d-${k}" rows="2" placeholder="Description">${esc(c.desc)}</textarea>
-        <div class="row2">
-          <input class="inp" id="ch-c-${k}" value="${esc(c.cta)}" placeholder="CTA button text" />
-          <input class="inp" id="ch-lt-${k}" value="${esc(c.listTitle)}" placeholder="Right heading" />
+  const keys = sectionKeys();
+
+  if (activeTab === 'dashboard') {
+    const dealOn = !!ensureDeal().enabled;
+    const newOrders = state.orders.filter(o => (o.status||'New') === 'New').length;
+    el.innerHTML = `
+      <div class="page-head">
+        <div>
+          <h1>Welcome back, ${esc((state.profile.name||'Syed').split(' ')[0])}</h1>
+          <p>Manage your live 3D portfolio content, sections, deals, and incoming client orders.</p>
         </div>
-        <textarea class="inp" id="ch-l-${k}" rows="3" placeholder="Bullets (one per line)">${esc((c.list||[]).join('\n'))}</textarea>
-      </div>`).join('') + `<button class="btn" onclick="saveSections()">Save All Sections →</button></div>`;
-  } else if (activeTab === 'work') {
-    el.innerHTML = `<div class="grid">
-      <div class="card grid">
-        <h2>Add Project to My Work</h2>
-        <div class="row2">
-          <input class="inp" id="wk-title" placeholder="Business / Project Name (e.g. Al-Noor Clinic App)" />
-          <input class="inp" id="wk-cat" placeholder="Category (Website / CRM / Store)" value="Website" />
-        </div>
-        <div class="row2">
-          <input class="inp" id="wk-loc" placeholder="Client Location (e.g. Lahore / UK)" />
-          <input class="inp" id="wk-url" placeholder="Live URL (https://...)" />
-        </div>
-        <input class="inp" id="wk-img" placeholder="Screenshot Image URL (optional)" />
-        <textarea class="inp" id="wk-desc" rows="2" placeholder="Business details & what you built for them..."></textarea>
-        <button class="btn" onclick="addProject()">+ Add Project Card</button>
+        <button class="btn" onclick="goTab('sections','intro')">Edit Sections →</button>
       </div>
-      ${state.projects.map((p,i) => `
-        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-          <div>
-            <strong>${esc(p.title)}</strong> <span style="font-size:11px;color:var(--muted);">(${esc(p.category)} ${p.location?'• '+esc(p.location):''})</span>
-            <div style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(p.url)}</div>
-          </div>
-          <button class="btn-ghost" onclick="delProject(${i})">Delete</button>
-        </div>`).join('') || '<div class="card" style="color:var(--muted);font-size:13px;">No projects yet — My Work stays hidden on live site until you add one.</div>'}
-    </div>`;
-  } else if (activeTab === 'contact') {
-    const fields = [['email','Email'],['phone','Phone'],['whatsapp','WhatsApp'],['github','GitHub URL'],['linkedin','LinkedIn URL'],['instagram','Instagram URL']];
-    el.innerHTML = `<div class="card grid"><h2>Contact &amp; Socials</h2>` + fields.map(([k,lbl]) =>
-      `<div><label class="lbl">${lbl}</label><input class="inp" id="ct-${k}" value="${esc(state.contacts[k])}" placeholder="Leave empty to hide" /></div>`
-    ).join('') + `<button class="btn" onclick="saveContacts()">Save Contacts →</button></div>`;
-  } else if (activeTab === 'orders') {
-    el.innerHTML = `<div class="grid">` + (state.orders.length ? state.orders.map((o,i) => `
-      <div class="card grid" style="gap:6px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <div><strong>${esc(o.name)}</strong> — <span style="color:var(--orange);font-weight:700;">${esc(o.type)}</span></div>
-          <div style="display:flex;gap:8px;">
-            <button class="btn-ghost active" onclick="cycleOrder(${i})">${esc(o.status||'New')}</button>
-            <button class="btn-ghost" onclick="delOrder(${i})">Delete</button>
+      <div class="kpi-grid">
+        <div class="kpi" onclick="goTab('sections','intro')">
+          <div class="kpi-lbl">Site Sections</div>
+          <div class="kpi-val">${keys.length}</div>
+          <div class="kpi-sub">Click any section button to edit</div>
+        </div>
+        <div class="kpi" onclick="goTab('work')">
+          <div class="kpi-lbl">My Work Projects</div>
+          <div class="kpi-val">${state.projects.length}</div>
+          <div class="kpi-sub">Live portfolio cards</div>
+        </div>
+        <div class="kpi" onclick="goTab('orders')">
+          <div class="kpi-lbl">Client Orders</div>
+          <div class="kpi-val">${state.orders.length}</div>
+          <div class="kpi-sub">${newOrders} new pending</div>
+        </div>
+        <div class="kpi" onclick="goTab('deals')">
+          <div class="kpi-lbl">Live Deal Popup</div>
+          <div class="kpi-val" style="color:${dealOn?'#86efac':'#9ca3af'}">${dealOn?'ON':'OFF'}</div>
+          <div class="kpi-sub">${dealOn ? esc(state.deal.badge||'ACTIVE') : 'Currently hidden'}</div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="card">
+          <div class="card-head"><div><h2>Quick Section Edit</h2><div class="sub">Jump straight into any page section</div></div></div>
+          <div class="sec-bar" style="margin-bottom:0;">
+            ${keys.map((k,i) => `<button class="sec-btn" onclick="goTab('sections','${esc(k)}')"><span class="num">${getSecNum(k,i)}</span>${esc(getSecLabel(k))}</button>`).join('')}
+            <button class="sec-btn add-btn" onclick="goTab('sections','__new__')">+ Add Section</button>
           </div>
         </div>
-        <div style="font-size:12px;color:var(--muted);">${esc(o.phone||o.contact||'')} ${o.budget?'• Budget: '+esc(o.budget):''} ${o.timeline?'• Timeline: '+esc(o.timeline):''}</div>
-        <p style="font-size:13px;line-height:1.5;">${esc(o.details)}</p>
-      </div>`).join('') : `<div class="card" style="color:var(--muted);font-size:13px;">No orders received yet. When someone submits the Order form on your portfolio, it appears here live.</div>`) + `</div>`;
+        <div class="card">
+          <div class="card-head"><div><h2>Recent Orders</h2><div class="sub">Latest client submissions</div></div><button class="btn-ghost" onclick="goTab('orders')">View All</button></div>
+          <div class="grid" style="gap:10px;">
+            ${state.orders.slice(0,3).map(o => `<div class="item-row" style="padding:10px 12px;">
+              <div><strong style="font-size:13px;">${esc(o.name)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(o.type)}</div></div>
+              <span class="status-pill">${esc(o.status||'New')}</span>
+            </div>`).join('') || '<div style="font-size:13px;color:var(--muted);">No orders yet. New submissions appear here live.</div>'}
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (activeTab === 'profile') {
+    el.innerHTML = `
+      <div class="page-head"><div><h1>Profile Details</h1><p>Shown on your portfolio header, intro metadata, and SEO identity.</p></div></div>
+      <div class="card grid">
+        <div class="row2">
+          <div class="field"><label class="lbl">Full Name</label><span class="field-hint">Displayed in header &amp; Google title</span><input class="inp" id="pf-name" value="${esc(state.profile.name)}" /></div>
+          <div class="field"><label class="lbl">Status Badge</label><span class="field-hint">Uppercase badge under hero title</span><input class="inp" id="pf-status" value="${esc(state.profile.status)}" /></div>
+        </div>
+        <div class="field"><label class="lbl">Role / Title</label><span class="field-hint">e.g. Web Developer &amp; Software Developer</span><input class="inp" id="pf-role" value="${esc(state.profile.role)}" /></div>
+        <div class="field"><label class="lbl">Short Bio</label><span class="field-hint">Concise summary shown in profile &amp; search snippets</span><textarea class="inp" id="pf-bio" rows="3">${esc(state.profile.bio)}</textarea></div>
+        <div class="actions-row">
+          <span style="font-size:12px;color:var(--muted);">Syncs straight to Cloudflare D1</span>
+          <button class="btn" onclick="saveProfile()">Save Profile →</button>
+        </div>
+      </div>`;
+  } else if (activeTab === 'sections') {
+    const bar = `
+      <div class="sec-bar">
+        ${keys.map((k,i) => `<button class="sec-btn${!addingSection && activeSectionKey===k?' active':''}" onclick="goTab('sections','${esc(k)}')"><span class="num">${getSecNum(k,i)}</span>${esc(getSecLabel(k))}</button>`).join('')}
+        <button class="sec-btn add-btn${addingSection?' active':''}" onclick="goTab('sections','__new__')">+ Add New Section</button>
+      </div>`;
+
+    if (addingSection) {
+      el.innerHTML = `
+        <div class="page-head"><div><h1>Add New Section</h1><p>Create a new custom content section saved directly in your Cloudflare D1 database.</p></div></div>
+        ${bar}
+        <div class="card grid">
+          <div class="card-head"><div><h2>New Section Details</h2><div class="sub">Fill in the heading, subtitle, description &amp; optional right-panel bullets.</div></div></div>
+          <div class="row2">
+            <div class="field"><label class="lbl">Section Key (ID)</label><span class="field-hint">Short lowercase slug (e.g. testimonials, pricing)</span><input class="inp" id="ns-key" placeholder="e.g. testimonials" /></div>
+            <div class="field"><label class="lbl">Eyebrow / Subtitle</label><span class="field-hint">Small uppercase tag above the main title</span><input class="inp" id="ns-sub" placeholder="e.g. CLIENT FEEDBACK" /></div>
+          </div>
+          <div class="field"><label class="lbl">Main Heading (Left Big Title)</label><input class="inp" id="ns-title" placeholder="e.g. What Clients Say." /></div>
+          <div class="field"><label class="lbl">Section Description (Body Text)</label><textarea class="inp" id="ns-desc" rows="3" placeholder="Short paragraph explaining this section..."></textarea></div>
+          <div class="row2">
+            <div class="field"><label class="lbl">Button Text (CTA)</label><input class="inp" id="ns-cta" placeholder="e.g. Start a Project →" /></div>
+            <div class="field"><label class="lbl">Right Panel Heading</label><input class="inp" id="ns-lt" placeholder="e.g. HIGHLIGHTS" /></div>
+          </div>
+          <div class="field"><label class="lbl">Right Panel Bullet Items</label><span class="field-hint">One item per line</span><textarea class="inp" id="ns-list" rows="4" placeholder="Point 1&#10;Point 2&#10;Point 3"></textarea></div>
+          <div class="actions-row">
+            <button class="btn-ghost" onclick="goTab('sections','${esc(activeSectionKey)}')">Cancel</button>
+            <button class="btn" onclick="createSection()">+ Create &amp; Save Section</button>
+          </div>
+        </div>`;
+    } else {
+      const k = activeSectionKey;
+      const c = state.chapters[k] || { title:'', sub:'', desc:'', cta:'', listTitle:'', list:[] };
+      const isCore = CORE_SECTION_KEYS.includes(k);
+      el.innerHTML = `
+        <div class="page-head">
+          <div>
+            <h1>Sections Editor</h1>
+            <p>Select any section button below to edit its exact headline, intro text, CTA button &amp; right-side bullets.</p>
+          </div>
+        </div>
+        ${bar}
+        <div class="card grid">
+          <div class="card-head">
+            <div>
+              <h2>${esc(getSecNum(k, keys.indexOf(k)))} — ${esc(getSecLabel(k))}</h2>
+              <div class="sub">${esc(getSecWhere(k))}</div>
+            </div>
+            <span class="where-pill">slug: ${esc(k)}</span>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label class="lbl">Main Heading (Left Big Title)</label>
+              <span class="field-hint">Appears as the large bold heading on the left side</span>
+              <input class="inp" id="ch-t" value="${esc(c.title)}" placeholder="Section heading" />
+            </div>
+            <div class="field">
+              <label class="lbl">Eyebrow / Subtitle</label>
+              <span class="field-hint">Small uppercase label directly beneath the heading</span>
+              <input class="inp" id="ch-s" value="${esc(c.sub)}" placeholder="UPPERCASE SUBTITLE" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="lbl">Section Intro Description</label>
+            <span class="field-hint">Short paragraph shown under the heading and subtitle</span>
+            <textarea class="inp" id="ch-d" rows="3" placeholder="Section description...">${esc(c.desc)}</textarea>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label class="lbl">Primary Button Text (CTA)</label>
+              <span class="field-hint">Black/white rounded action button label</span>
+              <input class="inp" id="ch-c" value="${esc(c.cta)}" placeholder="e.g. Start a Project →" />
+            </div>
+            <div class="field">
+              <label class="lbl">Right Panel Heading</label>
+              <span class="field-hint">Small uppercase heading above the right-side list</span>
+              <input class="inp" id="ch-lt" value="${esc(c.listTitle)}" placeholder="e.g. CORE FOCUS" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="lbl">Right Panel Bullet Items</label>
+            <span class="field-hint">One item per line — shown on the right column of this section</span>
+            <textarea class="inp" id="ch-l" rows="5" placeholder="Bullet item 1&#10;Bullet item 2">${esc((c.list||[]).join('\n'))}</textarea>
+          </div>
+          <div class="actions-row">
+            <div>
+              ${isCore
+                ? `<span style="font-size:12px;color:var(--muted);">Core section — protected from deletion</span>`
+                : `<button class="btn-ghost btn-danger" onclick="deleteSection('${esc(k)}')">Delete Section</button>`}
+            </div>
+            <button class="btn" onclick="saveCurrentSection('${esc(k)}')">Save "${esc(getSecLabel(k))}" →</button>
+          </div>
+        </div>`;
+    }
+  } else if (activeTab === 'work') {
+    el.innerHTML = `
+      <div class="page-head"><div><h1>My Work (Projects)</h1><p>Add real client projects to showcase in your portfolio gallery.</p></div></div>
+      <div class="grid">
+        <div class="card grid">
+          <div class="card-head"><div><h2>Add New Project Card</h2></div></div>
+          <div class="row2">
+            <div class="field"><label class="lbl">Project / Business Name</label><input class="inp" id="wk-title" placeholder="e.g. Al-Noor Clinic App" /></div>
+            <div class="field"><label class="lbl">Category</label><input class="inp" id="wk-cat" placeholder="Website / CRM / Store" value="Website" /></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label class="lbl">Client Location</label><input class="inp" id="wk-loc" placeholder="e.g. Lahore / UK" /></div>
+            <div class="field"><label class="lbl">Live URL</label><input class="inp" id="wk-url" placeholder="https://..." /></div>
+          </div>
+          <div class="field"><label class="lbl">Screenshot Image URL (optional)</label><input class="inp" id="wk-img" placeholder="https://..." /></div>
+          <div class="field"><label class="lbl">Project Description</label><textarea class="inp" id="wk-desc" rows="2" placeholder="Business details &amp; what you built for them..."></textarea></div>
+          <div class="actions-row"><span></span><button class="btn" onclick="addProject()">+ Add Project Card</button></div>
+        </div>
+        <div class="card grid">
+          <div class="card-head"><div><h2>Saved Projects (${state.projects.length})</h2></div></div>
+          ${state.projects.map((p,i) => `
+            <div class="item-row">
+              <div>
+                <strong>${esc(p.title)}</strong> <span style="font-size:11.5px;color:var(--muted);">(${esc(p.category)}${p.location?' • '+esc(p.location):''})</span>
+                ${p.url?`<div style="font-size:12px;color:#ff8c66;margin-top:3px;">${esc(p.url)}</div>`:''}
+                ${p.description?`<div style="font-size:12.5px;color:#d1d5db;margin-top:4px;">${esc(p.description)}</div>`:''}
+              </div>
+              <button class="btn-ghost btn-danger" onclick="delProject(${i})">Delete</button>
+            </div>`).join('') || '<div style="color:var(--muted);font-size:13px;">No projects yet — My Work stays hidden on live site until you add one.</div>'}
+        </div>
+      </div>`;
   } else if (activeTab === 'deals') {
     const d = ensureDeal();
-    el.innerHTML = `<div class="card grid">
-      <h2>Live Deal &amp; Popup Ad</h2>
-      <p style="font-size:12.5px;color:#a1a1aa;margin:0;">When enabled, a <strong>Live Deal</strong> button appears in the top-right on both Desktop &amp; Mobile. If Auto-Open is ON, visitors see the popup once per visit.</p>
-      <div class="row2">
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
-          <input type="checkbox" id="dl-enabled" ${d.enabled?'checked':''} /> Enable Live Deal Button &amp; Popup
-        </label>
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
-          <input type="checkbox" id="dl-auto" ${d.autoPopup!==false?'checked':''} /> Auto-open Popup on Site Visit
-        </label>
-      </div>
-      <div class="row2">
-        <div><label class="lbl">Badge / Tag</label><input class="inp" id="dl-badge" value="${esc(d.badge||'LIMITED DEAL')}" placeholder="LIMITED OFFER" /></div>
-        <div><label class="lbl">Valid Until (optional)</label><input class="inp" id="dl-valid" value="${esc(d.validUntil||'')}" placeholder="e.g. 31 Dec 2026" /></div>
-      </div>
-      <div><label class="lbl">Deal Headline</label><input class="inp" id="dl-title" value="${esc(d.title||'')}" placeholder="e.g. 20% Off Business Website + Free Setup" /></div>
-      <div><label class="lbl">Offer Details</label><textarea class="inp" id="dl-desc" rows="3" placeholder="Short offer summary shown inside the popup card...">${esc(d.description||'')}</textarea></div>
-      <div class="row2">
-        <div><label class="lbl">CTA Button Text</label><input class="inp" id="dl-cta" value="${esc(d.ctaLabel||'Claim This Deal →')}" /></div>
-        <div><label class="lbl">Custom Link URL (leave empty to open Order Form)</label><input class="inp" id="dl-url" value="${esc(d.ctaUrl||'')}" placeholder="https://wa.me/..." /></div>
-      </div>
-      <div>
-        <label class="lbl">Deal Banner Photo (Upload or Paste URL)</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
-          <input type="file" id="dl-file" accept="image/*" onchange="handleDealPhotoUpload(this)" style="font-size:12px;color:#d4d4d8;" />
-          <button type="button" class="btn-ghost" onclick="clearDealPhoto()" style="padding:5px 10px;font-size:11.5px;">Remove Photo</button>
+    el.innerHTML = `
+      <div class="page-head"><div><h1>Live Deal &amp; Popup Ad</h1><p>Publish a limited-time offer banner with optional photo upload.</p></div></div>
+      <div class="card grid">
+        <div class="row2">
+          <label style="display:flex;align-items:center;gap:9px;cursor:pointer;font-size:13.5px;font-weight:600;padding:10px 12px;background:var(--card-2);border-radius:8px;border:1px solid var(--line);">
+            <input type="checkbox" id="dl-enabled" ${d.enabled?'checked':''} /> Enable Live Deal Button &amp; Popup
+          </label>
+          <label style="display:flex;align-items:center;gap:9px;cursor:pointer;font-size:13.5px;font-weight:600;padding:10px 12px;background:var(--card-2);border-radius:8px;border:1px solid var(--line);">
+            <input type="checkbox" id="dl-auto" ${d.autoPopup!==false?'checked':''} /> Auto-open Popup on Visit
+          </label>
         </div>
-        <input class="inp" id="dl-img" value="${esc(d.imageUrl||'')}" placeholder="https://... (auto-filled when you upload a photo)" oninput="updateDealPreview()" />
-        <img id="dl-preview" src="${esc(d.imageUrl||'')}" alt="Deal Preview" style="margin-top:8px;max-height:140px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);display:${d.imageUrl?'block':'none'};" />
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn" onclick="saveDealTab()">Save Live Deal</button>
-        <button class="btn-ghost" onclick="disableDeal()">Turn Off Deal</button>
-      </div>
-    </div>`;
+        <div class="row2">
+          <div class="field"><label class="lbl">Badge / Tag</label><input class="inp" id="dl-badge" value="${esc(d.badge||'LIMITED DEAL')}" placeholder="LIMITED OFFER" /></div>
+          <div class="field"><label class="lbl">Valid Until (optional)</label><input class="inp" id="dl-valid" value="${esc(d.validUntil||'')}" placeholder="e.g. 31 Dec 2026" /></div>
+        </div>
+        <div class="field"><label class="lbl">Deal Headline</label><input class="inp" id="dl-title" value="${esc(d.title||'')}" placeholder="e.g. 20% Off Business Website + Free Setup" /></div>
+        <div class="field"><label class="lbl">Offer Details</label><textarea class="inp" id="dl-desc" rows="3" placeholder="Short offer summary shown inside the popup card...">${esc(d.description||'')}</textarea></div>
+        <div class="row2">
+          <div class="field"><label class="lbl">CTA Button Text</label><input class="inp" id="dl-cta" value="${esc(d.ctaLabel||'Claim This Deal →')}" /></div>
+          <div class="field"><label class="lbl">Custom Link URL (optional)</label><span class="field-hint">Leave empty to open the live Order Form</span><input class="inp" id="dl-url" value="${esc(d.ctaUrl||'')}" placeholder="https://wa.me/..." /></div>
+        </div>
+        <div class="field">
+          <label class="lbl">Deal Banner Photo (Upload or Paste URL)</label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 8px;">
+            <input type="file" id="dl-file" accept="image/*" onchange="handleDealPhotoUpload(this)" style="font-size:12px;color:#d4d4d8;" />
+            <button type="button" class="btn-ghost" onclick="clearDealPhoto()" style="padding:5px 10px;font-size:11.5px;">Remove Photo</button>
+          </div>
+          <input class="inp" id="dl-img" value="${esc(d.imageUrl||'')}" placeholder="https://... (auto-filled on upload)" oninput="updateDealPreview()" />
+          <img id="dl-preview" src="${esc(d.imageUrl||'')}" alt="Deal Preview" style="margin-top:10px;max-height:150px;border-radius:10px;border:1px solid var(--line-strong);display:${d.imageUrl?'block':'none'};" />
+        </div>
+        <div class="actions-row">
+          <button class="btn-ghost" onclick="disableDeal()">Turn Off Deal</button>
+          <button class="btn" onclick="saveDealTab()">Save Live Deal →</button>
+        </div>
+      </div>`;
+  } else if (activeTab === 'contact') {
+    const fields = [['email','Email'],['phone','Phone'],['whatsapp','WhatsApp'],['github','GitHub URL'],['linkedin','LinkedIn URL'],['instagram','Instagram URL']];
+    el.innerHTML = `
+      <div class="page-head"><div><h1>Contact &amp; Socials</h1><p>Leave any field empty to hide its button on the live portfolio.</p></div></div>
+      <div class="card grid">
+        <div class="row2">
+          ${fields.map(([k,lbl]) => `<div class="field"><label class="lbl">${lbl}</label><input class="inp" id="ct-${k}" value="${esc(state.contacts[k])}" placeholder="Leave empty to hide" /></div>`).join('')}
+        </div>
+        <div class="actions-row"><span></span><button class="btn" onclick="saveContacts()">Save Contacts →</button></div>
+      </div>`;
+  } else if (activeTab === 'orders') {
+    el.innerHTML = `
+      <div class="page-head"><div><h1>Client Orders (${state.orders.length})</h1><p>Click a status button to cycle New → In Progress → Done.</p></div></div>
+      <div class="grid">
+        ${state.orders.length ? state.orders.map((o,i) => `
+          <div class="card grid" style="gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div><strong style="font-size:15px;">${esc(o.name)}</strong> — <span style="color:var(--accent);font-weight:700;">${esc(o.type)}</span></div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn-ghost active" onclick="cycleOrder(${i})">${esc(o.status||'New')}</button>
+                <button class="btn-ghost btn-danger" onclick="delOrder(${i})">Delete</button>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">${esc(o.phone||o.contact||'')} ${o.budget?'• Budget: '+esc(o.budget):''} ${o.timeline?'• Timeline: '+esc(o.timeline):''}</div>
+            <p style="font-size:13.5px;line-height:1.5;color:#e5e7eb;">${esc(o.details)}</p>
+          </div>`).join('') : `<div class="card" style="color:var(--muted);font-size:13.5px;">No orders received yet. When someone submits the Order form on your portfolio, it appears here live.</div>`}
+      </div>`;
   } else if (activeTab === 'security') {
-    el.innerHTML = `<div class="grid">
-      <div class="card grid">
-        <h2>Change Admin Password</h2>
-        <input class="inp" id="sec-pw" type="password" placeholder="New password (min 6 chars)" />
-        <button class="btn" onclick="changePw()">Update Password</button>
-      </div>
-      <div class="card grid">
-        <h2>Backup &amp; Restore JSON</h2>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn-ghost" onclick="exportJson()">Export Backup JSON</button>
-          <label class="btn-ghost" style="cursor:pointer;">Import Backup JSON<input type="file" accept=".json" style="display:none" onchange="importJson(event)" /></label>
+    el.innerHTML = `
+      <div class="page-head"><div><h1>Database &amp; Security</h1><p>Update your admin password, export backups, or copy the D1 SQL schema.</p></div></div>
+      <div class="grid">
+        <div class="card grid">
+          <div class="card-head"><div><h2>Change Admin Password</h2></div></div>
+          <div class="row2" style="align-items:end;">
+            <div class="field"><label class="lbl">New Password</label><input class="inp" id="sec-pw" type="password" placeholder="Min 6 characters" /></div>
+            <div><button class="btn" onclick="changePw()">Update Password</button></div>
+          </div>
         </div>
-      </div>
-      <div class="card grid">
-        <h2>Cloudflare D1 Schema (Paste As-Is)</h2>
-        <textarea class="inp" rows="5" readonly style="font-family:monospace;font-size:11px;">${D1_SQL}</textarea>
-        <button class="btn-ghost" onclick="navigator.clipboard.writeText(D1_SQL);toast('SQL copied!')">Copy SQL</button>
-      </div>
-    </div>`;
+        <div class="card grid">
+          <div class="card-head"><div><h2>Backup &amp; Restore JSON</h2></div></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-ghost" onclick="exportJson()">Export Backup JSON</button>
+            <label class="btn-ghost" style="cursor:pointer;">Import Backup JSON<input type="file" accept=".json" style="display:none" onchange="importJson(event)" /></label>
+          </div>
+        </div>
+        <div class="card grid">
+          <div class="card-head"><div><h2>Cloudflare D1 Schema (SQL)</h2></div><button class="btn-ghost" onclick="navigator.clipboard.writeText(D1_SQL);toast('SQL copied!')">Copy SQL</button></div>
+          <textarea class="inp" rows="5" readonly style="font-family:monospace;font-size:11.5px;">${D1_SQL}</textarea>
+        </div>
+      </div>`;
   }
 }
 
@@ -362,18 +795,40 @@ function saveProfile(){
   state.profile.bio = document.getElementById('pf-bio').value.trim();
   persist('Profile saved');
 }
-function saveSections(){
-  Object.keys(state.chapters).forEach(k => {
-    state.chapters[k] = {
-      title: document.getElementById('ch-t-'+k).value,
-      sub: document.getElementById('ch-s-'+k).value,
-      desc: document.getElementById('ch-d-'+k).value,
-      cta: document.getElementById('ch-c-'+k).value,
-      listTitle: document.getElementById('ch-lt-'+k).value,
-      list: document.getElementById('ch-l-'+k).value.split('\n').map(x=>x.trim()).filter(Boolean)
-    };
-  });
-  persist('Sections saved');
+function saveCurrentSection(k){
+  state.chapters[k] = {
+    title: document.getElementById('ch-t').value,
+    sub: document.getElementById('ch-s').value,
+    desc: document.getElementById('ch-d').value,
+    cta: document.getElementById('ch-c').value,
+    listTitle: document.getElementById('ch-lt').value,
+    list: document.getElementById('ch-l').value.split('\n').map(x=>x.trim()).filter(Boolean)
+  };
+  persist(getSecLabel(k) + ' saved');
+}
+function createSection(){
+  const rawKey = (document.getElementById('ns-key').value || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');
+  if (!rawKey) return toast('Enter a section ID (e.g. testimonials)');
+  if (state.chapters[rawKey]) return toast('That section ID already exists');
+  state.chapters[rawKey] = {
+    title: document.getElementById('ns-title').value.trim() || rawKey,
+    sub: document.getElementById('ns-sub').value.trim(),
+    desc: document.getElementById('ns-desc').value.trim(),
+    cta: document.getElementById('ns-cta').value.trim(),
+    listTitle: document.getElementById('ns-lt').value.trim(),
+    list: document.getElementById('ns-list').value.split('\n').map(x=>x.trim()).filter(Boolean)
+  };
+  addingSection = false;
+  activeSectionKey = rawKey;
+  persist('New section added');
+  renderSidebar(); renderTab();
+}
+function deleteSection(k){
+  if (CORE_SECTION_KEYS.includes(k)) return;
+  delete state.chapters[k];
+  activeSectionKey = sectionKeys()[0] || 'intro';
+  persist('Section deleted');
+  renderSidebar(); renderTab();
 }
 function addProject(){
   const title = document.getElementById('wk-title').value.trim();
@@ -387,9 +842,9 @@ function addProject(){
     imageUrl: document.getElementById('wk-img').value.trim(),
     description: document.getElementById('wk-desc').value.trim()
   });
-  persist('Project added'); renderTabs(); renderTab();
+  persist('Project added'); renderSidebar(); renderTab();
 }
-function delProject(i){ state.projects.splice(i,1); persist('Project deleted'); renderTabs(); renderTab(); }
+function delProject(i){ state.projects.splice(i,1); persist('Project deleted'); renderSidebar(); renderTab(); }
 function saveContacts(){
   ['email','phone','whatsapp','github','linkedin','instagram'].forEach(k => {
     state.contacts[k] = document.getElementById('ct-'+k).value.trim();
@@ -401,14 +856,14 @@ function cycleOrder(i){
   o.status = seq[(seq.indexOf(o.status||'New')+1)%seq.length];
   localStorage.setItem(STORE_KEY, JSON.stringify(state));
   fetch('/api/orders', { method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id:o.id, status:o.status }) }).catch(()=>{});
-  renderTab(); toast('Order marked ' + o.status);
+  renderSidebar(); renderTab(); toast('Order marked ' + o.status);
 }
 function delOrder(i){
   const o=state.orders[i]; if(!o) return;
   state.orders.splice(i,1);
   localStorage.setItem(STORE_KEY, JSON.stringify(state));
   fetch('/api/orders?id=' + encodeURIComponent(o.id), { method:'DELETE' }).catch(()=>{});
-  renderTabs(); renderTab(); toast('Order deleted');
+  renderSidebar(); renderTab(); toast('Order deleted');
 }
 async function changePw(){
   const np = document.getElementById('sec-pw').value;
@@ -425,12 +880,9 @@ function exportJson(){
 function importJson(e){
   const f=e.target.files?.[0]; if(!f) return;
   const r=new FileReader();
-  r.onload=()=>{ try{ state=JSON.parse(r.result); persist('Backup restored'); renderTabs(); renderTab(); } catch { toast('Invalid JSON'); } };
+  r.onload=()=>{ try{ state=JSON.parse(r.result); persist('Backup restored'); renderSidebar(); renderTab(); } catch { toast('Invalid JSON'); } };
   r.readAsText(f);
 }
-
-loadLocal();
-if (sessionStorage.getItem(SESSION_KEY) === '1') showAdmin();
 function handleDealPhotoUpload(inp){
   const f = inp.files && inp.files[0]; if (!f) return;
   const r = new FileReader();
@@ -478,12 +930,16 @@ function saveDealTab(){
     imageUrl: document.getElementById('dl-img').value.trim()
   };
   persist(state.deal.enabled ? 'Live Deal published!' : 'Live Deal saved (OFF)');
+  renderSidebar();
 }
 function disableDeal(){
   state.deal = { ...ensureDeal(), enabled: false };
   persist('Live Deal turned off');
-  renderTab();
+  renderSidebar(); renderTab();
 }
+
+loadLocal();
+if (sessionStorage.getItem(SESSION_KEY) === '1') showAdmin();
 </script>
 </body>
 </html>
