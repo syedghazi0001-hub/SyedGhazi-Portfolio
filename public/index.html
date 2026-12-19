@@ -1116,6 +1116,145 @@ function makeDashTex(){ const c=document.createElement('canvas'); c.width=640; c
 function makeKioskTex(n){ const c=document.createElement('canvas'); c.width=480; c.height=540; const ctx=c.getContext('2d'); ctx.fillStyle='#0d0d0f'; ctx.fillRect(0,0,480,540); ctx.fillStyle='#f2f2ef'; ctx.fillRect(0,0,480,68); ctx.fillStyle='#0b0b0c'; ctx.font='600 22px "IBM Plex Mono", monospace'; ctx.textAlign='center'; ctx.fillText('QUEUE TERMINAL',240,42); ctx.fillStyle='#8c8c92'; ctx.font='500 20px "IBM Plex Mono", monospace'; ctx.fillText('NOW SERVING',240,148); ctx.fillStyle='#f2f2ef'; ctx.font='700 120px "Space Grotesk", sans-serif'; ctx.fillText(`A-${n}`,240,268); roundRectPath(ctx,48,326,384,76,12); ctx.fillStyle='#ff551a'; ctx.fill(); ctx.fillStyle='#fff'; ctx.font='700 28px "Space Grotesk", sans-serif'; ctx.fillText('COUNTER 02',240,374); ctx.fillStyle='#9a9aa0'; ctx.font='500 20px "IBM Plex Mono", monospace'; ctx.fillText(`NEXT: A-${n+1} · A-${n+2}`,240,468); addNoiseToCtx(ctx,480,540,10); const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t; }
 
 function clearGroup(g){ while(g.children.length) g.remove(g.children[0]); }
+
+function makePortfolioTex(){
+  const c=document.createElement('canvas'); c.width=1024; c.height=640; const ctx=c.getContext('2d');
+  ctx.fillStyle='#0b0b0d'; ctx.fillRect(0,0,1024,640);
+  // Subtle framed browser borders
+  ctx.strokeStyle='rgba(255,255,255,0.22)'; ctx.lineWidth=4; ctx.strokeRect(26,26,972,588);
+  ctx.strokeStyle='rgba(255,255,255,0.12)'; ctx.lineWidth=2; ctx.strokeRect(52,96,920,492);
+  // Top browser chrome dots & URL bar
+  ctx.fillStyle='#ff551a'; ctx.beginPath(); ctx.arc(62,62,9,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#555'; ctx.beginPath(); ctx.arc(92,62,9,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(122,62,9,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#16161a'; ctx.fillRect(160,46,520,32);
+  ctx.fillStyle='#9a9aa0'; ctx.font='600 17px monospace'; ctx.fillText('https://yourbrand.com  ·  LIVE',180,68);
+  // Bold WEBSITES & PORTFOLIOS headline
+  ctx.fillStyle='#f3f3ef'; ctx.font='800 58px sans-serif'; ctx.fillText('WEBSITES &',88,200);
+  ctx.fillText('PORTFOLIOS',88,266);
+  ctx.fillStyle='#ff551a'; ctx.fillRect(88,292,180,10);
+  ctx.fillStyle='#a1a1aa'; ctx.font='500 22px sans-serif'; ctx.fillText('Custom Design  ·  Fast Speed  ·  Mobile Ready',88,340);
+  // CTA bar
+  ctx.fillStyle='#f3f3ef'; ctx.fillRect(88,376,220,54);
+  ctx.fillStyle='#050506'; ctx.font='700 22px sans-serif'; ctx.fillText('VISIT SITE ↗',124,411);
+  // Right nested wireframe preview cards
+  ctx.strokeStyle='rgba(255,255,255,0.34)'; ctx.lineWidth=3;
+  ctx.strokeRect(580,138,350,190); ctx.strokeRect(580,350,165,200); ctx.strokeRect(765,350,165,200);
+  ctx.fillStyle='#18181c'; ctx.fillRect(584,142,342,182);
+  ctx.fillStyle='#ff551a'; ctx.fillRect(610,174,90,14);
+  ctx.fillStyle='#3f3f46'; ctx.fillRect(610,206,240,14); ctx.fillRect(610,232,190,14); ctx.fillRect(610,258,215,14);
+  ctx.fillStyle='#f3f3ef'; ctx.font='700 18px monospace'; ctx.fillText('01 HERO',606,455); ctx.fillText('02 WORK',791,455);
+  const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+}
+
+function makeDashboardTex(){
+  const c=document.createElement('canvas'); c.width=1024; c.height=640; const ctx=c.getContext('2d');
+  ctx.fillStyle='#09090b'; ctx.fillRect(0,0,1024,640);
+  ctx.strokeStyle='rgba(255,255,255,0.22)'; ctx.lineWidth=4; ctx.strokeRect(20,20,984,600);
+  // Sidebar
+  ctx.fillStyle='#111114'; ctx.fillRect(22,22,210,596);
+  ctx.fillStyle='#ff551a'; ctx.fillRect(44,54,18,18);
+  ctx.fillStyle='#f3f3ef'; ctx.font='800 22px sans-serif'; ctx.fillText('STUDIO OS',74,71);
+  ['Overview','Clients','Orders','REST API','Database','Settings'].forEach((item,i)=>{
+    if(i===0){ ctx.fillStyle='rgba(255,85,26,0.18)'; ctx.fillRect(36,110+i*54,180,40); ctx.fillStyle='#ff551a'; }
+    else ctx.fillStyle='#9a9aa0';
+    ctx.font='600 20px sans-serif'; ctx.fillText(item,54,137+i*54);
+  });
+  // Top header
+  ctx.fillStyle='#f3f3ef'; ctx.font='800 34px sans-serif'; ctx.fillText('SOFTWARE & API DASHBOARD',268,78);
+  ctx.fillStyle='#10b981'; ctx.font='700 18px monospace'; ctx.fillText('● API 200 OK',830,74);
+  // 3 KPI tiles
+  [['ACTIVE APIS','14'],['RESPONSE','18ms'],['UPTIME','99.9%']].forEach(([lbl,val],i)=>{
+    const x=268+i*240;
+    ctx.fillStyle='#121216'; ctx.fillRect(x,112,218,110);
+    ctx.strokeStyle=i===0?'#ff551a':'rgba(255,255,255,0.16)'; ctx.lineWidth=2; ctx.strokeRect(x,112,218,110);
+    ctx.fillStyle='#8a8a92'; ctx.font='600 16px monospace'; ctx.fillText(lbl,x+20,146);
+    ctx.fillStyle='#f3f3ef'; ctx.font='800 40px sans-serif'; ctx.fillText(val,x+20,198);
+  });
+  // Analytics bar chart panel
+  ctx.fillStyle='#121216'; ctx.fillRect(268,250,698,332);
+  ctx.strokeStyle='rgba(255,255,255,0.16)'; ctx.lineWidth=2; ctx.strokeRect(268,250,698,332);
+  ctx.fillStyle='#a1a1aa'; ctx.font='600 18px monospace'; ctx.fillText('LIVE SYSTEM THROUGHPUT',296,288);
+  const bars=[110,165,130,210,180,248,195,235,260];
+  bars.forEach((bh,i)=>{
+    ctx.fillStyle=(i===bars.length-1)?'#ff551a':'#e4e4e7';
+    ctx.fillRect(306+i*69,544-bh,42,bh);
+  });
+  const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+}
+
+function makeCodeTabletTex(){
+  const c=document.createElement('canvas'); c.width=512; c.height=640; const ctx=c.getContext('2d');
+  ctx.fillStyle='#0a0a0d'; ctx.fillRect(0,0,512,640);
+  ctx.strokeStyle='rgba(255,255,255,0.22)'; ctx.lineWidth=4; ctx.strokeRect(18,18,476,604);
+  ctx.fillStyle='#ff551a'; ctx.font='700 26px monospace'; ctx.fillText('{ EDGE API }',46,78);
+  const lines=['GET  /api/site','POST /api/orders','PATCH /api/status','','async function run() {','  const db = env.DB;','  return json({ ok: true });','}','','STATUS: READY'];
+  lines.forEach((ln,i)=>{
+    ctx.fillStyle = ln.startsWith('GET')||ln.startsWith('POST')||ln.startsWith('PATCH') ? '#34d399' : (ln.includes('READY') ? '#ff551a' : '#d4d4d8');
+    ctx.font='600 22px monospace'; ctx.fillText(ln,46,146+i*46);
+  });
+  const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+}
+
+function makeAndroidTex(){
+  const c=document.createElement('canvas'); c.width=512; c.height=920; const ctx=c.getContext('2d');
+  ctx.fillStyle='#08090b'; ctx.fillRect(0,0,512,920);
+  ctx.strokeStyle='rgba(255,255,255,0.22)'; ctx.lineWidth=6; ctx.strokeRect(20,20,472,880);
+  // Status bar
+  ctx.fillStyle='#a1a1aa'; ctx.font='700 24px sans-serif'; ctx.fillText('12:00',46,70);
+  ctx.fillStyle='#10b981'; ctx.fillText('5G ●',386,70);
+  // Stylized Android head silhouette
+  ctx.fillStyle='#f3f3ef';
+  ctx.beginPath(); ctx.arc(256,300,82,Math.PI,0,false); ctx.fill();
+  ctx.lineWidth=10; ctx.strokeStyle='#f3f3ef';
+  ctx.beginPath(); ctx.moveTo(212,232); ctx.lineTo(186,184); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(300,232); ctx.lineTo(326,184); ctx.stroke();
+  ctx.fillStyle='#08090b';
+  ctx.beginPath(); ctx.arc(224,268,10,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(288,268,10,0,Math.PI*2); ctx.fill();
+  // Bold ANDROID text!
+  ctx.fillStyle='#f3f3ef'; ctx.font='800 72px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('ANDROID',256,418);
+  ctx.fillStyle='#ff551a'; ctx.font='700 28px monospace';
+  ctx.fillText('APK  ·  AAB  BUILD',256,472);
+  // Progress bar & build badge
+  ctx.fillStyle='#1b1b20'; ctx.fillRect(66,536,380,26);
+  ctx.fillStyle='#ff551a'; ctx.fillRect(66,536,330,26);
+  ctx.fillStyle='#10b981'; ctx.font='700 24px monospace';
+  ctx.fillText('CI/CD PIPELINE READY',256,612);
+  // Feature pills
+  ['Release APK','Play Store AAB','Clean UI'].forEach((lbl,i)=>{
+    ctx.strokeStyle='rgba(255,255,255,0.28)'; ctx.lineWidth=3;
+    ctx.strokeRect(86,658+i*62,340,46);
+    ctx.fillStyle='#e4e4e7'; ctx.font='600 24px sans-serif'; ctx.fillText(lbl,256,689+i*62);
+  });
+  ctx.textAlign='left';
+  const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+}
+
+function makeSetupTex(){
+  const c=document.createElement('canvas'); c.width=1024; c.height=640; const ctx=c.getContext('2d');
+  ctx.fillStyle='#090a0b'; ctx.fillRect(0,0,1024,640);
+  ctx.strokeStyle='rgba(255,255,255,0.24)'; ctx.lineWidth=4; ctx.strokeRect(24,24,976,592);
+  ctx.fillStyle='#ff551a'; ctx.font='700 24px monospace'; ctx.fillText('PRODUCTION LAUNCH',64,86);
+  ctx.fillStyle='#f3f3ef'; ctx.font='800 54px sans-serif'; ctx.fillText('COMPLETE SETUP',64,152);
+  const rows=[
+    ['✓  FREE COMPLETE SETUP',   'DONE'],
+    ['✓  FREE ON-PAGE SEO',      'INDEXED'],
+    ['✓  DOMAIN & SSL SECURITY', 'HTTPS'],
+    ['✓  DATABASE MANAGEMENT',   'D1 SQL'],
+    ['✓  ADMIN PANEL HANDOVER',  'READY']
+  ];
+  rows.forEach(([txt,tag],i)=>{
+    const y=210+i*72;
+    ctx.fillStyle='#131317'; ctx.fillRect(64,y,896,56);
+    ctx.strokeStyle=i===0||i===1?'#ff551a':'rgba(255,255,255,0.16)'; ctx.lineWidth=2; ctx.strokeRect(64,y,896,56);
+    ctx.fillStyle='#f3f3ef'; ctx.font='700 25px sans-serif'; ctx.fillText(txt,92,y+37);
+    ctx.fillStyle=i===0||i===1?'#ff551a':'#10b981'; ctx.font='700 20px monospace'; ctx.textAlign='right'; ctx.fillText(tag,932,y+35); ctx.textAlign='left';
+  });
+  const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+}
+
 function buildChapterScene(idx){
   clearGroup(heroGroup); clearGroup(chipsGroup);
   draggables=[]; updaters=[]; floaters=[]; basePositions.clear(); activeBustPhysics=null;
@@ -1131,7 +1270,7 @@ function buildChapterScene(idx){
   } else if(ch.id==='services' && (!activeSvcObj || activeSvcObj.model==='ws')){
     const ws=new THREE.Group(); ws.position.set(0,0.04,-0.35);
     ws.add(thickSlab(2.35,0.16,1.42,0.14,mDark).translateY(0.08)); ws.add(new THREE.Mesh(new THREE.BoxGeometry(0.52,1.12,0.26),mMid).translateY(0.62).translateZ(-0.2));
-    ws.add(thickSlab(4.15,2.65,0.38,0.16,mDark).translateY(2.05)); ws.add(new THREE.Mesh(new THREE.PlaneGeometry(3.82,2.34),new THREE.MeshBasicMaterial({map:makeWebTex()})).translateY(2.05).translateZ(0.232));
+    ws.add(thickSlab(4.15,2.65,0.38,0.16,mDark).translateY(2.05)); ws.add(new THREE.Mesh(new THREE.PlaneGeometry(3.82,2.34),new THREE.MeshBasicMaterial({map:(activeSvcObj && activeSvcObj.key==='web') ? makePortfolioTex() : makeWebTex()})).translateY(2.05).translateZ(0.232));
     ws.add(thickSlab(1.8,0.75,0.12,0.08,mMid).translateY(2.05).translateZ(-0.24)); for(let v=0;v<5;v++) ws.add(new THREE.Mesh(new THREE.BoxGeometry(2.6,0.06,0.05),mMid).translateY(2.62+v*0.11).translateZ(-0.22));
     ws.add(new THREE.Mesh(new THREE.CylinderGeometry(0.10,0.10,0.10,16),mOrange).rotateX(Math.PI/2).translateY(1.25).translateZ(-0.24));
     const as=new THREE.Shape(); as.moveTo(0,0); as.lineTo(0.46,-1.1); as.lineTo(0.22,-0.9); as.lineTo(0.35,-1.32); as.lineTo(0.16,-1.38); as.lineTo(0.03,-0.95); as.lineTo(-0.22,-1.1); as.closePath();
@@ -1167,7 +1306,7 @@ function buildChapterScene(idx){
     // Thick sleek phone chassis
     apk.add(thickSlab(1.85, 3.25, 0.26, 0.18, mDark).translateY(1.85));
     // Front screen plate
-    apk.add(new THREE.Mesh(new THREE.PlaneGeometry(1.56, 2.86), new THREE.MeshBasicMaterial({ map: makeWebTex() })).translateY(1.85).translateZ(0.165));
+    apk.add(new THREE.Mesh(new THREE.PlaneGeometry(1.56, 2.86), new THREE.MeshBasicMaterial({ map: makeAndroidTex() })).translateY(1.85).translateZ(0.165));
     // Camera notch pill
     apk.add(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.09, 0.06), mOrange).translateY(3.10).translateZ(0.175));
     // Rear triple-camera bump + vertical accent stripe
@@ -1246,18 +1385,22 @@ function buildChapterScene(idx){
       registerDraggable(m,{float:true,amp:0.12,speed:1.2});
     });
   } else if(ch.id==='hosting'){
-    // UNIQUE 3D MONOLITH: Global Launch & SEO Signal Tower with Orbital Rings
-    const hs = new THREE.Group(); hs.position.set(0, 0.04, -0.2);
-    hs.add(thickSlab(3.0, 0.22, 2.2, 0.14, mMid).translateY(0.11));
-    hs.add(new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.95, 2.2, 8), mDark).translateY(1.32));
-    hs.add(new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.28, 0.95, 16), mMid).translateY(2.85));
-    hs.add(new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 24), mOrange).translateY(3.45));
-    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.045, 12, 48), mDark);
-    ring1.position.set(0, 1.9, 0); ring1.rotation.set(Math.PI/2.4, 0.35, 0); hs.add(ring1);
-    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.04, 12, 48), mOrange);
-    ring2.position.set(0, 2.15, 0); ring2.rotation.set(Math.PI/3.1, -0.5, 0); hs.add(ring2);
-    heroGroup.add(hs); registerDraggable(hs, { float:true, amp:0.09, speed:1.1 });
-    [{t:'Free Setup',x:-2.7,y:2.65,rz:0.06,acc:true},{t:'Free SEO',x:2.7,y:2.6,rz:-0.06,acc:false}].forEach(c=>{
+    // UPGRADED 3D MONOLITH: Complete Setup & Free SEO Launch Console + Domain Tower
+    const hs = new THREE.Group(); hs.position.set(0, 0.04, -0.22);
+    // Heavy base platform
+    hs.add(thickSlab(4.8, 0.24, 1.9, 0.16, mMid).translateY(0.12));
+    // Left-center Launch Checklist Console Screen
+    hs.add(thickSlab(3.35, 2.25, 0.34, 0.14, mDark).translateX(-0.52).translateY(1.62));
+    hs.add(new THREE.Mesh(new THREE.PlaneGeometry(3.04, 1.92), new THREE.MeshBasicMaterial({ map: makeSetupTex() })).translateX(-0.52).translateY(1.62).translateZ(0.205));
+    // Rear cooling fins on console
+    for(let fv=0; fv<4; fv++) hs.add(new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.06, 0.06), mMid).translateX(-0.52).translateY(2.25-fv*0.26).translateZ(-0.20));
+    hs.add(new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.82, 0.26), mMid).translateX(-0.52).translateY(0.54).translateZ(-0.08));
+    // Right upright SEO / Domain / SSL vertical status tower
+    hs.add(thickSlab(0.92, 2.85, 0.82, 0.12, mDark).translateX(1.75).translateY(1.65));
+    for(let li=0; li<4; li++) hs.add(new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.09, 0.06), li===3?mOrange:mMid).translateX(1.75).translateY(0.95+li*0.52).translateZ(0.44));
+    hs.add(new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 20), mOrange).translateX(1.75).translateY(3.26));
+    heroGroup.add(hs); registerDraggable(hs, { float:true, amp:0.08, speed:1.1 });
+    [{t:'Free Setup',x:-2.75,y:2.85,rz:0.06,acc:true},{t:'Free SEO',x:2.75,y:2.95,rz:-0.06,acc:false}].forEach(c=>{
       const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m);
       registerDraggable(m,{float:true,amp:0.12,speed:1.25});
     });
@@ -1278,31 +1421,28 @@ function buildChapterScene(idx){
       registerDraggable(m,{float:true,amp:0.12,speed:1.2});
     });
   } else if(ch.id==='services' && activeSvcObj && activeSvcObj.model==='sw'){
-    const rack=new THREE.Group(); rack.position.set(0,0.04,-0.35);
-    rack.add(thickSlab(4.0,0.22,1.92,0.16,mMid).translateY(0.11));
-    [-1.24,0,1.24].forEach((tx,i)=>{
-      const h=i===1?2.95:(i===0?2.35:2.55); rack.add(thickSlab(1.06,h,1.42,0.12,mDark).translateX(tx).translateY(h/2+0.20));
-      for(let v=0;v<6;v++) rack.add(new THREE.Mesh(new THREE.BoxGeometry(0.78,0.10,0.08),(i===1&&v===4)?mOrange:mMid).translateX(tx).translateY(0.55+v*0.36).translateZ(0.74));
-      for(let f=0;f<2;f++){ const fan=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.05,10,24),mMid); fan.position.set(tx,1.05+f*0.95,-0.75); rack.add(fan); }
+    // UPGRADED 3D MONOLITH: Custom Software & Edge API Dashboard Workstation (NO server rack!)
+    const sw = new THREE.Group(); sw.position.set(0, 0.04, -0.22);
+    // Desk platform
+    sw.add(thickSlab(4.9, 0.22, 1.9, 0.16, mMid).translateY(0.11));
+    // Primary wide software dashboard monitor
+    sw.add(thickSlab(3.45, 2.28, 0.34, 0.14, mDark).translateX(-0.55).translateY(1.66));
+    sw.add(new THREE.Mesh(new THREE.PlaneGeometry(3.16, 1.98), new THREE.MeshBasicMaterial({ map: makeDashboardTex() })).translateX(-0.55).translateY(1.66).translateZ(0.205));
+    sw.add(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.78, 0.24), mMid).translateX(-0.55).translateY(0.54).translateZ(-0.12));
+    // Rear dashboard chassis vent bars
+    for(let rv=0; rv<4; rv++) sw.add(new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.06, 0.06), mMid).translateX(-0.55).translateY(2.25-rv*0.26).translateZ(-0.20));
+    // Angled side API code tablet
+    const tab = new THREE.Group(); tab.position.set(1.78, 1.38, 0.28); tab.rotation.y = -0.32;
+    tab.add(thickSlab(1.22, 1.56, 0.18, 0.10, mDark));
+    tab.add(new THREE.Mesh(new THREE.PlaneGeometry(1.04, 1.34), new THREE.MeshBasicMaterial({ map: makeCodeTabletTex() })).translateZ(0.115));
+    tab.add(new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.05, 0.05), mOrange).translateY(-0.62).translateZ(0.12));
+    sw.add(tab);
+    heroGroup.add(sw); registerDraggable(sw, { float:true, amp:0.08, speed:1.1 });
+    [{t:'Dashboard',x:-2.75,y:2.85,rz:0.05,acc:false},{t:'Edge API',x:2.75,y:2.65,rz:-0.06,acc:true}].forEach(c=>{
+      const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m);
+      registerDraggable(m,{float:true,amp:0.12,speed:1.25});
     });
-    const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-1.24,2.55,0.22),new THREE.Vector3(-0.62,3.22,0.42),new THREE.Vector3(0,3.18,0.22),new THREE.Vector3(0.62,3.24,0.42),new THREE.Vector3(1.24,2.75,0.22)]);
-    rack.add(new THREE.Mesh(new THREE.TubeGeometry(curve,40,0.075,12,false),mOrange));
-    const bCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-1.24,1.5,-0.78),new THREE.Vector3(0,1.8,-0.98),new THREE.Vector3(1.24,1.5,-0.78)]);
-    rack.add(new THREE.Mesh(new THREE.TubeGeometry(bCurve,28,0.055,10,false),mOrange));
-    heroGroup.add(rack); registerDraggable(rack,{float:true,amp:0.07,speed:0.9});
-    [{t:'REST API',x:-2.75,y:2.85,rz:0.05,acc:false},{t:'D1 SQL',x:2.75,y:2.75,rz:-0.05,acc:false},{t:'Order Live',x:2.65,y:1.65,rz:0.04,acc:true,act:'order:Custom Software'}].forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12}); });
   }
-}
-
-function applyChapterThemeAndScene(idx){
-  const ch=CHAPTERS[idx], isLight=ch.theme==='light';
-  document.body.classList.toggle('light', isLight);
-  roomLineMat.color.setHex(isLight?0x0b0b0c:0xffffff); roomLineMat.opacity=isLight?0.10:0.11;
-  ambDustMat.color.setHex(isLight?0x0b0b0c:0xffffff); ambDustMat.opacity=isLight?0.18:0.25;
-  discMat.map=isLight?lightPodTex:darkPodTex; discMat.needsUpdate=true;
-  rimMat.color.setHex(isLight?0x0b0b0c:0xffffff); rimMat.opacity=isLight?0.14:0.15;
-  turntable.rotation.set(0,0,0); velX=0; velY=0;
-  buildChapterScene(idx);
 }
 
 const raycaster=new THREE.Raycaster(), pointerNDC=new THREE.Vector2(99,99), dragPlane=new THREE.Plane(), dragOffset=new THREE.Vector3(), hitPt=new THREE.Vector3(), bustHitLocal=new THREE.Vector3(99,99,99), bustPlane=new THREE.Plane(new THREE.Vector3(0,0,1),0);
