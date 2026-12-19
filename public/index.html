@@ -7,7 +7,8 @@
 <meta name="description" content="Official 3D portfolio of Syed Muhammad Ghazi (Syed Ghazi / Muhammad Ghazi) — Web Developer &amp; Software Developer in Pakistan building custom websites, e-commerce stores, CRM &amp; attendance systems, token queues, edge APIs, and Android APK/AAB apps." />
 <meta name="keywords" content="Syed Muhammad Ghazi, Syed Ghazi, Muhammad Ghazi, Syed M. Ghazi, Ghazi Web Developer, Syed Ghazi Web Developer, Syed Muhammad Ghazi Web Developer, Muhammad Ghazi Web Developer, Web Developer Pakistan, Software Developer Pakistan, Full Stack Developer Pakistan, E-Commerce Website Developer, CRM Software, Attendance Management System, Token Queue Software, Android APK AAB Developer, Next.js, Cloudflare D1" />
 <meta name="author" content="Syed Muhammad Ghazi" />
-<meta name="robots" content="index, follow" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="thumbnail" content="https://syedghazideveloper.pages.dev/og-image.png" />
 <meta name="theme-color" content="#050506" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -16,13 +17,18 @@
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="canonical" href="https://syedghazideveloper.pages.dev/" />
 
-<!-- Favicons -->
+<!-- Favicons (Google Search optimized: 48x48, 96x96, 192x192 & root .ico) -->
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
 <!-- Open Graph / WhatsApp / LinkedIn / Facebook -->
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Syed Ghazi Web Developer" />
 <meta property="og:url" content="https://syedghazideveloper.pages.dev/" />
 <meta property="og:title" content="Syed Muhammad Ghazi — Web Developer &amp; Software Developer" />
 <meta property="og:description" content="Custom websites, e-commerce platforms, attendance &amp; client CRM systems, token queues, and edge software." />
@@ -36,20 +42,55 @@
 <meta name="twitter:description" content="Custom websites, e-commerce platforms, CRM systems, token queues, and software built for speed." />
 <meta name="twitter:image" content="https://syedghazideveloper.pages.dev/og-image.png" />
 
-<!-- Structured Data (JSON-LD) -->
+<!-- Structured Data (JSON-LD: WebSite Site Name + WebPage Thumbnail + Person) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Syed Muhammad Ghazi",
-  "alternateName": ["Syed Ghazi", "Muhammad Ghazi", "Syed M. Ghazi", "Ghazi Web Developer", "Syed Ghazi Web Developer", "Syed Muhammad Ghazi Web Developer", "Muhammad Ghazi Web Developer"],
-  "url": "https://syedghazideveloper.pages.dev/",
-  "image": "https://syedghazideveloper.pages.dev/og-image.png",
-  "jobTitle": "Web Developer & Software Developer",
-  "nationality": { "@type": "Country", "name": "Pakistan" },
-  "areaServed": ["Pakistan", "Worldwide"],
-  "description": "Syed Muhammad Ghazi (Syed Ghazi / Muhammad Ghazi) — Web Developer and Software Developer from Pakistan building custom websites, e-commerce platforms, CRM & management systems, booking & queue portals, edge APIs, and Android APK/AAB builds.",
-  "knowsAbout": ["Web Development", "Software Development", "E-Commerce Websites", "CRM Systems", "Attendance Systems", "Token Queue Systems", "Next.js", "TypeScript", "Cloudflare D1 SQL", "REST APIs", "Android APK & AAB Builds", "Technical SEO"]
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://syedghazideveloper.pages.dev/#website",
+      "url": "https://syedghazideveloper.pages.dev/",
+      "name": "Syed Ghazi Web Developer",
+      "alternateName": ["Syed Muhammad Ghazi", "Syed Ghazi", "Muhammad Ghazi"],
+      "description": "Official portfolio of Syed Muhammad Ghazi (Syed Ghazi) — Web Developer & Software Developer in Pakistan.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://syedghazideveloper.pages.dev/#person" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://syedghazideveloper.pages.dev/#webpage",
+      "url": "https://syedghazideveloper.pages.dev/",
+      "name": "Syed Muhammad Ghazi (Syed Ghazi) — Web Developer & Software Developer Pakistan",
+      "isPartOf": { "@id": "https://syedghazideveloper.pages.dev/#website" },
+      "about": { "@id": "https://syedghazideveloper.pages.dev/#person" },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://syedghazideveloper.pages.dev/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "thumbnailUrl": "https://syedghazideveloper.pages.dev/og-image.png"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://syedghazideveloper.pages.dev/#person",
+      "name": "Syed Muhammad Ghazi",
+      "alternateName": ["Syed Ghazi", "Muhammad Ghazi", "Syed M. Ghazi", "Ghazi Web Developer", "Syed Ghazi Web Developer", "Syed Muhammad Ghazi Web Developer", "Muhammad Ghazi Web Developer"],
+      "url": "https://syedghazideveloper.pages.dev/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://syedghazideveloper.pages.dev/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "jobTitle": "Web Developer & Software Developer",
+      "nationality": { "@type": "Country", "name": "Pakistan" },
+      "areaServed": ["Pakistan", "Worldwide"],
+      "description": "Syed Muhammad Ghazi (Syed Ghazi / Muhammad Ghazi) — Web Developer and Software Developer from Pakistan building custom websites, e-commerce platforms, CRM & management systems, booking & queue portals, edge APIs, and Android APK/AAB builds.",
+      "knowsAbout": ["Web Development", "Software Development", "E-Commerce Websites", "CRM Systems", "Attendance Systems", "Token Queue Systems", "Next.js", "TypeScript", "Cloudflare D1 SQL", "REST APIs", "Android APK & AAB Builds", "Technical SEO"]
+    }
+  ]
 }
 </script>
 
@@ -68,7 +109,7 @@
     --orange: #ff551a;
   }
   body.light {
-    --bg: #f1f1ef;
+    --bg: #fafafa;
     --fg: #0b0b0c;
     --muted: rgba(11, 11, 12, 0.58);
     --line: rgba(11, 11, 12, 0.14);
@@ -84,7 +125,7 @@
     transition: background 0.14s linear, color 0.14s linear;
   }
   #film-grain { position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: 0.085; mix-blend-mode: overlay; }
-  body.light #film-grain { opacity: 0.07; mix-blend-mode: multiply; }
+  body.light #film-grain { display: none !important; opacity: 0 !important; }
   #scene-wrap { position: fixed; inset: 0; z-index: 1; touch-action: none; cursor: grab; }
   #scene-wrap.hover-obj { cursor: move; }
   #scene-wrap.dragging { cursor: grabbing; }
@@ -582,9 +623,19 @@
     background: rgba(0,0,0,0.65); color: #fff;
     border: 1px solid rgba(255,255,255,0.22); cursor: pointer; font-size: 14px;
   }
+
+  /* Full-Screen Pure B&W SYED GHAZI Sand-Dissolve Intro Splash */
+  #sand-intro {
+    position: fixed; inset: 0; z-index: 250;
+    background: #050506; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: opacity 0.45s ease;
+  }
+  #sand-intro.done { opacity: 0; pointer-events: none; }
+  #sand-canvas { width: 100vw; height: 100vh; display: block; }
 </style>
 </head>
 <body>
+<div id="sand-intro" onclick="finishSandIntro()"><canvas id="sand-canvas"></canvas></div>
 <div class="pwa-bar" id="pwa-bar">
   <img src="/icon-192.png" alt="Syed Ghazi" />
   <span class="pwa-txt" id="pwa-txt">Install Syed Ghazi App</span>
@@ -975,7 +1026,7 @@ function animateServiceSwap(nextKey, dir = 1){
   if (CHAPTERS[currentIdx]?.id !== 'services') { activeServiceKey = nextKey; syncHud(); return; }
   if (dir === 0) dir = nxtIdx >= curIdx ? 1 : -1;
   isSvcAnimating = true;
-  const baseY = window.innerWidth < 920 ? -1.88 : -1.08;
+  const baseY = window.innerWidth < 920 ? -1.18 : -0.52;
   const exitY = baseY + (dir > 0 ? 11.5 : -10.5);
   const enterY = baseY + (dir > 0 ? -10.5 : 11.5);
   const startY = turntable.position.y;
@@ -1253,7 +1304,7 @@ resizeWipe();
 function goToChapter(tIdx){
   if(isWiping||tIdx<0||tIdx>=CHAPTERS.length||tIdx===currentIdx) return;
   closeMobilePanel();
-  isWiping=true; const col=CHAPTERS[tIdx].theme==='light'?'#f1f1ef':'#050506';
+  isWiping=true; const col=CHAPTERS[tIdx].theme==='light'?'#fafafa':'#050506';
   const dpr=Math.min(window.devicePixelRatio||1,2), W=wipeCanvas.width, H=wipeCanvas.height, cell=Math.round(28*dpr);
   const cols=Math.ceil(W/cell)+1, rows=Math.ceil(H/cell)+1, maxD=Math.hypot(W*0.5,H*0.5), dur=480;
   let swapped=false; const t0=performance.now();
@@ -1277,7 +1328,7 @@ wrap.appendChild(renderer.domElement);
 
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(34, window.innerWidth/window.innerHeight, 0.1, 120);
-camera.position.set(0, 3.2, 13.6); camera.lookAt(0, 0.96, 0);
+camera.position.set(0, 2.85, 13.4); camera.lookAt(0, 1.32, 0);
 scene.add(new THREE.AmbientLight(0xffffff,0.80));
 const keyL=new THREE.DirectionalLight(0xffffff,1.15); keyL.position.set(6,12,10); scene.add(keyL);
 const rimL=new THREE.DirectionalLight(0xffffff,0.65); rimL.position.set(-7,5,-8); scene.add(rimL);
@@ -1299,7 +1350,7 @@ const ambDustGeo=new THREE.BufferGeometry(); ambDustGeo.setAttribute('position',
 const ambDustMat=new THREE.PointsMaterial({ color:0xffffff, size:0.055, transparent:true, opacity:0.25 });
 const ambDust=new THREE.Points(ambDustGeo, ambDustMat); scene.add(ambDust);
 
-const turntable=new THREE.Group(); turntable.position.set(0,-1.08,0); scene.add(turntable);
+const turntable=new THREE.Group(); turntable.position.set(0,-0.52,0); scene.add(turntable);
 const DISC_R=4.65;
 const podPts=[new THREE.Vector2(0,-0.36),new THREE.Vector2(DISC_R-0.12,-0.36),new THREE.Vector2(DISC_R,-0.22),new THREE.Vector2(DISC_R,-0.07),new THREE.Vector2(DISC_R-0.08,0),new THREE.Vector2(0,0)];
 const darkPodTex=createGrainMatTexture(0x131315,16), lightPodTex=createGrainMatTexture(0xdcdcd8,16);
@@ -1318,10 +1369,10 @@ function registerDraggable(obj, opts={}){
   basePositions.set(obj.uuid, obj.position.clone()); draggables.push(obj);
   if(opts.float) floaters.push({ obj, amp:opts.amp??0.09, speed:opts.speed??1.15, phase:opts.phase??floaters.length*1.3 });
 }
-const mDark=new THREE.MeshStandardMaterial({ map:createGrainMatTexture(0x1b1b1e,24), roughness:0.82, metalness:0.08 });
-const mMid=new THREE.MeshStandardMaterial({ map:createGrainMatTexture(0x525257,26), roughness:0.78, metalness:0.14 });
-const mLight=new THREE.MeshStandardMaterial({ map:createGrainMatTexture(0xe2e2de,22), roughness:0.84, metalness:0.04 });
-const mOrange=new THREE.MeshStandardMaterial({ map:createGrainMatTexture(0xff551a,20), roughness:0.65, metalness:0.05 });
+const mDark=new THREE.MeshStandardMaterial({ color:0x0c0c0e, roughness:0.55, metalness:0.14 });
+const mMid=new THREE.MeshStandardMaterial({ color:0x404044, roughness:0.50, metalness:0.18 });
+const mLight=new THREE.MeshStandardMaterial({ color:0xf5f5f5, roughness:0.42, metalness:0.05 });
+const mOrange=new THREE.MeshStandardMaterial({ color:0xff551a, roughness:0.45, metalness:0.08 });
 
 function makeRoundedShape(w,h,r){ const s=new THREE.Shape(),hw=w/2,hh=h/2,cr=Math.min(r,hw*0.8,hh*0.8); s.moveTo(-hw+cr,-hh); s.lineTo(hw-cr,-hh); s.quadraticCurveTo(hw,-hh,hw,-hh+cr); s.lineTo(hw,hh-cr); s.quadraticCurveTo(hw,hh,hw-cr,hh); s.lineTo(-hw+cr,hh); s.quadraticCurveTo(-hw,hh,-hw,hh-cr); s.lineTo(-hw,-hh+cr); s.quadraticCurveTo(-hw,-hh,-hw+cr,-hh); return s; }
 function thickSlab(w,h,d,r,mat){ const g=new THREE.ExtrudeGeometry(makeRoundedShape(w,h,r),{depth:d,bevelEnabled:true,bevelThickness:Math.min(0.04,d*0.3),bevelSize:Math.min(0.03,r*0.3),bevelSegments:3}); g.center(); return new THREE.Mesh(g,mat); }
@@ -1382,10 +1433,27 @@ function buildInteractive360Bust(){
     pushPt(wx*s, wy*s+YOFF + (((i%7)-3)*0.010), wz*(SC*1.14)-0.08, Math.min(1, br*0.94));
   }
 
+  // Extra micro-interpolated crisp likeness pass for razor-sharp photographic density
+  const extraN = baseN * 2;
+  const posAll = new Float32Array((n + extraN) * 3);
+  const colAll = new Float32Array((n + extraN) * 3);
+  posAll.set(pos); colAll.set(col);
+  let ek = n;
+  for(let i=0;i<baseN;i++){
+    const [ax,ay,az,ab] = BUST_360_PTS[i];
+    const [bx,by,bz,bb] = BUST_360_PTS[(i+1)%baseN];
+    const mx = Math.abs(ax-bx) < 0.14 && Math.abs(ay-by) < 0.14 ? (ax+bx)*0.5 : ax + 0.006;
+    const my = Math.abs(ax-bx) < 0.14 && Math.abs(ay-by) < 0.14 ? (ay+by)*0.5 : ay + 0.006;
+    const mz = (az+bz)*0.5, mb = Math.min(1, ((ab+bb)*0.5)*1.14);
+    posAll[ek*3]=mx*SC; posAll[ek*3+1]=my*SC+YOFF; posAll[ek*3+2]=mz*(SC*1.08)-0.10;
+    colAll[ek*3]=colAll[ek*3+1]=colAll[ek*3+2]=mb; ek++;
+    posAll[ek*3]=(ax+0.004)*SC; posAll[ek*3+1]=(ay-0.004)*SC+YOFF; posAll[ek*3+2]=az*(SC*1.08)-0.10;
+    colAll[ek*3]=colAll[ek*3+1]=colAll[ek*3+2]=Math.min(1, ab*1.10); ek++;
+  }
   const geo=new THREE.BufferGeometry();
-  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  geo.setAttribute('color',new THREE.BufferAttribute(col,3));
-  g.add(new THREE.Points(geo, new THREE.PointsMaterial({ size:0.056, map:getDotSprite(), alphaTest:0.20, vertexColors:true, transparent:true, opacity:0.98 })));
+  geo.setAttribute('position',new THREE.BufferAttribute(posAll,3));
+  geo.setAttribute('color',new THREE.BufferAttribute(colAll,3));
+  g.add(new THREE.Points(geo, new THREE.PointsMaterial({ size:0.036, map:getDotSprite(), alphaTest:0.18, vertexColors:true, transparent:true, opacity:0.99 })));
 
   // Solid sculpted matte dark core (larger, thicker head + neck + shoulders — zero transparency gaps!)
   const headCore=new THREE.Mesh(new THREE.SphereGeometry(0.76,32,32), new THREE.MeshBasicMaterial({ color:0x050506 }));
@@ -1563,6 +1631,87 @@ function makeSetupTex(){
   const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
 }
 
+function makeServicesHubTex(){
+  const c=document.createElement('canvas'); c.width=1024; c.height=640; const ctx=c.getContext('2d');
+  ctx.fillStyle='#09090b'; ctx.fillRect(0,0,1024,640);
+  ctx.strokeStyle='rgba(255,255,255,0.22)'; ctx.lineWidth=4; ctx.strokeRect(24,24,976,592);
+  ctx.fillStyle='#ff551a'; ctx.font='700 22px monospace'; ctx.fillText('FULL-STACK STUDIO',60,82);
+  ctx.fillStyle='#ffffff'; ctx.font='800 54px sans-serif'; ctx.fillText('ALL SERVICES',60,148);
+  const cards=[['01','WEBSITES & PORTFOLIOS'],['02','E-COMMERCE & ADMIN'],['03','CRM & ATTENDANCE'],['04','BOOKING & QUEUES'],['05','SOFTWARE & APIS'],['06','ANDROID APK / AAB']];
+  cards.forEach(([num,lbl],i)=>{
+    const col=i%2, row=Math.floor(i/2);
+    const x=60+col*462, y=198+row*126;
+    ctx.fillStyle='#141418'; ctx.fillRect(x,y,440,102);
+    ctx.strokeStyle=i===0?'#ff551a':'rgba(255,255,255,0.18)'; ctx.lineWidth=2; ctx.strokeRect(x,y,440,102);
+    ctx.fillStyle=i===0?'#ff551a':'#a1a1aa'; ctx.font='700 24px monospace'; ctx.fillText(num,x+24,y+60);
+    ctx.fillStyle='#ffffff'; ctx.font='700 25px sans-serif'; ctx.fillText(lbl,x+78,y+60);
+  });
+  const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+}
+
+function makeEcommerceTex(){
+  const c=document.createElement('canvas'); c.width=1024; c.height=640; const ctx=c.getContext('2d');
+  ctx.fillStyle='#08080a'; ctx.fillRect(0,0,1024,640);
+  ctx.strokeStyle='rgba(255,255,255,0.22)'; ctx.lineWidth=4; ctx.strokeRect(20,20,984,600);
+  // Header nav
+  ctx.fillStyle='#121215'; ctx.fillRect(22,22,980,78);
+  ctx.fillStyle='#ffffff'; ctx.font='800 30px sans-serif'; ctx.fillText('ONLINE STORE',58,72);
+  ctx.fillStyle='#ff551a'; ctx.fillRect(800,40,168,42);
+  ctx.fillStyle='#ffffff'; ctx.font='700 20px monospace'; ctx.fillText('CART (3)',835,68);
+  // 3 Clean Product Cards (strict B&W + single orange accent)
+  [['PRODUCT 01','$49'],['PRODUCT 02','$89'],['PRODUCT 03','$129']].forEach(([n,p],i)=>{
+    const x=58+i*312;
+    ctx.fillStyle='#121215'; ctx.fillRect(x,136,284,420);
+    ctx.strokeStyle=i===1?'#ff551a':'rgba(255,255,255,0.18)'; ctx.lineWidth=2; ctx.strokeRect(x,136,284,420);
+    ctx.fillStyle=i===1?'#f5f5f5':'#242428'; ctx.fillRect(x+20,158,244,210);
+    ctx.fillStyle='#ffffff'; ctx.font='700 22px sans-serif'; ctx.fillText(n,x+22,412);
+    ctx.fillStyle=i===1?'#ff551a':'#d4d4d8'; ctx.font='800 28px monospace'; ctx.fillText(p,x+22,456);
+    ctx.fillStyle=i===1?'#ff551a':'#ffffff'; ctx.fillRect(x+22,484,240,48);
+    ctx.fillStyle=i===1?'#ffffff':'#08080a'; ctx.font='700 18px sans-serif'; ctx.fillText('ADD TO CART +',x+72,515);
+  });
+  const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+}
+
+function makeStackTex(){
+  const c=document.createElement('canvas'); c.width=1024; c.height=640; const ctx=c.getContext('2d');
+  ctx.fillStyle='#08080a'; ctx.fillRect(0,0,1024,640);
+  ctx.strokeStyle='rgba(255,255,255,0.22)'; ctx.lineWidth=4; ctx.strokeRect(22,22,980,596);
+  ctx.fillStyle='#ff551a'; ctx.font='700 22px monospace'; ctx.fillText('SYSTEM ARCHITECTURE',60,82);
+  ctx.fillStyle='#ffffff'; ctx.font='800 50px sans-serif'; ctx.fillText('TECH STACK',60,144);
+  const rows=[
+    ['FRONTEND','Next.js · React · Tailwind CSS'],
+    ['LANGUAGE','TypeScript · Modern ES2024'],
+    ['DATABASE','Cloudflare D1 SQL · Edge Cache'],
+    ['BACKEND','REST APIs · Pages Functions'],
+    ['DELIVERY','GitHub Actions · CI/CD · SEO']
+  ];
+  rows.forEach(([k,v],i)=>{
+    const y=190+i*80;
+    ctx.fillStyle='#131316'; ctx.fillRect(60,y,904,62);
+    ctx.strokeStyle=i===2?'#ff551a':'rgba(255,255,255,0.16)'; ctx.lineWidth=2; ctx.strokeRect(60,y,904,62);
+    ctx.fillStyle=i===2?'#ff551a':'#a1a1aa'; ctx.font='700 20px monospace'; ctx.fillText(k,88,y+38);
+    ctx.fillStyle='#ffffff'; ctx.font='700 26px sans-serif'; ctx.fillText(v,280,y+39);
+  });
+  const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+}
+
+function makeWhyTex(){
+  const c=document.createElement('canvas'); c.width=1024; c.height=640; const ctx=c.getContext('2d');
+  ctx.fillStyle='#08080a'; ctx.fillRect(0,0,1024,640);
+  ctx.strokeStyle='rgba(255,255,255,0.22)'; ctx.lineWidth=4; ctx.strokeRect(22,22,980,596);
+  ctx.fillStyle='#ff551a'; ctx.font='700 22px monospace'; ctx.fillText('QUALITY BENCHMARKS',60,82);
+  ctx.fillStyle='#ffffff'; ctx.font='800 50px sans-serif'; ctx.fillText('WHY CHOOSE ME',60,144);
+  [['99.9%','FAST EDGE SPEED'],['100%','OWNED SOURCE CODE'],['DIRECT','NO MIDDLEMEN'],['CLEAN','CUSTOM SCALABLE UI']].forEach(([big,lbl],i)=>{
+    const col=i%2, row=Math.floor(i/2);
+    const x=60+col*462, y=194+row*194;
+    ctx.fillStyle='#131316'; ctx.fillRect(x,y,440,164);
+    ctx.strokeStyle=i===0?'#ff551a':'rgba(255,255,255,0.18)'; ctx.lineWidth=2; ctx.strokeRect(x,y,440,164);
+    ctx.fillStyle=i===0?'#ff551a':'#ffffff'; ctx.font='800 56px sans-serif'; ctx.fillText(big,x+32,y+86);
+    ctx.fillStyle='#d4d4d8'; ctx.font='600 22px monospace'; ctx.fillText(lbl,x+32,y+130);
+  });
+  const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+}
+
 function applyChapterThemeAndScene(idx){
   const ch = CHAPTERS[idx] || CHAPTERS[0];
   const isLight = ch.theme === 'light';
@@ -1595,49 +1744,35 @@ function buildChapterScene(idx){
       : [{t:'Order Live',x:-2.7,y:2.55,rz:0.06,acc:true,act:'order'},{t:'Worldwide',x:2.7,y:2.45,rz:-0.06,acc:false}];
     chips.forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12,speed:1.25}); });
   } else if(isSvcHub){
-    // Dedicated SERVICES Overview Hub Sculpture (Center Hex Core + 6 Service Nodes!)
-    const hub = new THREE.Group(); hub.position.set(0, 0.06, -0.1);
-    hub.add(thickSlab(3.6, 0.22, 2.2, 0.22, mMid).translateY(0.11));
-    const core = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.15, 2.15, 6), mDark);
-    core.position.set(0, 1.32, 0); hub.add(core);
-    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.055, 14, 64), mOrange);
-    ring1.rotation.x = Math.PI/2.25; ring1.position.set(0, 1.48, 0); hub.add(ring1);
-    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.92, 0.04, 12, 64), mMid);
-    ring2.rotation.x = Math.PI/1.75; ring2.rotation.y = 0.4; ring2.position.set(0, 1.62, 0); hub.add(ring2);
-    const cap = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 0), mOrange);
-    cap.position.set(0, 2.95, 0); hub.add(cap);
-    // 6 compact service cubes orbiting the hub
-    for(let i=0;i<6;i++){
-      const ang = (i/6)*Math.PI*2 + 0.35;
-      const nd = thickSlab(0.56, 0.56, 0.56, 0.09, i%2===0?mLight:mDark);
-      nd.position.set(Math.cos(ang)*1.95, 1.35 + (i%2)*0.55, Math.sin(ang)*1.35);
-      hub.add(nd);
-    }
-    heroGroup.add(hub); registerDraggable(hub,{float:true,amp:0.08,speed:1.05});
-    updaters.push((t)=>{ cap.rotation.y = t*0.85; ring1.rotation.z = t*0.35; ring2.rotation.z = -t*0.28; });
-    [{t:'6 Services',x:-2.75,y:2.85,rz:0.06,acc:true},{t:'Scroll ↓',x:2.72,y:2.85,rz:-0.05,acc:false}].forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.15); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{float:true,amp:0.12}); });
+    // Sleek Monochrome Studio Services Command Display
+    const hub = new THREE.Group(); hub.position.set(0, 0.04, -0.18);
+    hub.add(thickSlab(4.85, 0.20, 1.9, 0.14, mMid).translateY(0.10));
+    hub.add(thickSlab(4.25, 2.68, 0.32, 0.14, mDark).translateY(1.76));
+    hub.add(new THREE.Mesh(new THREE.PlaneGeometry(3.96, 2.40), new THREE.MeshBasicMaterial({ map: makeServicesHubTex() })).translateY(1.76).translateZ(0.208));
+    hub.add(new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.72, 0.26), mMid).translateY(0.52).translateZ(-0.10));
+    // Clean B&W architectural side fins for 360° depth
+    [-2.42, 2.42].forEach((sx, si)=>{
+      hub.add(thickSlab(0.22, 1.85, 0.86, 0.06, si===0?mLight:mDark).translateX(sx).translateY(1.12).translateZ(0.05));
+    });
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(2.58, 0.032, 12, 80), mOrange);
+    halo.rotation.x = Math.PI/2.1; halo.position.set(0, 1.78, -0.18); hub.add(halo);
+    heroGroup.add(hub); registerDraggable(hub,{float:true,amp:0.07,speed:0.95});
+    updaters.push((t)=>{ halo.rotation.z = t*0.22; });
+    [{t:'6 Services',x:-2.75,y:2.95,rz:0.05,acc:true},{t:'Scroll ↓',x:2.75,y:2.95,rz:-0.05,acc:false}].forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.15); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{float:true,amp:0.12}); });
   } else if(ch.id==='services' && activeSvcObj && activeSvcObj.model==='shop'){
-    // Brand-New DISTINCT 3D Model: E-Commerce Storefront + 3D Shopping Bag (NOT a monitor!)
-    const eco = new THREE.Group(); eco.position.set(0, 0.04, -0.2);
-    eco.add(thickSlab(4.7, 0.22, 2.0, 0.16, mMid).translateY(0.11));
-    // Left: Mini Boutique Storefront
-    const sf = new THREE.Group(); sf.position.set(-0.85, 0.22, -0.05);
-    sf.add(thickSlab(2.35, 2.15, 1.35, 0.12, mDark).translateY(1.08));
-    // Storefront glass window screen
-    sf.add(new THREE.Mesh(new THREE.PlaneGeometry(1.92, 1.32), new THREE.MeshBasicMaterial({ map: makeWebTex() })).translateY(1.05).translateZ(0.72));
-    // Striped angled awning roof
-    const awn = new THREE.Group(); awn.position.set(0, 2.28, 0.42); awn.rotation.x = 0.28;
-    for(let ai=0; ai<5; ai++){
-      awn.add(thickSlab(0.46, 0.14, 0.92, 0.04, ai%2===0?mOrange:mLight).translateX(-0.96+ai*0.48));
-    }
-    sf.add(awn);
-    eco.add(sf);
-    // Right: Sculpted 3D Shopping Bag with Handle
-    const bag = new THREE.Group(); bag.position.set(1.42, 0.22, 0.18); bag.rotation.y = -0.28;
-    bag.add(thickSlab(1.28, 1.56, 0.68, 0.10, mLight).translateY(0.78));
-    bag.add(new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.22, 0.72), mOrange).translateY(0.42));
-    const hnd = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.065, 12, 32, Math.PI), mDark);
-    hnd.position.set(0, 1.56, 0); bag.add(hnd);
+    // Sleek Digital E-Commerce Display + Minimalist Monochrome Shopping Bag
+    const eco = new THREE.Group(); eco.position.set(0, 0.04, -0.18);
+    eco.add(thickSlab(5.0, 0.20, 1.9, 0.14, mMid).translateY(0.10));
+    // Digital Storefront Display
+    eco.add(thickSlab(3.55, 2.28, 0.30, 0.12, mDark).translateX(-0.56).translateY(1.66));
+    eco.add(new THREE.Mesh(new THREE.PlaneGeometry(3.26, 2.00), new THREE.MeshBasicMaterial({ map: makeEcommerceTex() })).translateX(-0.56).translateY(1.66).translateZ(0.198));
+    eco.add(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.72, 0.24), mMid).translateX(-0.56).translateY(0.50).translateZ(-0.10));
+    // Sleek Monochrome Shopping Bag beside the screen
+    const bag = new THREE.Group(); bag.position.set(1.78, 0.20, 0.22); bag.rotation.y = -0.32;
+    bag.add(thickSlab(1.12, 1.44, 0.56, 0.08, mLight).translateY(0.72));
+    bag.add(new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.14, 0.60), mDark).translateY(0.26));
+    const hnd = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.055, 12, 32, Math.PI), mOrange);
+    hnd.position.set(0, 1.44, 0); bag.add(hnd);
     eco.add(bag);
     heroGroup.add(eco); registerDraggable(eco,{float:true,amp:0.07,speed:0.95});
     [{t:'Storefront',x:-2.75,y:2.95,rz:0.05,acc:false},{t:'Order Live',x:2.75,y:2.85,rz:-0.05,acc:true,act:'order:Custom E-Commerce & Admin Panel'}].forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.15); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12}); });
@@ -1704,41 +1839,34 @@ function buildChapterScene(idx){
       registerDraggable(m,{float:true,amp:0.12,speed:1.25});
     });
   } else if(ch.id==='stack'){
-    // UNIQUE 3D MONOLITH: Modular Layered Tech Stack Tower (UI / TS / SQL / API)
-    const st = new THREE.Group(); st.position.set(0, 0.12, -0.15);
-    const layers = [
-      { y:0.25, w:3.1, d:2.2, mat:mDark, acc:false },
-      { y:1.05, w:2.7, d:1.9, mat:mMid,  acc:false },
-      { y:1.85, w:2.3, d:1.6, mat:mDark, acc:false },
-      { y:2.65, w:1.9, d:1.3, mat:mMid,  acc:true  }
-    ];
-    layers.forEach((L, idx)=>{
-      const slab = thickSlab(L.w, 0.34, L.d, 0.14, L.mat); slab.position.y = L.y; st.add(slab);
-      if (L.acc) st.add(new THREE.Mesh(new THREE.BoxGeometry(L.w+0.06, 0.08, L.d+0.06), mOrange).translateY(L.y+0.12));
-      if (idx < layers.length - 1) {
-        [[-0.6,-0.4],[0.6,-0.4],[-0.6,0.4],[0.6,0.4]].forEach(([px,pz])=>{
-          st.add(new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.52,12), idx===2?mOrange:mMid).translateX(px*0.9).translateY(L.y+0.42).translateZ(pz*0.8));
-        });
-      }
+    // Sleek Monochrome Architecture Display + Floating Tech Modules
+    const st = new THREE.Group(); st.position.set(0, 0.04, -0.18);
+    st.add(thickSlab(4.9, 0.20, 1.9, 0.14, mMid).translateY(0.10));
+    st.add(thickSlab(3.75, 2.38, 0.30, 0.12, mDark).translateX(-0.35).translateY(1.66));
+    st.add(new THREE.Mesh(new THREE.PlaneGeometry(3.46, 2.10), new THREE.MeshBasicMaterial({ map: makeStackTex() })).translateX(-0.35).translateY(1.66).translateZ(0.198));
+    st.add(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.72, 0.24), mMid).translateX(-0.35).translateY(0.50).translateZ(-0.10));
+    // 3 Precision stacked processor chip slabs on right
+    [0.62, 1.24, 1.86].forEach((py, pi)=>{
+      st.add(thickSlab(0.95, 0.20, 0.95, 0.08, pi===1?mOrange:(pi===2?mLight:mDark)).translateX(1.98).translateY(py).translateZ(0.18));
     });
-    heroGroup.add(st); registerDraggable(st, { float:true, amp:0.09, speed:1.15 });
-    [{t:'Next.js',x:-2.75,y:2.65,rz:0.06,acc:false},{t:'D1 SQL',x:2.75,y:2.55,rz:-0.06,acc:true},{t:'APIs',x:-2.6,y:1.35,rz:-0.04,acc:false}].forEach(c=>{
+    heroGroup.add(st); registerDraggable(st, { float:true, amp:0.07, speed:1.05 });
+    [{t:'Next.js',x:-2.75,y:2.85,rz:0.06,acc:false},{t:'D1 SQL',x:2.75,y:2.75,rz:-0.06,acc:true}].forEach(c=>{
       const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m);
       registerDraggable(m,{float:true,amp:0.12,speed:1.25});
     });
   } else if(ch.id==='why'){
-    // UNIQUE 3D MONOLITH: Ascending Quality & Growth Pillars + Floating Orange Apex Slab
-    const wy = new THREE.Group(); wy.position.set(0, 0.04, -0.2);
-    wy.add(thickSlab(3.8, 0.22, 1.8, 0.14, mMid).translateY(0.11));
-    [-1.25, -0.42, 0.42, 1.25].forEach((px, i)=>{
-      const ph = 0.85 + i * 0.62;
-      wy.add(thickSlab(0.62, ph, 0.92, 0.10, i===3?mDark:mMid).translateX(px).translateY(0.22 + ph/2));
-      wy.add(new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.07, 0.96), i===3?mOrange:mDark).translateX(px).translateY(0.22 + ph - 0.14));
+    // Sleek Monochrome Quality Benchmarks Display + Ascending Precision Fins
+    const wy = new THREE.Group(); wy.position.set(0, 0.04, -0.18);
+    wy.add(thickSlab(4.9, 0.20, 1.9, 0.14, mMid).translateY(0.10));
+    wy.add(thickSlab(3.6, 2.30, 0.30, 0.12, mDark).translateX(-0.46).translateY(1.66));
+    wy.add(new THREE.Mesh(new THREE.PlaneGeometry(3.32, 2.02), new THREE.MeshBasicMaterial({ map: makeWhyTex() })).translateX(-0.46).translateY(1.66).translateZ(0.198));
+    wy.add(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.72, 0.24), mMid).translateX(-0.46).translateY(0.50).translateZ(-0.10));
+    // Ascending B&W benchmark fins + orange apex ring
+    [0.72, 1.32, 1.96].forEach((ph, pi)=>{
+      wy.add(thickSlab(0.28, ph, 0.84, 0.05, pi===2?mOrange:(pi===1?mLight:mDark)).translateX(1.65+pi*0.36).translateY(0.20+ph/2).translateZ(0.12));
     });
-    const apex = thickSlab(0.76, 0.18, 0.76, 0.08, mOrange);
-    apex.position.set(1.25, 3.28, 0); wy.add(apex);
-    heroGroup.add(wy); registerDraggable(wy, { float:true, amp:0.08, speed:1.05 });
-    [{t:'Fast',x:-2.65,y:2.45,rz:0.06,acc:false},{t:'Clean Code',x:2.75,y:2.65,rz:-0.05,acc:true}].forEach(c=>{
+    heroGroup.add(wy); registerDraggable(wy, { float:true, amp:0.07, speed:1.05 });
+    [{t:'Fast',x:-2.75,y:2.85,rz:0.06,acc:false},{t:'Clean Code',x:2.75,y:2.75,rz:-0.05,acc:true}].forEach(c=>{
       const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m);
       registerDraggable(m,{float:true,amp:0.12,speed:1.2});
     });
@@ -1928,13 +2056,13 @@ wrap.addEventListener('dblclick',()=>{ if(!isTouchUI()){ applyChapterThemeAndSce
 let wheelLock=false;
 window.addEventListener('wheel',(e)=>{ if(document.querySelector('.drawer.open,.work-modal.open,.overlay-screen.open,.deal-modal.open')||Math.abs(e.deltaY)<28||wheelLock||isWiping||isSvcAnimating) return; wheelLock=true; handleVerticalStep(e.deltaY>0?1:-1); setTimeout(()=>wheelLock=false,560); },{passive:true});
 window.addEventListener('keydown',(e)=>{ if(document.querySelector('.drawer.open,.work-modal.open,.overlay-screen.open,.deal-modal.open')){ if(e.key==='Escape'){ closeDrawers(); closeWorkModal(); closeDealModal(); } return; } if(e.key==='ArrowDown'||e.key==='ArrowRight') handleVerticalStep(1); if(e.key==='ArrowUp'||e.key==='ArrowLeft') handleVerticalStep(-1); });
-function handleResize(){ const w=window.innerWidth,h=window.innerHeight; camera.aspect=w/h; if(w<920){ camera.fov=46; camera.position.set(0,3.6,18.2); turntable.position.set(0,-1.88,0); } else { camera.fov=34; camera.position.set(0,3.2,13.6); turntable.position.set(0,-1.08,0); } camera.lookAt(0,w<920?0.45:0.96,0); camera.updateProjectionMatrix(); renderer.setSize(w,h); resizeWipe(); positionTlDot(); }
+function handleResize(){ const w=window.innerWidth,h=window.innerHeight; camera.aspect=w/h; if(w<920){ camera.fov=46; camera.position.set(0,3.2,18.2); turntable.position.set(0,-1.18,0); } else { camera.fov=34; camera.position.set(0,2.85,13.4); turntable.position.set(0,-0.52,0); } camera.lookAt(0,w<920?0.85:1.32,0); camera.updateProjectionMatrix(); renderer.setSize(w,h); resizeWipe(); positionTlDot(); }
 window.addEventListener('resize',handleResize);
 
 const clock=new THREE.Clock();
 function animate(){
   requestAnimationFrame(animate); const t=clock.getElapsedTime();
-  const baseY=window.innerWidth<920?-1.88:-1.08;
+  const baseY=window.innerWidth<920?-1.18:-0.52;
   if(!isSvcAnimating) turntable.position.y=baseY+Math.sin(t*0.95)*0.11;
   roomGroup.position.y=Math.sin(t*0.52)*0.14;
   roomGroup.position.x=Math.cos(t*0.31)*0.12;
@@ -2238,6 +2366,94 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(()=>{});
   });
 }
+
+
+// --- Full-Screen SYED GHAZI Sand-Dissolve Intro Splash (runs on every load/refresh) ---
+let sandDone = false;
+function finishSandIntro(){
+  if (sandDone) return;
+  sandDone = true;
+  const el = document.getElementById('sand-intro');
+  if (el) { el.classList.add('done'); setTimeout(()=>el.remove(), 500); }
+}
+(function runSandIntro(){
+  const canvas = document.getElementById('sand-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = window.innerWidth, H = window.innerHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  // Sample crisp B&W SYED GHAZI lettering into fine sand particles
+  const off = document.createElement('canvas'); off.width = W; off.height = H;
+  const octx = off.getContext('2d');
+  const fs = Math.min(Math.max(42, W * 0.11), 132);
+  octx.fillStyle = '#ffffff';
+  octx.font = `800 ${fs}px "Space Grotesk", sans-serif`;
+  octx.textAlign = 'center'; octx.textBaseline = 'middle';
+  octx.fillText('SYED GHAZI', W / 2, H / 2 - 12);
+  octx.fillStyle = '#a1a1aa';
+  octx.font = `600 ${Math.max(11, Math.min(16, W * 0.02))}px "IBM Plex Mono", monospace`;
+  octx.fillText('WEB & SOFTWARE DEVELOPER', W / 2, H / 2 + fs * 0.56);
+
+  const img = octx.getImageData(0, 0, W, H).data;
+  const step = W < 640 ? 4 : 5;
+  const pts = [];
+  for (let y = 0; y < H; y += step) {
+    for (let x = 0; x < W; x += step) {
+      const a = img[(y * W + x) * 4 + 3];
+      if (a > 120) {
+        const isBright = img[(y * W + x) * 4] > 200;
+        pts.push({
+          x, y,
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: -(Math.random() * 5.2 + 0.8),
+          sz: isBright ? 2.1 : 1.5,
+          c: isBright ? '#ffffff' : '#ff551a'
+        });
+      }
+    }
+  }
+
+  const t0 = performance.now();
+  function frame(now){
+    if (sandDone) return;
+    const elapsed = (now - t0) / 1000;
+    ctx.fillStyle = '#050506';
+    ctx.fillRect(0, 0, W, H);
+    if (elapsed < 0.62) {
+      // Crisp hold phase
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        ctx.fillStyle = p.c;
+        ctx.fillRect(p.x, p.y, p.sz, p.sz);
+      }
+    } else if (elapsed < 1.85) {
+      // Sand dissolve & upward swirl phase
+      const prog = (elapsed - 0.62) / 1.23;
+      const alpha = Math.max(0, 1 - prog * 1.12);
+      ctx.globalAlpha = alpha;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        p.x += p.vx * (0.4 + prog * 1.8);
+        p.y += p.vy * (0.4 + prog * 1.8);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(p.x, p.y, p.sz, p.sz);
+      }
+      ctx.globalAlpha = 1;
+      if (prog > 0.55) {
+        const wrapEl = document.getElementById('sand-intro');
+        if (wrapEl) wrapEl.style.opacity = String(Math.max(0, 1 - (prog - 0.55) / 0.45));
+      }
+    } else {
+      finishSandIntro();
+      return;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
 
 buildTimeline(); buildServiceChips(); handleResize(); applyChapterThemeAndScene(0); syncHud(); applyRoute(); syncFromD1(); animate();
 </script>
