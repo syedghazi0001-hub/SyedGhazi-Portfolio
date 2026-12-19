@@ -894,10 +894,10 @@ const CHAPTERS = [
 ];
 
 
-let activeServiceKey = 'web';
+let activeServiceKey = 'hub';
 const SERVICES_CATALOG = [
   { key:'web', model:'ws',  tag:'WEB',  title:'Websites & Portfolios',          sub:'Business sites, landing pages & personal brands', order:'Websites & Portfolios',          ring:'WEBSITES' },
-  { key:'eco', model:'ws',  tag:'SHOP', title:'Custom E-Commerce & Admin',      sub:'Stores, catalogs, carts & order dashboards',      order:'Custom E-Commerce & Admin Panel', ring:'ECOMMERCE' },
+  { key:'eco', model:'shop',tag:'SHOP', title:'Custom E-Commerce & Admin',      sub:'Stores, catalogs, carts & order dashboards',      order:'Custom E-Commerce & Admin Panel', ring:'ECOMMERCE' },
   { key:'crm', model:'sys', tag:'SYS',  title:'Management & Tracking Systems',  sub:'CRM, attendance, inventory & workflow tools',     order:'Management & Tracking Systems',  ring:'SYSTEMS' },
   { key:'tok', model:'tok', tag:'LIVE', title:'Booking, Queues & Portals',      sub:'Appointments, token desks & live displays',       order:'Booking, Queues & Live Portals', ring:'QUEUES' },
   { key:'api', model:'sw',  tag:'API',  title:'Custom Software & Edge APIs',    sub:'Tailored web apps, SQL backends & automation',    order:'Custom Software & APIs',         ring:'SOFTWARE' },
@@ -965,41 +965,39 @@ function closeMobilePanel(){
   if (bd) bd.classList.remove('open');
   if (btn) btn.classList.remove('active');
 }
+const SERVICES_SCROLL_KEYS = ['hub', 'web', 'eco', 'crm', 'tok', 'api', 'apk'];
 let isSvcAnimating = false;
 function animateServiceSwap(nextKey, dir = 1){
   if (isSvcAnimating || nextKey === activeServiceKey) return;
-  const curIdx = SERVICES_CATALOG.findIndex(s => s.key === activeServiceKey);
-  const nxtIdx = SERVICES_CATALOG.findIndex(s => s.key === nextKey);
+  const curIdx = SERVICES_SCROLL_KEYS.indexOf(activeServiceKey);
+  const nxtIdx = SERVICES_SCROLL_KEYS.indexOf(nextKey);
   if (nxtIdx < 0) return;
   if (CHAPTERS[currentIdx]?.id !== 'services') { activeServiceKey = nextKey; syncHud(); return; }
   if (dir === 0) dir = nxtIdx >= curIdx ? 1 : -1;
   isSvcAnimating = true;
-  const startY = heroGroup.position.y;
-  const exitY = startY + (dir > 0 ? 3.8 : -3.4);
-  const enterY = startY + (dir > 0 ? -3.2 : 3.4);
-  const t0 = performance.now(), exitDur = 210, enterDur = 280;
+  const baseY = window.innerWidth < 920 ? -1.88 : -1.08;
+  const exitY = baseY + (dir > 0 ? 11.5 : -10.5);
+  const enterY = baseY + (dir > 0 ? -10.5 : 11.5);
+  const startY = turntable.position.y;
+  const t0 = performance.now(), exitDur = 290, enterDur = 360;
   function exitStep(now){
     const p = Math.min(1, (now - t0) / exitDur);
-    const e = p * p;
-    heroGroup.position.y = startY + (exitY - startY) * e;
-    const sc = 1 - 0.22 * e;
-    heroGroup.scale.setScalar(sc);
+    const e = p * p * (2.2 - 1.2 * p);
+    turntable.position.y = startY + (exitY - startY) * e;
     if (p < 1) { requestAnimationFrame(exitStep); return; }
-    // Swap to new service model while keeping room & environment untouched!
+    // Swap ENTIRE turntable (base disc + 3D letters + model + chips) off-screen!
     activeServiceKey = nextKey;
+    turntable.rotation.set(0, 0, 0); velX = 0; velY = 0;
     buildChapterScene(currentIdx);
     syncHud();
-    heroGroup.position.y = enterY;
-    heroGroup.scale.setScalar(0.84);
+    turntable.position.y = enterY;
     const t1 = performance.now();
     function enterStep(now2){
       const p2 = Math.min(1, (now2 - t1) / enterDur);
       const e2 = 1 - Math.pow(1 - p2, 3);
-      heroGroup.position.y = enterY + (0 - enterY) * e2;
-      heroGroup.scale.setScalar(0.84 + 0.16 * e2);
+      turntable.position.y = enterY + (baseY - enterY) * e2;
       if (p2 < 1) { requestAnimationFrame(enterStep); return; }
-      heroGroup.position.y = 0;
-      heroGroup.scale.setScalar(1);
+      turntable.position.y = baseY;
       isSvcAnimating = false;
     }
     requestAnimationFrame(enterStep);
@@ -1009,10 +1007,10 @@ function animateServiceSwap(nextKey, dir = 1){
 function handleVerticalStep(dir){
   if (isWiping || isSvcAnimating) return;
   if (CHAPTERS[currentIdx]?.id === 'services') {
-    const sIdx = Math.max(0, SERVICES_CATALOG.findIndex(s => s.key === activeServiceKey));
+    const sIdx = Math.max(0, SERVICES_SCROLL_KEYS.indexOf(activeServiceKey));
     const nextS = sIdx + dir;
-    if (nextS >= 0 && nextS < SERVICES_CATALOG.length) {
-      animateServiceSwap(SERVICES_CATALOG[nextS].key, dir);
+    if (nextS >= 0 && nextS < SERVICES_SCROLL_KEYS.length) {
+      animateServiceSwap(SERVICES_SCROLL_KEYS[nextS], dir);
       return;
     }
   }
@@ -1020,8 +1018,8 @@ function handleVerticalStep(dir){
   if (target >= 0 && target < CHAPTERS.length) goToChapter(target);
 }
 function selectServiceModel(key){
-  const curIdx = SERVICES_CATALOG.findIndex(s => s.key === activeServiceKey);
-  const nxtIdx = SERVICES_CATALOG.findIndex(s => s.key === key);
+  const curIdx = SERVICES_SCROLL_KEYS.indexOf(activeServiceKey);
+  const nxtIdx = SERVICES_SCROLL_KEYS.indexOf(key);
   const dir = nxtIdx >= curIdx ? 1 : -1;
   if (window.innerWidth <= 920) closeMobilePanel();
   if (CHAPTERS[currentIdx]?.id === 'services') {
@@ -1163,8 +1161,8 @@ function syncHud(){
   const mbtn=document.getElementById('mob-panel-btn'); if(mbtn) mbtn.textContent=rTitle+' ▾';
   const rListEl = document.getElementById('r-list');
   if (ch.id === 'services') {
-    const activeSvc = SERVICES_CATALOG.find(s => s.key === activeServiceKey) || SERVICES_CATALOG[0];
-    document.getElementById('hud-cta').textContent = 'Order ' + activeSvc.tag + ' →';
+    const activeSvc = SERVICES_CATALOG.find(s => s.key === activeServiceKey) || null;
+    document.getElementById('hud-cta').textContent = activeSvc ? ('Order ' + activeSvc.tag + ' →') : 'Order a Service →';
     rListEl.innerHTML = `<div class="r-boxes">` + SERVICES_CATALOG.map(s =>
       `<button type="button" class="r-box${s.key===activeServiceKey?' active':''}" onclick="selectServiceModel('${s.key}')">
         <div class="r-box-top"><span>${esc(s.title)}</span><span class="r-box-tag">${esc(s.tag)}</span></div>
@@ -1262,7 +1260,7 @@ function goToChapter(tIdx){
   function frame(now){
     const p=Math.min(1,(now-t0)/dur); wctx.clearRect(0,0,W,H); wctx.fillStyle=col;
     if(p<0.52){ const e=p/0.52; for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){ const cx=(c+0.5)*cell,cy=(r+0.5)*cell,d=Math.hypot(cx-W*0.5,cy-H*0.5)/maxD; const rad=Math.max(0,Math.min(1,e*1.45-d*0.65))*cell*0.78; if(rad>1){wctx.beginPath();wctx.arc(cx,cy,rad,0,Math.PI*2);wctx.fill();} } }
-    else { if(!swapped){swapped=true; currentIdx=tIdx; applyChapterThemeAndScene(currentIdx); syncHud();} const e=(p-0.52)/0.48; for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){ const cx=(c+0.5)*cell,cy=(r+0.5)*cell,d=Math.hypot(cx-W*0.5,cy-H*0.5)/maxD; const rad=Math.max(0,Math.min(1,1-(e*1.45-d*0.55)))*cell*0.78; if(rad>1){wctx.beginPath();wctx.arc(cx,cy,rad,0,Math.PI*2);wctx.fill();} } }
+    else { if(!swapped){swapped=true; currentIdx=tIdx; if(CHAPTERS[tIdx]?.id==='services') activeServiceKey='hub'; applyChapterThemeAndScene(currentIdx); syncHud();} const e=(p-0.52)/0.48; for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){ const cx=(c+0.5)*cell,cy=(r+0.5)*cell,d=Math.hypot(cx-W*0.5,cy-H*0.5)/maxD; const rad=Math.max(0,Math.min(1,1-(e*1.45-d*0.55)))*cell*0.78; if(rad>1){wctx.beginPath();wctx.arc(cx,cy,rad,0,Math.PI*2);wctx.fill();} } }
     if(p<1) requestAnimationFrame(frame); else { wctx.clearRect(0,0,W,H); isWiping=false; }
   }
   requestAnimationFrame(frame);
@@ -1587,7 +1585,8 @@ function buildChapterScene(idx){
   clearGroup(heroGroup); clearGroup(chipsGroup);
   draggables=[]; updaters=[]; floaters=[]; basePositions.clear(); activeBustPhysics=null;
   const ch=CHAPTERS[idx], isLight=ch.theme==='light';
-  const activeSvcObj = (ch.id==='services') ? (SERVICES_CATALOG.find(s=>s.key===activeServiceKey)||SERVICES_CATALOG[0]) : null;
+  const isSvcHub = (ch.id==='services' && activeServiceKey==='hub');
+  const activeSvcObj = (ch.id==='services' && !isSvcHub) ? (SERVICES_CATALOG.find(s=>s.key===activeServiceKey)||null) : null;
   buildCurved3DLetters(activeSvcObj ? activeSvcObj.ring : (typeof ch.ringText==='function'?ch.ringText():ch.ringText), isLight);
   if(ch.id==='intro'||ch.id==='contact'){
     const bust=buildInteractive360Bust(); heroGroup.add(bust); registerDraggable(bust,{float:true,amp:0.08,speed:1.0});
@@ -1595,7 +1594,54 @@ function buildChapterScene(idx){
       ? [{t:'Web Dev',x:-2.7,y:2.85,rz:0.07,acc:false},{t:'Software',x:2.7,y:2.95,rz:-0.06,acc:false},{t:'Next.js',x:-2.8,y:1.55,rz:-0.05,acc:false},{t:'Order Live',x:2.7,y:1.65,rz:0.05,acc:true,act:'order'}]
       : [{t:'Order Live',x:-2.7,y:2.55,rz:0.06,acc:true,act:'order'},{t:'Worldwide',x:2.7,y:2.45,rz:-0.06,acc:false}];
     chips.forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12,speed:1.25}); });
-  } else if(ch.id==='services' && (!activeSvcObj || activeSvcObj.model==='ws')){
+  } else if(isSvcHub){
+    // Dedicated SERVICES Overview Hub Sculpture (Center Hex Core + 6 Service Nodes!)
+    const hub = new THREE.Group(); hub.position.set(0, 0.06, -0.1);
+    hub.add(thickSlab(3.6, 0.22, 2.2, 0.22, mMid).translateY(0.11));
+    const core = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.15, 2.15, 6), mDark);
+    core.position.set(0, 1.32, 0); hub.add(core);
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.055, 14, 64), mOrange);
+    ring1.rotation.x = Math.PI/2.25; ring1.position.set(0, 1.48, 0); hub.add(ring1);
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.92, 0.04, 12, 64), mMid);
+    ring2.rotation.x = Math.PI/1.75; ring2.rotation.y = 0.4; ring2.position.set(0, 1.62, 0); hub.add(ring2);
+    const cap = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 0), mOrange);
+    cap.position.set(0, 2.95, 0); hub.add(cap);
+    // 6 compact service cubes orbiting the hub
+    for(let i=0;i<6;i++){
+      const ang = (i/6)*Math.PI*2 + 0.35;
+      const nd = thickSlab(0.56, 0.56, 0.56, 0.09, i%2===0?mLight:mDark);
+      nd.position.set(Math.cos(ang)*1.95, 1.35 + (i%2)*0.55, Math.sin(ang)*1.35);
+      hub.add(nd);
+    }
+    heroGroup.add(hub); registerDraggable(hub,{float:true,amp:0.08,speed:1.05});
+    updaters.push((t)=>{ cap.rotation.y = t*0.85; ring1.rotation.z = t*0.35; ring2.rotation.z = -t*0.28; });
+    [{t:'6 Services',x:-2.75,y:2.85,rz:0.06,acc:true},{t:'Scroll ↓',x:2.72,y:2.85,rz:-0.05,acc:false}].forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.15); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{float:true,amp:0.12}); });
+  } else if(ch.id==='services' && activeSvcObj && activeSvcObj.model==='shop'){
+    // Brand-New DISTINCT 3D Model: E-Commerce Storefront + 3D Shopping Bag (NOT a monitor!)
+    const eco = new THREE.Group(); eco.position.set(0, 0.04, -0.2);
+    eco.add(thickSlab(4.7, 0.22, 2.0, 0.16, mMid).translateY(0.11));
+    // Left: Mini Boutique Storefront
+    const sf = new THREE.Group(); sf.position.set(-0.85, 0.22, -0.05);
+    sf.add(thickSlab(2.35, 2.15, 1.35, 0.12, mDark).translateY(1.08));
+    // Storefront glass window screen
+    sf.add(new THREE.Mesh(new THREE.PlaneGeometry(1.92, 1.32), new THREE.MeshBasicMaterial({ map: makeWebTex() })).translateY(1.05).translateZ(0.72));
+    // Striped angled awning roof
+    const awn = new THREE.Group(); awn.position.set(0, 2.28, 0.42); awn.rotation.x = 0.28;
+    for(let ai=0; ai<5; ai++){
+      awn.add(thickSlab(0.46, 0.14, 0.92, 0.04, ai%2===0?mOrange:mLight).translateX(-0.96+ai*0.48));
+    }
+    sf.add(awn);
+    eco.add(sf);
+    // Right: Sculpted 3D Shopping Bag with Handle
+    const bag = new THREE.Group(); bag.position.set(1.42, 0.22, 0.18); bag.rotation.y = -0.28;
+    bag.add(thickSlab(1.28, 1.56, 0.68, 0.10, mLight).translateY(0.78));
+    bag.add(new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.22, 0.72), mOrange).translateY(0.42));
+    const hnd = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.065, 12, 32, Math.PI), mDark);
+    hnd.position.set(0, 1.56, 0); bag.add(hnd);
+    eco.add(bag);
+    heroGroup.add(eco); registerDraggable(eco,{float:true,amp:0.07,speed:0.95});
+    [{t:'Storefront',x:-2.75,y:2.95,rz:0.05,acc:false},{t:'Order Live',x:2.75,y:2.85,rz:-0.05,acc:true,act:'order:Custom E-Commerce & Admin Panel'}].forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.15); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12}); });
+  } else if(ch.id==='services' && activeSvcObj && activeSvcObj.model==='ws'){
     const ws=new THREE.Group(); ws.position.set(0,0.04,-0.35);
     ws.add(thickSlab(2.35,0.16,1.42,0.14,mDark).translateY(0.08)); ws.add(new THREE.Mesh(new THREE.BoxGeometry(0.52,1.12,0.26),mMid).translateY(0.62).translateZ(-0.2));
     ws.add(thickSlab(4.15,2.65,0.38,0.16,mDark).translateY(2.05)); ws.add(new THREE.Mesh(new THREE.PlaneGeometry(3.82,2.34),new THREE.MeshBasicMaterial({map:(activeSvcObj && activeSvcObj.key==='web') ? makePortfolioTex() : makeWebTex()})).translateY(2.05).translateZ(0.238));
@@ -1606,14 +1652,21 @@ function buildChapterScene(idx){
     heroGroup.add(ws); registerDraggable(ws,{float:true,amp:0.07,speed:0.9});
     [{t:'Next.js',x:-2.75,y:2.95,rz:0.06,acc:false},{t:'Order Live',x:2.72,y:2.95,rz:-0.05,acc:true,act:'order:Website / Portfolio'}].forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.1); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12}); });
   } else if(ch.id==='services' && activeSvcObj && activeSvcObj.model==='sys'){
-    const sys=new THREE.Group(); sys.position.set(0,0.04,-0.35);
-    sys.add(thickSlab(3.65,0.16,2.15,0.16,mMid).translateY(0.08).translateZ(0.15)); sys.add(new THREE.Mesh(new THREE.BoxGeometry(0.58,1.02,0.28),mMid).translateY(0.56).translateZ(-0.25));
-    sys.add(thickSlab(4.2,2.6,0.42,0.16,mDark).translateY(2.08).translateZ(-0.18)); sys.add(new THREE.Mesh(new THREE.PlaneGeometry(3.86,2.3),new THREE.MeshBasicMaterial({map:makeDashTex()})).translateY(2.08).translateZ(0.076));
-    for(let f=0;f<7;f++) sys.add(new THREE.Mesh(new THREE.BoxGeometry(0.12,1.65,0.16),mMid).translateX(-1.35+f*0.45).translateY(2.08).translateZ(-0.46));
-    sys.add(new THREE.Mesh(new THREE.BoxGeometry(2.8,0.16,0.14),mOrange).translateY(1.15).translateZ(-0.46));
-    const kb=new THREE.Group(); kb.position.set(0,0.28,0.72); kb.rotation.x=0.16; kb.add(thickSlab(2.85,0.22,1.08,0.12,mDark));
-    for(let r=0;r<3;r++) for(let c=0;c<8;c++){ const k=thickSlab(0.23,0.10,0.23,0.04,(r===1&&c===6)?mOrange:mLight); k.position.set(-1.05+c*0.30,0.14,-0.30+r*0.30); kb.add(k); }
-    sys.add(kb); heroGroup.add(sys); registerDraggable(sys,{float:true,amp:0.07,speed:0.95});
+    // DISTINCT 3D Model: CRM / Attendance Tracking Control Board + Physical 3D Bar-Chart Columns!
+    const sys=new THREE.Group(); sys.position.set(0,0.04,-0.25);
+    sys.add(thickSlab(4.9,0.22,2.15,0.16,mMid).translateY(0.11));
+    // Left: Vertical Tracking Tablet Board
+    sys.add(thickSlab(2.55,2.55,0.34,0.14,mDark).translateX(-0.92).translateY(1.62).translateZ(-0.18));
+    sys.add(new THREE.Mesh(new THREE.PlaneGeometry(2.26,2.18),new THREE.MeshBasicMaterial({map:makeDashTex()})).translateX(-0.92).translateY(1.62).translateZ(0.036));
+    // Right: 4 Physical 3D Ascending Analytics Bar-Chart Columns rising off the base!
+    const bHeights=[0.78, 1.32, 1.88, 2.52];
+    bHeights.forEach((bh, bi)=>{
+      const bx = 0.85 + bi * 0.48;
+      sys.add(thickSlab(0.36, bh, 0.72, 0.06, bi===3?mOrange:(bi===1?mLight:mDark)).translateX(bx).translateY(0.22 + bh/2).translateZ(0.18));
+    });
+    // Base grid rail accent
+    sys.add(new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.07, 0.10), mOrange).translateX(1.56).translateY(0.26).translateZ(0.62));
+    heroGroup.add(sys); registerDraggable(sys,{float:true,amp:0.07,speed:0.95});
     [{t:'Attendance',x:-2.75,y:2.85,rz:0.05,acc:false},{t:'Client CRM',x:2.75,y:2.85,rz:-0.05,acc:false},{t:'Order Live',x:2.65,y:1.65,rz:0.04,acc:true,act:'order:Attendance Management System'}].forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.15); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12}); });
   } else if(ch.id==='services' && activeSvcObj && activeSvcObj.model==='tok'){
     let qNum=42; const kMat=new THREE.MeshBasicMaterial({map:makeKioskTex(qNum)});
@@ -1882,7 +1935,7 @@ const clock=new THREE.Clock();
 function animate(){
   requestAnimationFrame(animate); const t=clock.getElapsedTime();
   const baseY=window.innerWidth<920?-1.88:-1.08;
-  turntable.position.y=baseY+Math.sin(t*0.95)*0.11;
+  if(!isSvcAnimating) turntable.position.y=baseY+Math.sin(t*0.95)*0.11;
   roomGroup.position.y=Math.sin(t*0.52)*0.14;
   roomGroup.position.x=Math.cos(t*0.31)*0.12;
   roomGroup.rotation.y=Math.sin(t*0.22)*0.032;
