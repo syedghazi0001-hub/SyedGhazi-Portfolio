@@ -403,6 +403,66 @@
   .tl-item { flex: 0 0 auto; white-space: nowrap; }
   .tl-dot { transition: left 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important; }
 
+  /* Mobile Dropdown Button & Frosted Panel for Right-Side Details */
+  .mob-panel-btn { display: none; }
+  .mob-panel-head { display: none; }
+  .mob-panel-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 42;
+    background: rgba(0,0,0,0.42); backdrop-filter: blur(2px);
+  }
+  .mob-panel-backdrop.open { display: block; }
+
+  @media (max-width: 920px) {
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .mob-panel-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 14px; border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(12,12,14,0.72); color: var(--fg);
+      backdrop-filter: blur(8px);
+      font-family: 'IBM Plex Mono', monospace; font-size: 10.5px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    body.light .mob-panel-btn {
+      background: rgba(248,248,246,0.88);
+      border-color: rgba(10,10,12,0.22);
+      color: #101012;
+    }
+    .mob-panel-btn.active { border-color: var(--orange); color: var(--orange); }
+
+    .hud-right.mob-open {
+      display: block !important;
+      position: fixed !important;
+      left: 12px !important; right: 12px !important; top: 60px !important;
+      width: auto !important; transform: none !important;
+      max-height: calc(100vh - 134px) !important;
+      overflow-y: auto !important;
+      z-index: 46 !important;
+      padding: 14px 16px 18px !important;
+      border-radius: 16px !important;
+      background: rgba(10,10,12,0.96) !important;
+      border: 1px solid rgba(255,255,255,0.16) !important;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.68) !important;
+    }
+    body.light .hud-right.mob-open {
+      background: rgba(246,246,244,0.98) !important;
+      border-color: rgba(10,10,12,0.16) !important;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.18) !important;
+    }
+    .hud-right.mob-open .mob-panel-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hud-right.mob-open #r-heading { display: none; }
+    .mob-panel-close {
+      background: none; border: 1px solid var(--line); color: var(--fg);
+      border-radius: 999px; width: 28px; height: 28px;
+      font-size: 13px; line-height: 1; cursor: pointer;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -424,6 +484,7 @@
   <p class="hud-desc" id="hud-desc">I engineer high-speed websites, e-commerce stores, management software, and live queue systems for businesses worldwide.</p>
   <div class="cta-row">
     <button class="cta-pill" id="hud-cta" onclick="handleCta()">Start Exploring →</button>
+    <button type="button" class="mob-panel-btn" id="mob-panel-btn" onclick="toggleMobilePanel()">WHAT I BUILD ▾</button>
     <span class="scroll-hint" id="hud-scroll-hint">or scroll down</span>
   </div>
   <div class="contact-grid" id="hud-contact-strip" style="display:none;"></div>
@@ -431,7 +492,12 @@
 
 <button class="next-btn" id="next-btn" onclick="goNext()">Next: Websites ↓</button>
 
-<aside class="hud-right">
+<div class="mob-panel-backdrop" id="mob-panel-backdrop" onclick="closeMobilePanel()"></div>
+<aside class="hud-right" id="hud-right">
+  <div class="mob-panel-head">
+    <span class="r-heading" id="mob-r-heading" style="margin:0;">WHAT I BUILD</span>
+    <button type="button" class="mob-panel-close" onclick="closeMobilePanel()" aria-label="Close">✕</button>
+  </div>
   <div class="r-heading" id="r-heading">WHAT I BUILD</div>
   <ul class="r-list" id="r-list"></ul>
   <div id="proj-block" style="display:none;">
@@ -736,6 +802,24 @@ const PROCESS_BOXES = [
   { tag:'03', title:'Build & Live Preview',   sub:'Track progress with real interactive preview links.' },
   { tag:'04', title:'Launch & Full Handover', sub:'SEO, domain, database & admin control delivered.' }
 ];
+function toggleMobilePanel(){
+  const hr = document.getElementById('hud-right');
+  const bd = document.getElementById('mob-panel-backdrop');
+  const btn = document.getElementById('mob-panel-btn');
+  if (!hr) return;
+  const open = !hr.classList.contains('mob-open');
+  hr.classList.toggle('mob-open', open);
+  if (bd) bd.classList.toggle('open', open);
+  if (btn) btn.classList.toggle('active', open);
+}
+function closeMobilePanel(){
+  const hr = document.getElementById('hud-right');
+  const bd = document.getElementById('mob-panel-backdrop');
+  const btn = document.getElementById('mob-panel-btn');
+  if (hr) hr.classList.remove('mob-open');
+  if (bd) bd.classList.remove('open');
+  if (btn) btn.classList.remove('active');
+}
 function selectServiceModel(key){
   activeServiceKey = key;
   const svc = SERVICES_CATALOG.find(s => s.key === key) || SERVICES_CATALOG[0];
@@ -744,6 +828,7 @@ function selectServiceModel(key){
     const cta = document.getElementById('hud-cta');
     if (cta) cta.textContent = 'Order ' + svc.tag + ' →';
   }
+  if (window.innerWidth <= 920) closeMobilePanel();
   syncHud();
 }
 
@@ -858,7 +943,10 @@ function syncHud(){
   document.getElementById('hud-cta').textContent=cd.cta || 'Order Live →';
   document.getElementById('hud-scroll-hint').style.display=currentIdx===0?'inline':'none';
   const nb=document.getElementById('next-btn'); if(ch.next){nb.style.display='inline-block'; nb.textContent=`Next: ${ch.next} ↓`;} else nb.style.display='none';
-  document.getElementById('r-heading').textContent=cd.listTitle || 'DELIVERABLES';
+  const rTitle = cd.listTitle || 'DELIVERABLES';
+  document.getElementById('r-heading').textContent=rTitle;
+  const mrh=document.getElementById('mob-r-heading'); if(mrh) mrh.textContent=rTitle;
+  const mbtn=document.getElementById('mob-panel-btn'); if(mbtn) mbtn.textContent=rTitle+' ▾';
   const rListEl = document.getElementById('r-list');
   if (ch.id === 'services') {
     const activeSvc = SERVICES_CATALOG.find(s => s.key === activeServiceKey) || SERVICES_CATALOG[0];
@@ -951,6 +1039,7 @@ function resizeWipe(){ const dpr=Math.min(window.devicePixelRatio||1,2); wipeCan
 resizeWipe();
 function goToChapter(tIdx){
   if(isWiping||tIdx<0||tIdx>=CHAPTERS.length||tIdx===currentIdx) return;
+  closeMobilePanel();
   isWiping=true; const col=CHAPTERS[tIdx].theme==='light'?'#f1f1ef':'#050506';
   const dpr=Math.min(window.devicePixelRatio||1,2), W=wipeCanvas.width, H=wipeCanvas.height, cell=Math.round(28*dpr);
   const cols=Math.ceil(W/cell)+1, rows=Math.ceil(H/cell)+1, maxD=Math.hypot(W*0.5,H*0.5), dur=480;
