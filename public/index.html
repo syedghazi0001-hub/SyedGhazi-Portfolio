@@ -315,60 +315,73 @@
   }
 
 
-  /* Thin, crisp, realistic monochrome boxes for Services, Why Me, Setup & Process */
-  .r-boxes { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  
+  /* Swiss-Editorial Hairline Ruled Rows (Zero AI-Slop Cards!) */
+  .r-boxes { display: flex; flex-direction: column; gap: 0; margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.14); }
+  body.light .r-boxes { border-top-color: rgba(10,10,12,0.16); }
   .r-box {
     width: 100%; text-align: left;
-    background: rgba(255,255,255,0.035);
-    border: 1px solid rgba(255,255,255,0.13);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.11);
     color: var(--fg);
-    border-radius: 9px;
-    padding: 8px 11px;
+    border-radius: 0;
+    padding: 9px 2px 9px 0;
     font-size: 11.5px;
     line-height: 1.32;
     cursor: default;
-    transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
-    backdrop-filter: blur(6px);
+    transition: padding-left 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    position: relative;
   }
   body.light .r-box {
-    background: rgba(10,10,12,0.03);
-    border-color: rgba(10,10,12,0.14);
+    background: transparent;
+    border-bottom-color: rgba(10,10,12,0.12);
   }
   button.r-box { cursor: pointer; font-family: inherit; }
+  button.r-box::before {
+    content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    width: 0; height: 14px; background: var(--orange); transition: width 0.16s ease;
+  }
   button.r-box:hover {
-    border-color: var(--orange);
-    background: rgba(255,85,26,0.07);
-    transform: translateX(-2px);
+    border-bottom-color: rgba(255,85,26,0.55);
+    padding-left: 10px;
+    background: transparent;
+    transform: none;
   }
+  button.r-box:hover::before { width: 2px; }
   button.r-box.active {
-    border-color: var(--orange);
-    background: rgba(255,85,26,0.12);
+    border-bottom-color: var(--orange);
+    padding-left: 10px;
+    background: transparent;
   }
+  button.r-box.active::before { width: 2px; }
   .r-box-top {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    font-weight: 600; font-size: 11.5px;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    font-weight: 600; font-size: 11.5px; letter-spacing: -0.01em;
   }
   .r-box-tag {
     font-size: 9px; font-family: 'IBM Plex Mono', monospace;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    opacity: 0.65; flex-shrink: 0;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    opacity: 0.55; flex-shrink: 0;
   }
-  button.r-box.active .r-box-tag { color: var(--orange); opacity: 1; }
+  button.r-box.active .r-box-tag,
+  button.r-box:hover .r-box-tag { color: var(--orange); opacity: 1; }
   .r-box-sub {
-    font-size: 10.5px; opacity: 0.68; margin-top: 2px; font-weight: 400;
+    font-size: 10.5px; opacity: 0.62; margin-top: 2px; font-weight: 400;
   }
   .r-more {
-    font-size: 10.5px; opacity: 0.58; margin-top: 6px; padding-left: 2px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; opacity: 0.5; margin-top: 8px;
+    font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.04em;
   }
   .wa-inline-btn {
     display: inline-flex; align-items: center; gap: 6px;
-    margin-top: 10px; padding: 8px 13px; border-radius: 999px;
-    border: 1px solid rgba(16,185,129,0.55); background: rgba(16,185,129,0.1);
+    margin-top: 12px; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid rgba(16,185,129,0.55); background: transparent;
     color: #10b981; font-size: 11.5px; font-weight: 600; text-decoration: none;
     cursor: pointer; transition: all 0.18s ease;
   }
   .wa-inline-btn:hover { background: #10b981; color: #052e16; }
+
 
 </style>
 </head>
@@ -554,9 +567,12 @@ const PROJECT_TYPES = ['Websites & Portfolios','Custom E-Commerce & Admin Panel'
 
 const DEFAULT_CHAPTER_CONTENT = {
   intro:    { title:'Web Developer & Software Developer.', sub:'AVAILABLE WORLDWIDE', desc:'I build custom websites, e-commerce platforms, management & tracking software, APIs, and Android app builds — engineered for speed and real business use.', cta:'Start a Project →', listTitle:'CORE FOCUS', list:['Websites, Portfolios & E-Commerce','Management & Tracking Software','Booking, Queues & Custom APIs','Android Builds (APK / AAB)'] },
-  services: { title:'Services & Solutions.', sub:'CLICK ANY BOX TO PREVIEW 3D', desc:'Full-scope web and software development under one roof. Click any service box on the right to preview its 3D model and order directly.', cta:'Order This Service →', listTitle:'WHAT I BUILD', list:[] },
-  why:      { title:'Why Choose Me.', sub:'CRAFT, SPEED & RELIABILITY', desc:'No bloated templates or agency middlemen. You work directly with a focused developer who cares about clean architecture, sharp UI, and reliable delivery.', cta:'Discuss Your Project →', listTitle:'WHAT SETS ME APART', list:[] },
-  hosting:  { title:'Complete Launch & Free SEO Setup.', sub:'FREE SETUP · PRODUCTION READY', desc:'I handle the full production launch for free — domain connection, SSL security, database management, on-page SEO, and admin panel handover so your site is ready for real users.', cta:'Book Complete Setup →', listTitle:'INCLUDED IN LAUNCH', list:[] },
+  services: { title:'Services & Solutions.', sub:'CLICK TO PREVIEW 3D MODEL', desc:'Full-scope web and software development under one roof. Select any service row to swap the 3D model and order directly.', cta:'Order This Service →', listTitle:'CAPABILITIES', list:[] },
+  stack:    { title:'Tech Stack & Architecture.', sub:'MODERN TOOLING', desc:'Built with proven, lightweight tools that keep your site fast, secure, and easy to maintain long after launch.', cta:'Start a Build →', listTitle:'TOOLS I USE', list:[] },
+  why:      { title:'Why Choose Me.', sub:'CRAFT, SPEED & RELIABILITY', desc:'No bloated templates or agency middlemen. You work directly with the developer writing your code — clear communication, sharp UI, and reliable delivery.', cta:'Discuss Your Project →', listTitle:'ADVANTAGES', list:[] },
+  trust:    { title:'Clear Scope & Agreement.', sub:'ZERO SURPRISES', desc:'Every project follows a straightforward process: written scope first, live interactive preview before final handover, and full code ownership for you.', cta:'Request a Quote →', listTitle:'WORK STANDARDS', list:[] },
+  hosting:  { title:'Complete Launch & Free SEO Setup.', sub:'FREE SETUP · PRODUCTION READY', desc:'I handle the full production launch for free — domain connection, SSL security, database management, on-page SEO, and admin panel handover.', cta:'Book Complete Setup →', listTitle:'LAUNCH CHECKLIST', list:[] },
+  faq:      { title:'Quick Answers.', sub:'BEFORE WE START', desc:'Straightforward answers to the most common questions about timelines, revisions, ownership, and ongoing support.', cta:'Ask a Question →', listTitle:'COMMON QUESTIONS', list:[] },
   contact:  { title:'Order Live.', sub:'DIRECT ACCESS & PROCESS', desc:'Pick what you need from the order form or chat on WhatsApp. Clear scope, fast timeline, and honest pricing before any work starts.', cta:'Place Order →', listTitle:'HOW IT WORKS', list:[] }
 };
 
@@ -636,10 +652,13 @@ async function fetchOrdersFromD1(){
 
 const CHAPTERS = [
   { id:'intro',    num:'01', short:'Intro',    theme:'dark',  ringText:'SYED GHAZI', ctaAction:'next', next:'Services' },
-  { id:'services', num:'02', short:'Services', theme:'light', ringText:'SERVICES',   ctaAction:'order:Websites & Portfolios', next:'Why Me' },
-  { id:'why',      num:'03', short:'Why Me',   theme:'dark',  ringText:'QUALITY',    ctaAction:'order:Custom Software & APIs', next:'Setup' },
-  { id:'hosting',  num:'04', short:'Setup',    theme:'light', ringText:'FREE SETUP', ctaAction:'order:Complete Launch & Free SEO Setup', next:'Contact' },
-  { id:'contact',  num:'05', short:'Contact',  theme:'dark',  ringText:()=>state.contacts.email?state.contacts.email.toUpperCase():'ORDER LIVE', ctaAction:'order', next:null }
+  { id:'services', num:'02', short:'Services', theme:'light', ringText:'SERVICES',   ctaAction:'order:Websites & Portfolios', next:'Stack' },
+  { id:'stack',    num:'03', short:'Stack',    theme:'dark',  ringText:'TECH STACK', ctaAction:'order:Custom Software & APIs', next:'Why Me' },
+  { id:'why',      num:'04', short:'Why Me',   theme:'light', ringText:'QUALITY',    ctaAction:'order:Custom Software & APIs', next:'Trust' },
+  { id:'trust',    num:'05', short:'Trust',    theme:'dark',  ringText:'STANDARDS',  ctaAction:'order:Websites & Portfolios', next:'Setup' },
+  { id:'hosting',  num:'06', short:'Setup',    theme:'light', ringText:'FREE SETUP', ctaAction:'order:Complete Launch & Free SEO Setup', next:'FAQ' },
+  { id:'faq',      num:'07', short:'FAQ',      theme:'dark',  ringText:'ANSWERS',    ctaAction:'order', next:'Contact' },
+  { id:'contact',  num:'08', short:'Contact',  theme:'dark',  ringText:()=>state.contacts.email?state.contacts.email.toUpperCase():'ORDER LIVE', ctaAction:'order', next:null }
 ];
 
 
@@ -650,8 +669,30 @@ const SERVICES_CATALOG = [
   { key:'crm', model:'sys', tag:'SYS',  title:'Management & Tracking Systems',  sub:'CRM, attendance, inventory & workflow tools',     order:'Management & Tracking Systems',  ring:'SYSTEMS' },
   { key:'tok', model:'tok', tag:'LIVE', title:'Booking, Queues & Portals',      sub:'Appointments, token desks & live displays',       order:'Booking, Queues & Live Portals', ring:'QUEUES' },
   { key:'api', model:'sw',  tag:'API',  title:'Custom Software & Edge APIs',    sub:'Tailored web apps, SQL backends & automation',    order:'Custom Software & APIs',         ring:'SOFTWARE' },
-  { key:'apk', model:'sw',  tag:'APP',  title:'Android Apps (APK / AAB)',       sub:'Automated GitHub CI/CD app builds & packaging',   order:'Android App (APK / AAB Build)',  ring:'ANDROID' }
+  { key:'apk', model:'apk', tag:'APP',  title:'Android Apps (APK / AAB)',       sub:'Automated GitHub CI/CD app builds & packaging',   order:'Android App (APK / AAB Build)',  ring:'ANDROID' }
 ];
+
+const STACK_ROWS = [
+  { tag:'UI',  title:'Next.js & React',          sub:'Fast, SEO-friendly interfaces & app routing.' },
+  { tag:'TS',  title:'TypeScript & Clean JS',    sub:'Reliable, maintainable production codebases.' },
+  { tag:'SQL', title:'Cloudflare D1 & SQL',      sub:'Structured tables for orders, CRM & catalogs.' },
+  { tag:'API', title:'REST & Edge Functions',    sub:'Fast serverless APIs wired straight to forms.' },
+  { tag:'APP', title:'GitHub Actions CI/CD',     sub:'Automated Android APK & AAB build pipelines.' },
+  { tag:'SEO', title:'Schema, OG & Sitemaps',    sub:'Search-ready structure built in from day one.' }
+];
+const TRUST_ROWS = [
+  { tag:'01', title:'Written Scope First',       sub:'Features, timeline & cost agreed before starting.' },
+  { tag:'02', title:'Live Preview Before Final', sub:'Review the working build before final handover.' },
+  { tag:'03', title:'Zero Hidden Fees',          sub:'No surprise charges added mid-project.' },
+  { tag:'04', title:'Full Code Ownership',       sub:'Your repo, your database, your domain — always.' }
+];
+const FAQ_ROWS = [
+  { tag:'TIME', title:'How long does a build take?', sub:'Simple sites take days; custom systems follow milestones.' },
+  { tag:'EDIT', title:'Can I edit content myself?',  sub:'Yes — via a clean password-protected /control console.' },
+  { tag:'HOST', title:'Do I own domain & hosting?',  sub:'Yes — everything is configured under your own accounts.' },
+  { tag:'HELP', title:'What about post-launch?',     sub:'Clear handover walkthrough + support for fixes.' }
+];
+
 const WHY_BOXES = [
   { tag:'01', title:'Direct Developer Access',  sub:'Work straight with me — zero middlemen or delays.' },
   { tag:'02', title:'Fast & Mobile-First',      sub:'Clean, responsive builds tuned for phones & laptops.' },
@@ -798,6 +839,18 @@ function syncHud(){
         <div class="r-box-sub">${esc(s.sub)}</div>
       </button>`
     ).join('') + `</div><div class="r-more">+ many more custom builds on request</div>`;
+  } else if (ch.id === 'stack') {
+    rListEl.innerHTML = `<div class="r-boxes">` + STACK_ROWS.map(b =>
+      `<div class="r-box"><div class="r-box-top"><span>${esc(b.title)}</span><span class="r-box-tag">${esc(b.tag)}</span></div><div class="r-box-sub">${esc(b.sub)}</div></div>`
+    ).join('') + `</div>`;
+  } else if (ch.id === 'trust') {
+    rListEl.innerHTML = `<div class="r-boxes">` + TRUST_ROWS.map(b =>
+      `<div class="r-box"><div class="r-box-top"><span>${esc(b.title)}</span><span class="r-box-tag">${esc(b.tag)}</span></div><div class="r-box-sub">${esc(b.sub)}</div></div>`
+    ).join('') + `</div>`;
+  } else if (ch.id === 'faq') {
+    rListEl.innerHTML = `<div class="r-boxes">` + FAQ_ROWS.map(b =>
+      `<div class="r-box"><div class="r-box-top"><span>${esc(b.title)}</span><span class="r-box-tag">${esc(b.tag)}</span></div><div class="r-box-sub">${esc(b.sub)}</div></div>`
+    ).join('') + `</div>`;
   } else if (ch.id === 'why') {
     rListEl.innerHTML = `<div class="r-boxes">` + WHY_BOXES.map(b =>
       `<div class="r-box"><div class="r-box-top"><span>${esc(b.title)}</span><span class="r-box-tag">${esc(b.tag)}</span></div><div class="r-box-sub">${esc(b.sub)}</div></div>`
@@ -946,53 +999,61 @@ function getDotSprite(){ if(dotSpriteTex) return dotSpriteTex; const c=document.
 
 function buildInteractive360Bust(){
   const g=new THREE.Group(), baseN=BUST_360_PTS.length;
-  // 4-Layer Volumetric Particle Bust:
-  // L1: Primary crisp high-density facial likeness (7,648 pts)
-  // L2: Mid-depth sculpted relief shell (3,824 offset pts)
-  // L3: Rear/side volume thicken shell (2,550 pts)
-  // L4: Outer fine rim-light micro-dust aura (1,912 pts)
-  const l2=Math.floor(baseN/2), l3=Math.floor(baseN/3), l4=Math.floor(baseN/4);
-  const n = baseN + l2 + l3 + l4;
+  // 5-Pass Volumetric Symmetric Front+Back 360° Bust:
+  // L1: Primary crisp front facial surface (7,648 pts)
+  // L2: Mirrored sculpted BACK contour (fills sparse rear scan cleanly!)
+  // L3: Mid-depth volumetric relief shell (thickness on sides & chin/shoulders)
+  // L4: Inner thickness core shell (eliminates hollow gaps from any angle)
+  // L5: Outer fine atmospheric rim aura
+  const l2=Math.floor(baseN*0.65), l3=Math.floor(baseN/2), l4=Math.floor(baseN/3), l5=Math.floor(baseN/4);
+  const n = baseN + l2 + l3 + l4 + l5;
   const home=new Float32Array(n*3), pos=new Float32Array(n*3), vel=new Float32Array(n*3), col=new Float32Array(n*3);
   let k=0;
-  const pushPt=(x,y,z,c)=>{ home[k*3]=pos[k*3]=x; home[k*3+1]=pos[k*3+1]=y; home[k*3+2]=pos[k*3+2]=z; col[k*3]=c; col[k*3+1]=c; col[k*3+2]=c; k++; };
+  const pushPt=(x,y,z,c)=>{ if(k>=n) return; home[k*3]=pos[k*3]=x; home[k*3+1]=pos[k*3+1]=y; home[k*3+2]=pos[k*3+2]=z; col[k*3]=c; col[k*3+1]=c; col[k*3+2]=c; k++; };
 
-  // Layer 1: Primary crisp surface
+  // L1: Crisp front surface
   for(let i=0;i<baseN;i++){
     const [wx,wy,wz,br]=BUST_360_PTS[i];
-    pushPt(wx*1.12, wy*1.12-0.05, wz*1.16-0.25, Math.min(1, br*1.08));
+    pushPt(wx*1.12, wy*1.12-0.05, wz*1.16-0.22, Math.min(1, br*1.08));
   }
-  // Layer 2: Mid-depth volumetric relief shell
+  // L2: Symmetric sculpted BACK surface (head, hair & shoulders cleanly filled!)
+  const backStep = Math.max(1, Math.floor(baseN / l2));
+  for(let i=0;i<baseN;i+=backStep){
+    const [wx,wy,wz,br]=BUST_360_PTS[i];
+    const rearZ = -Math.abs(wz)*0.68 - 0.34;
+    const isEdge = Math.abs(wx) > 0.35;
+    pushPt(wx*1.10, wy*1.12-0.05, rearZ, isEdge ? Math.min(0.95, br*0.85) : Math.max(0.28, br*0.58));
+  }
+  // L3: Mid-depth relief shell
   for(let i=0;i<baseN;i+=2){
-    if(k>=n) break;
     const [wx,wy,wz,br]=BUST_360_PTS[i];
-    const d=(i%4===0?1:-1)*0.026;
-    pushPt(wx*1.145 + d*0.5, wy*1.12-0.05 + d*0.15, wz*1.18-0.25 + d, Math.max(0.28, br*0.82));
+    const d=(i%4===0?1:-1)*0.028;
+    pushPt(wx*1.145 + d*0.5, wy*1.12-0.05 + d*0.15, wz*1.18-0.22 + d, Math.max(0.30, br*0.84));
   }
-  // Layer 3: Inner thickness shell (eliminates hollow gaps when rotating 360)
+  // L4: Inner thickness shell
   for(let i=0;i<baseN;i+=3){
-    if(k>=n) break;
     const [wx,wy,wz,br]=BUST_360_PTS[i];
-    pushPt(wx*1.07, wy*1.10-0.06, wz*1.04-0.29, Math.max(0.18, br*0.52));
+    pushPt(wx*1.06, wy*1.10-0.06, wz*0.95-0.28, Math.max(0.20, br*0.52));
   }
-  // Layer 4: Outer atmospheric rim aura
+  // L5: Outer rim-light aura
   for(let i=0;i<baseN;i+=4){
-    if(k>=n) break;
     const [wx,wy,wz,br]=BUST_360_PTS[i];
-    const s=1.165 + ((i%5)*0.008);
-    pushPt(wx*s, wy*1.13-0.04 + (((i%7)-3)*0.009), wz*1.21-0.24, Math.min(1, br*0.92));
+    const s=1.16 + ((i%5)*0.008);
+    pushPt(wx*s, wy*1.13-0.04 + (((i%7)-3)*0.009), wz*1.20-0.22, Math.min(1, br*0.90));
   }
 
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
   geo.setAttribute('color',new THREE.BufferAttribute(col,3));
-  g.add(new THREE.Points(geo, new THREE.PointsMaterial({ size:0.052, map:getDotSprite(), alphaTest:0.22, vertexColors:true, transparent:true, opacity:0.95 })));
+  g.add(new THREE.Points(geo, new THREE.PointsMaterial({ size:0.050, map:getDotSprite(), alphaTest:0.22, vertexColors:true, transparent:true, opacity:0.95 })));
 
-  // Sculpted matte dark inner core (head + neck + shoulders) for solid lifelike silhouette
-  const headCore=new THREE.Mesh(new THREE.SphereGeometry(0.68,28,28), new THREE.MeshBasicMaterial({ color:0x060607, transparent:true, opacity:0.86 }));
-  headCore.scale.set(1.02,1.12,0.72); headCore.position.set(0,1.62,-0.32); g.add(headCore);
-  const torsoCore=new THREE.Mesh(new THREE.SphereGeometry(0.84,28,28), new THREE.MeshBasicMaterial({ color:0x060607, transparent:true, opacity:0.84 }));
-  torsoCore.scale.set(1.22,0.92,0.58); torsoCore.position.set(0,0.88,-0.32); g.add(torsoCore);
+  // Solid sculpted matte dark core (head + neck + torso) centered cleanly for zero see-through gaps!
+  const headCore=new THREE.Mesh(new THREE.SphereGeometry(0.64,28,28), new THREE.MeshBasicMaterial({ color:0x060607, transparent:true, opacity:0.92 }));
+  headCore.scale.set(0.98,1.10,0.82); headCore.position.set(0,1.62,-0.28); g.add(headCore);
+  const neckCore=new THREE.Mesh(new THREE.CylinderGeometry(0.30,0.36,0.55,20), new THREE.MeshBasicMaterial({ color:0x060607, transparent:true, opacity:0.90 }));
+  neckCore.position.set(0,1.18,-0.28); g.add(neckCore);
+  const torsoCore=new THREE.Mesh(new THREE.SphereGeometry(0.84,28,28), new THREE.MeshBasicMaterial({ color:0x060607, transparent:true, opacity:0.90 }));
+  torsoCore.scale.set(1.24,0.92,0.68); torsoCore.position.set(0,0.86,-0.28); g.add(torsoCore);
 
   activeBustPhysics={ group:g, geo, home, pos, vel, n:k };
   return g;
@@ -1066,7 +1127,31 @@ function buildChapterScene(idx){
     heroGroup.add(k); registerDraggable(k,{float:true,amp:0.07,speed:0.9});
     let lastTick=0; updaters.push((t)=>{ if(t-lastTick>2.6){ lastTick=t; qNum=qNum>=96?41:qNum+1; kMat.map.dispose(); kMat.map=makeKioskTex(qNum); kMat.needsUpdate=true; } });
     [{t:'TK-402',x:-2.75,y:2.85,rz:0.05,acc:true,act:'order:Token / Queue System'},{t:'Appointments',x:2.68,y:2.88,rz:-0.04,acc:false}].forEach(c=>{ const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.1); m.rotation.z=c.rz; chipsGroup.add(m); registerDraggable(m,{action:c.act,float:true,amp:0.12}); });
-  } else if(ch.id==='software'){
+  } else if((ch.id==='services' && activeSvcObj && activeSvcObj.model==='apk')) {
+    // Dedicated 360° Android APK / AAB Device + Build Slab Monolith
+    const apk = new THREE.Group(); apk.position.set(0, 0.08, -0.2);
+    // Base dock
+    apk.add(thickSlab(2.8, 0.20, 1.5, 0.14, mMid).translateY(0.10));
+    // Thick sleek phone chassis
+    apk.add(thickSlab(1.85, 3.25, 0.26, 0.18, mDark).translateY(1.85));
+    // Front screen plate
+    apk.add(new THREE.Mesh(new THREE.PlaneGeometry(1.56, 2.86), new THREE.MeshBasicMaterial({ map: makeWebTex() })).translateY(1.85).translateZ(0.165));
+    // Camera notch pill
+    apk.add(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.09, 0.06), mOrange).translateY(3.10).translateZ(0.175));
+    // Rear triple-camera bump + vertical accent stripe
+    apk.add(thickSlab(0.68, 0.88, 0.12, 0.09, mMid).translateX(-0.42).translateY(2.75).translateZ(-0.17));
+    for(let ci=0; ci<3; ci++) apk.add(new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,0.08,16), ci===2?mOrange:mDark).rotateX(Math.PI/2).translateX(-0.42).translateY(3.00-ci*0.26).translateZ(-0.23));
+    apk.add(new THREE.Mesh(new THREE.BoxGeometry(0.10, 1.35, 0.05), mOrange).translateX(0.48).translateY(1.35).translateZ(-0.16));
+    // Floating APK / AAB build package cube on side
+    const pkg = thickSlab(0.72, 0.72, 0.72, 0.10, mMid); pkg.position.set(1.58, 1.65, 0.22);
+    pkg.add(new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.10, 0.10), mOrange).translateZ(0.36));
+    apk.add(pkg);
+    heroGroup.add(apk); registerDraggable(apk, { float:true, amp:0.08, speed:1.1 });
+    [{t:'APK',x:-2.65,y:2.55,rz:0.06,acc:true},{t:'AAB',x:2.65,y:2.5,rz:-0.06,acc:false}].forEach(c=>{
+      const m=createICChip(c.t,c.acc,isLight); m.position.set(c.x,c.y,0.2); m.rotation.z=c.rz; chipsGroup.add(m);
+      registerDraggable(m,{float:true,amp:0.12,speed:1.25});
+    });
+  } else if(ch.id==='stack' || ch.id==='trust' || ch.id==='faq' || (ch.id==='services' && activeSvcObj && activeSvcObj.model==='sw')){
     const rack=new THREE.Group(); rack.position.set(0,0.04,-0.35);
     rack.add(thickSlab(4.0,0.22,1.92,0.16,mMid).translateY(0.11));
     [-1.24,0,1.24].forEach((tx,i)=>{
@@ -1112,7 +1197,14 @@ const clock=new THREE.Clock();
 function animate(){
   requestAnimationFrame(animate); const t=clock.getElapsedTime();
   const baseY=window.innerWidth<920?-1.88:-1.08;
-  turntable.position.y=baseY+Math.sin(t*0.95)*0.09; roomGroup.position.y=Math.sin(t*0.55)*0.08; ambDust.rotation.y=t*0.018;
+  turntable.position.y=baseY+Math.sin(t*0.95)*0.11;
+  roomGroup.position.y=Math.sin(t*0.52)*0.14;
+  roomGroup.position.x=Math.cos(t*0.31)*0.12;
+  roomGroup.rotation.y=Math.sin(t*0.22)*0.032;
+  roomGroup.rotation.z=Math.cos(t*0.18)*0.010;
+  ambDust.rotation.y=t*0.026;
+  ambDust.rotation.x=Math.sin(t*0.25)*0.06;
+  ambDust.position.y=Math.sin(t*0.42)*0.18;
   if(!pointerDown&&!dragTarget){ velY*=0.93; velX*=0.90; turntable.rotation.y+=velY+Math.sin(t*0.32)*0.00038; turntable.rotation.x=Math.max(-0.42,Math.min(0.58,turntable.rotation.x+velX)); }
   floaters.forEach(f=>{ if(dragTarget===f.obj) return; const bp=basePositions.get(f.obj.uuid); if(bp) f.obj.position.y=bp.y+Math.sin(t*f.speed+f.phase)*f.amp; });
   if(activeBustPhysics){
