@@ -1026,7 +1026,7 @@ function animateServiceSwap(nextKey, dir = 1){
   if (CHAPTERS[currentIdx]?.id !== 'services') { activeServiceKey = nextKey; syncHud(); return; }
   if (dir === 0) dir = nxtIdx >= curIdx ? 1 : -1;
   isSvcAnimating = true;
-  const baseY = window.innerWidth < 920 ? -1.18 : -0.52;
+  const baseY = window.innerWidth < 920 ? -0.62 : 0.06;
   const exitY = baseY + (dir > 0 ? 11.5 : -10.5);
   const enterY = baseY + (dir > 0 ? -10.5 : 11.5);
   const startY = turntable.position.y;
@@ -1328,7 +1328,7 @@ wrap.appendChild(renderer.domElement);
 
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(34, window.innerWidth/window.innerHeight, 0.1, 120);
-camera.position.set(0, 2.85, 13.4); camera.lookAt(0, 1.32, 0);
+camera.position.set(0, 2.75, 13.8); camera.lookAt(0, 1.55, 0);
 scene.add(new THREE.AmbientLight(0xffffff,0.80));
 const keyL=new THREE.DirectionalLight(0xffffff,1.15); keyL.position.set(6,12,10); scene.add(keyL);
 const rimL=new THREE.DirectionalLight(0xffffff,0.65); rimL.position.set(-7,5,-8); scene.add(rimL);
@@ -1350,7 +1350,7 @@ const ambDustGeo=new THREE.BufferGeometry(); ambDustGeo.setAttribute('position',
 const ambDustMat=new THREE.PointsMaterial({ color:0xffffff, size:0.055, transparent:true, opacity:0.25 });
 const ambDust=new THREE.Points(ambDustGeo, ambDustMat); scene.add(ambDust);
 
-const turntable=new THREE.Group(); turntable.position.set(0,-0.52,0); scene.add(turntable);
+const turntable=new THREE.Group(); turntable.position.set(0,0.06,0); scene.add(turntable);
 const DISC_R=4.65;
 const podPts=[new THREE.Vector2(0,-0.36),new THREE.Vector2(DISC_R-0.12,-0.36),new THREE.Vector2(DISC_R,-0.22),new THREE.Vector2(DISC_R,-0.07),new THREE.Vector2(DISC_R-0.08,0),new THREE.Vector2(0,0)];
 const darkPodTex=createGrainMatTexture(0x131315,16), lightPodTex=createGrainMatTexture(0xdcdcd8,16);
@@ -1466,13 +1466,13 @@ function buildInteractive360Bust(){
   activeBustPhysics={ group:g, geo, home, pos, vel, n:k };
   return g;
 }
-function makeGlyphTex(ch,hex){ const c=document.createElement('canvas'); c.width=160; c.height=180; const ctx=c.getContext('2d'); ctx.clearRect(0,0,160,180); ctx.fillStyle=hex; ctx.font='700 144px "Space Grotesk", sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(ch,80,96); const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t; }
+function makeGlyphTex(ch,hex,outlineHex){ const c=document.createElement('canvas'); c.width=160; c.height=180; const ctx=c.getContext('2d'); ctx.clearRect(0,0,160,180); ctx.font='700 142px "Space Grotesk", sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; if(outlineHex){ ctx.lineJoin='round'; ctx.lineWidth=11; ctx.strokeStyle=outlineHex; ctx.strokeText(ch,80,96); } ctx.fillStyle=hex; ctx.fillText(ch,80,96); const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t; }
 function buildCurved3DLetters(text,isLight){
   while(lettersGroup.children.length) lettersGroup.remove(lettersGroup.children[0]);
   const clean=(text||'SYED GHAZI').trim(), len=clean.length, radius=len>13?4.02:3.84, lh=len>13?0.62:(len>10?0.90:1.08), lw=lh*0.88, depth=len>13?0.24:0.36, slices=14;
   const maxSpan=Math.min(Math.PI*0.92,Math.max(Math.PI*0.48,len*(len>13?0.145:0.195))), stepAng=len>1?maxSpan/(len-1):0;
-  const fHex='#ffffff', sHex=isLight?'#d4d4d8':'#3f3f46', fC={}, sC={}, pg=new THREE.PlaneGeometry(lw,lh);
-  for(let i=0;i<len;i++){ const ch=clean[i]; if(ch===' ') continue; const ang=-maxSpan/2+i*stepAng, lg=new THREE.Group(); lg.position.set(Math.sin(ang)*radius,lh/2+0.015,Math.cos(ang)*radius); lg.rotation.y=ang; if(!fC[ch]) fC[ch]=makeGlyphTex(ch,fHex); if(!sC[ch]) sC[ch]=makeGlyphTex(ch,sHex); for(let s=0;s<slices;s++){ const m=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({map:s===0?fC[ch]:sC[ch],alphaTest:0.42,side:THREE.DoubleSide})); m.position.z=depth/2-(s/(slices-1))*depth; lg.add(m); } lettersGroup.add(lg); registerDraggable(lg); }
+  const fHex='#ffffff', sHex=isLight?'#18181b':'#3f3f46', outHex='#09090b', fC={}, sC={}, pg=new THREE.PlaneGeometry(lw,lh);
+  for(let i=0;i<len;i++){ const ch=clean[i]; if(ch===' ') continue; const ang=-maxSpan/2+i*stepAng, lg=new THREE.Group(); lg.position.set(Math.sin(ang)*radius,lh/2+0.08,Math.cos(ang)*radius); lg.rotation.y=ang; if(!fC[ch]) fC[ch]=makeGlyphTex(ch,fHex,outHex); if(!sC[ch]) sC[ch]=makeGlyphTex(ch,sHex,null); for(let s=0;s<slices;s++){ const m=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({map:s===0?fC[ch]:sC[ch],alphaTest:0.30,side:THREE.DoubleSide})); m.position.z=depth/2-(s/(slices-1))*depth; lg.add(m); } lettersGroup.add(lg); registerDraggable(lg,{float:true,amp:0.06,speed:1.35,phase:i*0.42}); }
 }
 function createICChip(label,accent,isLight){
   const g=new THREE.Group(), w=Math.max(1.26,label.length*0.14+0.58), h=0.44, c=document.createElement('canvas'); c.width=320; c.height=104; const ctx=c.getContext('2d');
@@ -2059,13 +2059,13 @@ wrap.addEventListener('dblclick',()=>{ if(!isTouchUI()){ applyChapterThemeAndSce
 let wheelLock=false;
 window.addEventListener('wheel',(e)=>{ if(document.querySelector('.drawer.open,.work-modal.open,.overlay-screen.open,.deal-modal.open')||Math.abs(e.deltaY)<28||wheelLock||isWiping||isSvcAnimating) return; wheelLock=true; handleVerticalStep(e.deltaY>0?1:-1); setTimeout(()=>wheelLock=false,560); },{passive:true});
 window.addEventListener('keydown',(e)=>{ if(document.querySelector('.drawer.open,.work-modal.open,.overlay-screen.open,.deal-modal.open')){ if(e.key==='Escape'){ closeDrawers(); closeWorkModal(); closeDealModal(); } return; } if(e.key==='ArrowDown'||e.key==='ArrowRight') handleVerticalStep(1); if(e.key==='ArrowUp'||e.key==='ArrowLeft') handleVerticalStep(-1); });
-function handleResize(){ const w=window.innerWidth,h=window.innerHeight; camera.aspect=w/h; if(w<920){ camera.fov=46; camera.position.set(0,3.2,18.2); turntable.position.set(0,-1.18,0); } else { camera.fov=34; camera.position.set(0,2.85,13.4); turntable.position.set(0,-0.52,0); } camera.lookAt(0,w<920?0.85:1.32,0); camera.updateProjectionMatrix(); renderer.setSize(w,h); resizeWipe(); positionTlDot(); }
+function handleResize(){ const w=window.innerWidth,h=window.innerHeight; camera.aspect=w/h; if(w<920){ camera.fov=46; camera.position.set(0,3.0,18.6); turntable.position.set(0,-0.62,0); } else { camera.fov=34; camera.position.set(0,2.75,13.8); turntable.position.set(0,0.06,0); } camera.lookAt(0,w<920?1.05:1.55,0); camera.updateProjectionMatrix(); renderer.setSize(w,h); resizeWipe(); positionTlDot(); }
 window.addEventListener('resize',handleResize);
 
 const clock=new THREE.Clock();
 function animate(){
   requestAnimationFrame(animate); const t=clock.getElapsedTime();
-  const baseY=window.innerWidth<920?-1.18:-0.52;
+  const baseY=window.innerWidth<920?-0.62:0.06;
   if(!isSvcAnimating) turntable.position.y=baseY+Math.sin(t*0.95)*0.11;
   roomGroup.position.y=Math.sin(t*0.52)*0.14;
   roomGroup.position.x=Math.cos(t*0.31)*0.12;
@@ -2076,6 +2076,27 @@ function animate(){
   ambDust.position.y=Math.sin(t*0.42)*0.18;
   if(!pointerDown&&!dragTarget){ velY*=0.93; velX*=0.90; turntable.rotation.y+=velY+Math.sin(t*0.32)*0.00038; turntable.rotation.x=Math.max(-0.42,Math.min(0.58,turntable.rotation.x+velX)); }
   floaters.forEach(f=>{ if(dragTarget===f.obj) return; const bp=basePositions.get(f.obj.uuid); if(bp) f.obj.position.y=bp.y+Math.sin(t*f.speed+f.phase)*f.amp; });
+  // Smoothly revolve floating IC chips (Fast, Clean Code, Next.js, etc.) around the 3D model!
+  chipsGroup.children.forEach((chip, ci)=>{
+    if (dragTarget === chip) return;
+    if (!chip.userData._orbitInit) {
+      const len = chipsGroup.children.length || 1;
+      chip.userData._orbitInit = true;
+      chip.userData._orbitAng = (ci / len) * Math.PI * 2 + 0.45;
+      chip.userData._orbitRad = 3.15 + (ci % 2) * 0.45;
+      chip.userData._orbitY = chip.position.y;
+      chip.userData._orbitSpeed = 0.42 + (ci % 2) * 0.08;
+      chip.userData._orbitDir = (ci % 2 === 0) ? 1 : 1;
+    }
+    const ang = chip.userData._orbitAng + t * chip.userData._orbitSpeed * chip.userData._orbitDir;
+    const rad = chip.userData._orbitRad;
+    chip.position.x = Math.cos(ang) * rad;
+    chip.position.z = Math.sin(ang) * (rad * 0.62);
+    chip.position.y = chip.userData._orbitY + Math.sin(t * 1.4 + ci * 1.8) * 0.24;
+    // Gently keep chip facing outward toward the viewer
+    chip.rotation.y = Math.sin(ang) * 0.28;
+    chip.rotation.z = Math.cos(t * 1.1 + ci) * 0.05;
+  });
   if(activeBustPhysics){
     const bp=activeBustPhysics; raycaster.setFromCamera(pointerNDC,camera);
     const cd=new THREE.Vector3(); camera.getWorldDirection(cd); const bw=new THREE.Vector3(); bp.group.getWorldPosition(bw);
