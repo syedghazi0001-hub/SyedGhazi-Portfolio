@@ -1489,9 +1489,16 @@ function buildInteractive360Bust(){
 
     let k = 0;
     const pushGrain = (x, y, z, r, gr, b) => {
-      home[k*3]   = pos[k*3]   = x;
-      home[k*3+1] = pos[k*3+1] = y;
-      home[k*3+2] = pos[k*3+2] = z;
+      home[k*3]   = x;
+      home[k*3+1] = y;
+      home[k*3+2] = z;
+      // Subtle dissolve-reassemble entrance (magnetically locks 100% into exact home!)
+      const s1 = hash(k * 0.13, x * 7.1) - 0.5;
+      const s2 = hash(k * 0.29, y * 5.3) - 0.5;
+      const s3 = hash(k * 0.41, z * 9.7) - 0.5;
+      pos[k*3]   = x + s1 * 1.15;
+      pos[k*3+1] = y + s2 * 0.90 + 0.18;
+      pos[k*3+2] = z + s3 * 0.95;
       col[k*3]   = r;
       col[k*3+1] = gr;
       col[k*3+2] = b;
@@ -2385,6 +2392,14 @@ function animate(){
   if(activeBustPhysics){
     const bp=activeBustPhysics;
     bp.uProjScale.value = bp.getProjScale();
+    // Subtle alive breathing (0.8% scale pulse — zero face distortion)
+    const br = Math.sin(t * 1.45);
+    bp.group.scale.set(1.0 + br * 0.003, 1.0 + br * 0.008, 1.0);
+    // Smooth clamped cursor-follow look-at (safe ±9° Y, ±3.5° X so silhouette stays razor sharp!)
+    const tgtRY = pointerDown ? 0 : Math.max(-0.16, Math.min(0.16, pointerNDC.x * 0.16));
+    const tgtRX = pointerDown ? 0 : Math.max(-0.06, Math.min(0.06, -pointerNDC.y * 0.06));
+    bp.group.rotation.y += (tgtRY - bp.group.rotation.y) * 0.06;
+    bp.group.rotation.x += (tgtRX - bp.group.rotation.x) * 0.06;
     raycaster.setFromCamera(pointerNDC,camera);
     const cd=new THREE.Vector3(); camera.getWorldDirection(cd); const bw=new THREE.Vector3(); bp.group.getWorldPosition(bw);
     bustPlane.setFromNormalAndCoplanarPoint(cd,bw); let hasHit=false;
