@@ -2804,5 +2804,82 @@ function finishSandIntro(){
 
 buildTimeline(); buildServiceChips(); handleResize(); applyChapterThemeAndScene(0); syncHud(); applyRoute(); syncFromD1(); animate();
 </script>
+
+<!-- Subtle Aura Farming Background Audio (royalty-free original loop) -->
+<audio id="aura-audio" src="/aura-music.mp3" loop preload="metadata" playsinline></audio>
+<style>
+  #aura-toggle {
+    position: fixed; left: 18px; bottom: 56px; z-index: 42;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 12px; border-radius: 999px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+    background: rgba(10,10,12,0.72); color: #f3f3ef;
+    border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(8px);
+    transition: border-color .18s, background .18s, color .18s;
+  }
+  body.light #aura-toggle {
+    background: rgba(255,255,255,0.82); color: #111113;
+    border-color: rgba(0,0,0,0.18);
+  }
+  #aura-toggle:hover { border-color: #ff551a; }
+  #aura-toggle .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+  #aura-toggle .eq i { display: block; width: 2px; height: 3px; background: currentColor; border-radius: 1px; }
+  #aura-toggle.playing .eq i { background: #ff551a; animation: auraEq 0.9s ease-in-out infinite; }
+  #aura-toggle.playing .eq i:nth-child(2) { animation-delay: 0.2s; }
+  #aura-toggle.playing .eq i:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes auraEq { 0%,100% { height: 3px; } 50% { height: 10px; } }
+  @media (max-width: 720px) {
+    #aura-toggle { left: 12px; bottom: 72px; padding: 6px 10px; font-size: 9.5px; }
+  }
+</style>
+<button type="button" id="aura-toggle" aria-label="Toggle background music" title="Toggle Aura Music">
+  <span class="eq"><i></i><i></i><i></i></span>
+  <span id="aura-lbl">Sound</span>
+</button>
+<script>
+(function(){
+  const au = document.getElementById('aura-audio');
+  const btn = document.getElementById('aura-toggle');
+  const lbl = document.getElementById('aura-lbl');
+  if (!au || !btn) return;
+  au.volume = 0.22; // Subtle, non-intrusive background level
+  let userMuted = false;
+
+  const syncUI = () => {
+    const on = !au.paused && !au.muted;
+    btn.classList.toggle('playing', on);
+    if (lbl) lbl.textContent = on ? 'Sound On' : 'Sound Off';
+  };
+
+  const tryStart = () => {
+    if (userMuted || !au.paused) return;
+    au.volume = 0.22;
+    au.muted = false;
+    au.play().then(syncUI).catch(()=>{});
+  };
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (au.paused || au.muted) {
+      userMuted = false;
+      au.muted = false;
+      au.volume = 0.22;
+      au.play().then(syncUI).catch(()=>{});
+    } else {
+      userMuted = true;
+      au.pause();
+      syncUI();
+    }
+  });
+
+  // Cleanly respect browser autoplay rules: start subtly on first interaction
+  ['pointerdown','keydown','touchstart','wheel'].forEach(ev => {
+    window.addEventListener(ev, tryStart, { once: true, passive: true });
+  });
+
+  syncUI();
+})();
+</script>
 </body>
 </html>
