@@ -633,6 +633,42 @@
   #sand-intro.done { opacity: 0; pointer-events: none; }
   #sand-canvas { width: 100vw; height: 100vh; display: block; }
 </style>
+<style id="mature-ui-polish">
+  /* Mature architectural sharpening: removes soft pill/bubbly feel while keeping all textures & layout intact */
+  .cta, .cta-btn, .cta-ghost, .btn-primary, .btn-ghost, .btn-submit,
+  .nav-cta, .deal-pill, .deal-trigger, #live-deal-btn, #aura-toggle,
+  .svc-toggle, .mob-svc-btn, .svc-chip, .chip-btn, .pwa-btn, #pwa-install-btn, #pwa-close-btn {
+    border-radius: 3px !important;
+    letter-spacing: 0.04em !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+  }
+  .drawer, .work-modal .modal-box, .work-card, .deal-modal-card, .deal-card,
+  .overlay-card, .mobile-svc-panel, .pwa-bar, #pwa-banner {
+    border-radius: 4px !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.42) !important;
+  }
+  .drawer-close, .modal-close, .deal-close {
+    border-radius: 3px !important;
+  }
+  .inp, .field input, .field select, .field textarea, #order-drawer input, #order-drawer select, #order-drawer textarea {
+    border-radius: 3px !important;
+  }
+  .hud-left h1, .title-main {
+    letter-spacing: -0.035em !important;
+    font-weight: 800 !important;
+  }
+  .hud-right {
+    border-left-width: 1px !important;
+  }
+  .svc-row, .list-row {
+    border-radius: 0 !important;
+    transition: border-color .14s, background .14s, padding-left .14s !important;
+  }
+  .timeline .tl-item {
+    letter-spacing: 0.03em !important;
+  }
+</style>
 </head>
 <body>
 <div id="sand-intro" onclick="finishSandIntro()"><canvas id="sand-canvas"></canvas></div>
@@ -2843,7 +2879,7 @@ buildTimeline(); buildServiceChips(); handleResize(); applyChapterThemeAndScene(
   const btn = document.getElementById('aura-toggle');
   const lbl = document.getElementById('aura-lbl');
   if (!au || !btn) return;
-  au.volume = 0.22; // Subtle, non-intrusive background level
+  au.volume = 0.26; // Subtle, non-intrusive background level
   let userMuted = false;
 
   const syncUI = () => {
@@ -2854,7 +2890,7 @@ buildTimeline(); buildServiceChips(); handleResize(); applyChapterThemeAndScene(
 
   const tryStart = () => {
     if (userMuted || !au.paused) return;
-    au.volume = 0.22;
+    au.volume = 0.26;
     au.muted = false;
     au.play().then(syncUI).catch(()=>{});
   };
@@ -2864,7 +2900,7 @@ buildTimeline(); buildServiceChips(); handleResize(); applyChapterThemeAndScene(
     if (au.paused || au.muted) {
       userMuted = false;
       au.muted = false;
-      au.volume = 0.22;
+      au.volume = 0.26;
       au.play().then(syncUI).catch(()=>{});
     } else {
       userMuted = true;
